@@ -1,0 +1,13 @@
+KRÓTKI OPIS DECYZJI: CO POKAZUJĘ NA EKRANIE GŁÓWNYM I DLACZEGO
+
+Ekran główny zaczyna się od pytania „Co się dzieje z autem?”, a nie od dashboardu ze
+„zdrowiem auta”. Kierowca otwiera aplikację sklepu z częściami z dwóch powodów: coś go
+niepokoi albo szuka konkretnej części, więc oba są na samej górze (przełącznik „Coś się
+dzieje / Szukam części”). Po opisaniu objawu Adam, asystent AI Autofixera, pokazuje
+możliwe przyczyny z uzasadnieniem, zadaje jedno pytanie doprecyzowujące i najpierw
+proponuje sprawdzenie za 0 zł, a dopiero potem część, która na pewno pasuje do auta po
+VIN. To, czego sklep jest pewien (dopasowanie części), jest wizualnie oddzielone od tego,
+co AI podejrzewa (przyczyna usterki), bo sprzedawca, który diagnozuje, zdobywa zaufanie
+tylko wtedy, gdy umie powiedzieć „nic nie kupuj”. Niżej lista „Warto sprawdzić” sama
+wylicza przypomnienia z historii zamówień i przebiegu, więc kierowca niczego nie wpisuje
+ani nie odhacza.

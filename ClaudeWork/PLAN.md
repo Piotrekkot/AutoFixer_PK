@@ -19,7 +19,7 @@
 - [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy → części + trudność naprawy)
 - [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debugowania → `CLAUDE.md`
 - [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepcja-v2.md` (zapisany, **niewykonany**)
-- [x] Sesja 02: audyt setupu (środowisko, zależności, skille/MCP) → `sessions/02-prompt-startowy.md`
+- [x] Sesja 02: audyt setupu (środowisko, zależności, skille/MCP) → `DLA_REKRUTERA/sesje/prompty-startowe/02-prompt-startowy.md`
 - [x] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md` (D-017…D-028), `RESEARCH.md`, `DESIGN.md` (sesja 03)
 - [x] Sesja stylów (wymagania autora) → kierunek wizualny: `plans/02-kierunek-wizualny.md`, canvas z 9 mockami, D-029…D-031 (sesja 04)
 - [x] Biblioteki wybrane i zweryfikowane pod SDK 58 / Expo Go → D-006 (własny drawer), D-007 (wykres na `View`), D-015
@@ -48,12 +48,14 @@
 - [x] Dostępność: duża czcionka 130% / 200% (D-043), „Usuń animacje” (D-044, naprawione znikanie treści), TalkBack (D-042) (sesja 08)
 - [x] Przegląd detali z mockami: 7 artboardów + stan pusty; poprawki D-045 (sesja 09)
 - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`
-- [ ] README (teza, GIF, uruchomienie, decyzje, haptyka, dane symulowane, **realny czas**, co dalej, workflow z AI): treść gotowa (sesja 09), brakuje GIF-a i realnego czasu
+- [x] README przepisany pod rekrutera w kolejności z maila, bez skrótów roboczych, realny czas ~3 h (sesja 11); brakuje tylko GIF-a
+- [x] Folder `DLA_REKRUTERA/`: opis decyzji, workflow z AI (mocne strony z odnośnikami do sesji), eksporty sesji ze spisem, miejsce na nagranie (sesja 11)
 - [x] Testy (sesja 10): 132/132 przed poprawkami, pokrycie `src/lib` 90%, świeży klon OK, 18 scenariuszy E2E na emulatorze, 4 znaleziska → `TESTS.md`
 - [x] Code review (`/code-review medium src`): poprawione R1, R2, R8, R9 i Z1, Z3, Z4 (D-046, D-047), reszta w README „Co dalej”, 140/140 (sesja 10)
 - [ ] TalkBack na telefonie po R2 (fokus zostaje na odpowiedzi)
-- [ ] Nagranie 30–60 s z emulatora
-- [ ] Eksport sesji → `ClaudeWork/sessions/`
+- [x] Nagranie 60 s z emulatora + GIF w README (sesja 11)
+- [x] Eksporty sesji 01–10 → `DLA_REKRUTERA/sesje/` (przeskanowane pod kątem sekretów, sesja 11)
+- [ ] Eksport sesji 11 → `DLA_REKRUTERA/sesje/11-oddanie.txt`
 - [ ] Wszystko z `SUBMISSION.md` odhaczone, wysłany mail
 
 ## Dziennik czasu
@@ -70,3 +72,5 @@
 | 2026-12-09 | 08 | Etapy D+E: haptyka na telefonie, poprawki trybu serwisowego, fokus TalkBack, decyzje D-032…D-042, sprzątanie szablonu | |
 | 2026-12-09 | 09 | Przegląd z mockami (D-045: żarówka, baner VIN, link), licencja ikon (GPL), README | |
 | 2026-12-09 | 10 | Testy (37 → 140, świeży klon, 18 E2E), code review medium, poprawki D-046, D-047, R1/R2/R9, Z3/Z4 | |
+| 2026-12-09 | 11 | Oddanie: folder `DLA_REKRUTERA/`, README pod rekrutera, workflow z AI, nagranie | |
+| | | **Razem (szacunek autora): ok. 3 h aktywnej pracy** | **~3 h** |

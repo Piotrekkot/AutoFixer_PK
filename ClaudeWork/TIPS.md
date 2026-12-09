@@ -74,12 +74,14 @@ Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy ostatnio robiłem 
 
 ## Nagranie ekranu
 
-- Emulator: `…` (Extended controls) → **Record and playback** → nagraj i zapisz (webm/gif).
-- Alternatywa: `adb shell screenrecord /sdcard/demo.mp4` (Ctrl+C, aby zakończyć), potem `adb pull /sdcard/demo.mp4`.
-- Przed nagraniem: ukryj overlay dev (wyłącz Performance Monitor), ustaw pełną baterię/zegar w emulatorze (opcjonalnie: tryb demo).
+- **`adb shell screenrecord`, nie rekorder emulatora** (sesja 11): rekorder z Extended controls nakłada zaokrągloną ramkę Pixela i ucina zegar, a `screenrecord` zapisuje czysty obraz w MP4. Sprawdzona komenda (PowerShell, nie Git Bash, bo ten psuje ścieżkę `/sdcard`): `adb shell screenrecord --size 720x1616 --bit-rate 6000000 --time-limit 60 /sdcard/demo.mp4; adb pull /sdcard/demo.mp4 <ścieżka>`.
+- **Płynność:** nagrywaj w trybie produkcyjnym (`npx expo start --no-dev --minify`) i w mniejszej rozdzielczości (`--size`), bo kodowanie wideo w pełnej rozdzielczości zabiera emulatorowi procesor i gubi klatki.
+- **Klawiatura ekranowa w emulatorze:** przy `hw.keyboard=yes` w `config.ini` AVD Android traktuje klawiaturę komputera jako fizyczną: zamiast klawiatury ekranowej pokazuje pasek Gboarda, który zasłania pole. Do nagrania: `hw.keyboard=no` + Cold Boot.
+- **Tryb demo paska statusu:** `adb shell settings put global sysui_demo_allowed 1`, potem `am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0742` (i `battery`, `network`, `notifications`). Pokazywanie dotknięć: `adb shell settings put system show_touches 1`.
+- **GIF z MP4:** `ffmpeg -i demo.mp4 -vf "fps=10,scale=300:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" demo.gif` (60 s → ok. 6 MB).
 
 ## Praca z Claude Code (to też jest oceniane)
 
 - Prompt = kontekst + cel + kryterium „gotowe”. Lepiej „Zrób X, sprawdź tsc i lint, pokaż mi plan przed edycją” niż „zrób X”.
 - Mów, co sprawdziłeś sam („na emulatorze drawer przycina przy zamykaniu, popraw”). To pokazuje, że weryfikujesz AI.
-- **`/export` na koniec każdej sesji** i przed `/clear` lub `/compact`. Zapisuj do `ClaudeWork/sessions/`.
+- **`/export` na koniec każdej sesji** i przed `/clear` lub `/compact`. Zapisuj do `DLA_REKRUTERA/sesje/`.

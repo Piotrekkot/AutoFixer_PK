@@ -1,0 +1,32 @@
+MÓJ WORKFLOW Z AI W KILKU ZDANIACH
+
+Narzędzia: aplikację zbudowałem w Claude Code (CLI, model Opus) w 11 sesjach, z mobile-mcp
+(agent sam klikał i robił zrzuty w emulatorze), pluginem Expo (dokumentacja SDK 58), plan
+mode i subagentami do niezależnych review planu.
+
+Zanim powstał kod, ustawiłem zasady i ograniczenia: CLAUDE.md z wymaganiami WCAG 2.2 AA,
+twardy limit debugowania (10 min albo 3 próby, potem agent musi zapytać mnie), hook, który
+nie pozwala agentowi skończyć z błędami typów, oraz commit i push wyłącznie po mojej
+ręcznej akceptacji w oknie zgody.
+
+Pracowałem według planu: research rynku przed koncepcją, plan koncepcji z 2 niezależnymi
+review agentów (kierowca + warsztat, Head of Product), mocki przed kodem, a potem kod
+etapami. Każda sesja zaczynała się od promptu startowego przygotowanego w poprzedniej.
+
+Co poprawiłem sam: nie zgadzałem się z AI tam, gdzie myślało jak projektant, a nie jak
+kierowca. Odrzuciłem ręczne odhaczanie wymian i „ile zaoszczędzisz” bez twardych danych,
+zmieniłem oczywiste auto demo na wyróżniające się i dodałem tryb „Szukam części”, którego
+koncepcja AI w ogóle nie miała.
+
+Co sprawdziłem sam: kazałem weryfikować każde API w dokumentacji SDK 58 zamiast ufać
+pamięci modelu, a haptykę, czytnik ekranu TalkBack, dużą czcionkę i wyłączone animacje
+testowałem osobiście na prawdziwym telefonie. Ten ostatni test wyłapał pustą treść
+drawera, której nie złapały kompilator ani testy.
+
+Przed nagraniem zakwestionowałem, czy testy są wystarczające. Liczba testów wzrosła z 37
+do 143, agent przeszedł 18 scenariuszy na emulatorze, a z code review sam wybrałem, co
+poprawić. Na koniec mój ręczny test wpisywania przebiegu znalazł jeszcze jeden błąd,
+poprawiony razem z testem regresyjnym.
+
+Szczegóły z odnośnikami do konkretnych sesji: 02-workflow-ai.md. Pełne eksporty rozmów:
+folder sesje/.

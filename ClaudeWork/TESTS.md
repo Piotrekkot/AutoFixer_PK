@@ -59,6 +59,7 @@ Dwa testy za pierwszym razem padły z powodu **moich złych założeń, nie bł�
 | Z2 | niska (UX) | Błędny przebieg + Enter na klawiaturze: pole traci fokus i klawiatura się chowa, żeby poprawić, trzeba stuknąć ponownie | `submitBehavior="submit"` w polu przebiegu (fokus zostaje przy błędzie) |
 | Z3 | niska (UX) | Po „Zapisz” przebiegu fokus (ramka, kursor) przeskakuje na pole „Opisz objaw” | `Keyboard.dismiss()` przed zamknięciem edycji |
 | Z4 | kosmetyka | Po powrocie z wyników pole na ekranie głównym pokazuje pierwsze zapytanie, nie ostatnie z ekranu wyników | zostawić albo synchronizować z parametrem trasy |
+| Z5 | średnia (widoczne w demo) | **Sesja 11:** przy przebiegu 175 000 km „Tylne tarcze” pokazywały „po terminie o ~-0 km” (do terminu zostało dokładnie 0 km, a zaokrąglenie dawało „-0”; przy ±50 km wychodziło „~0 km”) | ✅ poprawione w `src/lib/service.ts`: zaokrąglona różnica 0 → „termin wymiany teraz”, 3 testy regresyjne, sprawdzone na emulatorze (143/143) |
 
 ### Code review (`/code-review medium src`)
 

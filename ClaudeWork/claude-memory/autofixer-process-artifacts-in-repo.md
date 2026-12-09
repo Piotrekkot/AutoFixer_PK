@@ -8,7 +8,7 @@ metadata:
   modified: 2026-12-09T12:47:44.407Z
 ---
 
-For the Autofixer recruitment project, plans (incl. plan-mode plans from ~/.claude/plans), analyses and reviews are copied into `ClaudeWork/plans/` etc. and committed publicly. This is a deliberate exception: the recruiter evaluates the AI workflow. After each session add a short entry to `ClaudeWork/AI_WORKFLOW.md` (the user's strengths working with AI), prepare an export filename and a next-session start prompt in `ClaudeWork/sessions/`.
+For the Autofixer recruitment project, plans (incl. plan-mode plans from ~/.claude/plans), analyses and reviews are copied into `ClaudeWork/plans/` etc. and committed publicly. This is a deliberate exception: the recruiter evaluates the AI workflow. After each session add a short entry to `ClaudeWork/AI_WORKFLOW.md` (the user's strengths working with AI), prepare an export filename and a next-session start prompt in `DLA_REKRUTERA/sesje/prompty-startowe/` (exports go to `DLA_REKRUTERA/sesje/`; recruiter-facing files live in `DLA_REKRUTERA/` since session 11).
 
 **Why:** the user explicitly asked for this; it is graded evidence of how they work with AI.
 

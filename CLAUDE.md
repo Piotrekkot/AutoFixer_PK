@@ -19,7 +19,7 @@ Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/start/oferta.m
 | `ClaudeWork/plans/` | **Wszystkie plany** (z plan mode i większe), numerowane `NN-nazwa.md`, ze statusem na górze |
 | `ClaudeWork/claude-memory/` | Snapshot pamięci Claude (`~/.claude/projects/C--Autofixer/memory/`), odświeżany na koniec sesji |
 | `ClaudeWork/AI_WORKFLOW.md` | Mocne strony pracy autora z AI: krótki wpis po każdej sesji |
-| `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export`): **obowiązkowe do oddania** + prompty startowe kolejnych sesji |
+| `DLA_REKRUTERA/` | Wszystko, czego wymaga mail (opis decyzji, workflow z AI, nagranie). Eksporty sesji (`/export`) w `DLA_REKRUTERA/sesje/` (**obowiązkowe do oddania**), prompty startowe w `DLA_REKRUTERA/sesje/prompty-startowe/` |
 
 **Wyjątek dla tego projektu:** plany, analizy, review i pliki robocze trafiają do repo (publicznie), bo rekruter ocenia proces pracy z AI. Plan zapisany w `~/.claude/plans/` kopiujemy do `ClaudeWork/plans/`.
 
@@ -79,5 +79,5 @@ Kolejność na koniec sesji:
 2. skopiuj plany do `ClaudeWork/plans/` i odśwież snapshot pamięci w `ClaudeWork/claude-memory/`,
 3. dopisz wpis do `ClaudeWork/AI_WORKFLOW.md` (3–6 punktów: co autor zrobił dobrze, gdzie poprawił lub zweryfikował AI),
 4. pokaż zmiany i proponowany commit, a **po akceptacji autora** wykonaj commit + push,
-5. przygotuj nazwę eksportu i prompt startowy następnej sesji (`ClaudeWork/sessions/NN-prompt-startowy.md`),
-6. przypomnij o **`/export ClaudeWork/sessions/NN-krotki-opis.txt`** przed `/clear`.
+5. przygotuj nazwę eksportu i prompt startowy następnej sesji (`DLA_REKRUTERA/sesje/prompty-startowe/NN-prompt-startowy.md`),
+6. przypomnij o **`/export DLA_REKRUTERA/sesje/NN-krotki-opis.txt`** przed `/clear`.
