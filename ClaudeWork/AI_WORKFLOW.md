@@ -77,3 +77,10 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
 - **Dostępność sprawdzona w ustawieniach systemu, nie w teorii:** czcionka 130% i 200% (przyciski w kolumnie, bez łamania słów) oraz „Usuń animacje”. Ten drugi test wyłapał poważny błąd niewidoczny w `tsc` i testach: przy wyłączonych animacjach treść drawera i lista serwisowa były puste. Naprawione w 6 min.
 - **Agent łapie własne błędy:** w opisie decyzji o SVG napisał, że kolor jest „wpisany w plik”. Sprawdził kod (`tintColor`) i poprawił, zanim to trafiło do repo. Przy przeglądzie znalazł też „~0 zł” w podsumowaniu.
 - **Sprzątanie z dowodem:** zależności szablonu usunięte dopiero po `grep` i sprawdzeniu `peerDependencies` expo-router (część z nich jest wymagana, więc zostały). `expo-doctor` 20/20.
+
+## Sesja 09: przegląd z mockami i README (2026-12-09)
+- **Przegląd z mockami na emulatorze, nie z pamięci:** agent przeklikał 7 artboardów i stan pusty, a potem dał listę rozbieżności z oceną (błąd / niespójność / świadome). Wybrałem poprawki sam: pusty wynik nie pokazuje już „Wszystkie pasują”, a link ma strzałkę.
+- **Moja decyzja wizualna, która okazała się też merytoryczna:** chciałem żarówkę z mocka zamiast ✓ przy „Sprawdź najpierw”. Przy okazji wyszło, że ✓ w tym miejscu łamało D-023 (✓ = tylko dopasowanie części), więc zmiana usunęła niespójność semantyczną.
+- **Licencje sprawdzone, zanim trafiły do publicznego README:** podałem, że ikony z SVG Repo są na GPL. Agent opisał skutki (zmodyfikowane pliki zostają na GPL, ryzyko w produkcie komercyjnym) i wyłapał, że `LICENSE` z szablonu ma copyright Expo.
+- **README weryfikowane z kodem:** każde twierdzenie (niezmienniki w `evals/`, alternatywa tekstowa wykresu, komunikat przy braku dopasowania) agent sprawdził w plikach i poprawił 2 nieścisłości, zanim pokazał mi tekst.
+- **Jakość przed nagraniem:** zanim nagram demo, zarządziłem osobną sesję na testy i code review, żeby nie nagrywać czegoś, co potem trzeba poprawiać.

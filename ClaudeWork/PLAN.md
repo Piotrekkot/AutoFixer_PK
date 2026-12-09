@@ -42,13 +42,14 @@
 
 ## Etap 3b: Ewaluacje i kontrakt LLM (D-027)
 - [x] `evals/`: 17 złotych przypadków + niezmienniki bezpieczeństwa, `npm test` 36/36 (sesja 05)
-- [ ] `src/lib/adam-tools.ts` (sygnatury), `src/lib/analytics.ts` (no-op), przełącznik scenariuszy w `__DEV__`
+- [ ] `src/lib/adam-tools.ts` (sygnatury), `src/lib/analytics.ts` (no-op), przełącznik scenariuszy w `__DEV__`: na razie w README → „Co dalej” (sesja 09)
 
 ## Etap 4: Polish i oddanie (≈25 min)
 - [x] Dostępność: duża czcionka 130% / 200% (D-043), „Usuń animacje” (D-044, naprawione znikanie treści), TalkBack (D-042) (sesja 08)
 - [x] Przegląd detali z mockami: 7 artboardów + stan pusty; poprawki D-045 (sesja 09)
 - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`
-- [ ] README (teza, GIF, uruchomienie, decyzje, haptyka, dane symulowane, **realny czas**, co dalej, workflow z AI)
+- [ ] README (teza, GIF, uruchomienie, decyzje, haptyka, dane symulowane, **realny czas**, co dalej, workflow z AI): treść gotowa (sesja 09), brakuje GIF-a i realnego czasu
+- [ ] Testy + code review przed nagraniem (sesja 10)
 - [ ] Nagranie 30–60 s z emulatora
 - [ ] Eksport sesji → `ClaudeWork/sessions/`
 - [ ] Wszystko z `SUBMISSION.md` odhaczone, wysłany mail
@@ -65,3 +66,4 @@
 | 2026-12-09 | 06 | Etap B: ekran główny (oba tryby), wyszukiwarka części, zestaw UI | |
 | 2026-12-09 | 07 | Etap C: drawer (`BottomSheet`) + diagnoza, tryb serwisowy, „Jeśli trzeba wymienić” | |
 | 2026-12-09 | 08 | Etapy D+E: haptyka na telefonie, poprawki trybu serwisowego, fokus TalkBack, decyzje D-032…D-042, sprzątanie szablonu | |
+| 2026-12-09 | 09 | Przegląd z mockami (D-045: żarówka, baner VIN, link), licencja ikon (GPL), README | |
