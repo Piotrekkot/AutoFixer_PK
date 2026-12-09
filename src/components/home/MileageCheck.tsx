@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Keyboard, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
@@ -27,6 +27,13 @@ export function MileageCheck({ mileage, minKm, onConfirm, onCorrect }: Props) {
   const [draft, setDraft] = useState('');
   const [error, setError] = useState<string>();
 
+  // Najpierw zdejmujemy fokus z pola: gdy znika pole z fokusem, Android przenosi go na następne
+  // pole na ekranie („Opisz objaw”), które wyglądałoby na aktywne bez powodu.
+  const finishEditing = () => {
+    Keyboard.dismiss();
+    setEditing(false);
+  };
+
   const save = () => {
     const result = parseMileage(draft, minKm);
     if (!result.ok) {
@@ -34,7 +41,7 @@ export function MileageCheck({ mileage, minKm, onConfirm, onCorrect }: Props) {
       return;
     }
     setError(undefined);
-    setEditing(false);
+    finishEditing();
     onCorrect(result.km);
     AccessibilityInfo.announceForAccessibility(`Zapisano ${formatKm(result.km)}. Lista „Warto sprawdzić” przeliczona.`);
   };
@@ -88,7 +95,7 @@ export function MileageCheck({ mileage, minKm, onConfirm, onCorrect }: Props) {
             )}
           </View>
           <View style={styles.buttons}>
-            <Button label="Anuluj" onPress={() => setEditing(false)} style={styles.flex} />
+            <Button label="Anuluj" onPress={finishEditing} style={styles.flex} />
             <Button label="Zapisz" variant="primary" onPress={save} style={styles.flex} />
           </View>
         </>

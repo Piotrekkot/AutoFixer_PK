@@ -205,3 +205,12 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 - **Baner „Wszystkie pasują” tylko przy wynikach:** przy pustej kategorii (np. „Oleje”) baner przeczył treści. Teraz go nie ma, a zostaje stan pusty z „Opisz objaw →”.
 - **Link „Opisz objaw” ze strzałką:** jak pozostałe linki („Wróć do diagnozy →”), żeby kolor nie był jedynym wyróżnikiem (DESIGN).
 - **Bez zmian:** kwota w „Najbliższe 3 mies.” różni się od mocka, bo jest liczona z danych, a mock był szkicem.
+
+### D-046 ✅ Naprawa bez części do kupienia ma w drawerze stopkę „Znajdź warsztat” + „Pokaż mechanikowi” (sesja 10)
+- **Objaw (test E2E, Z1):** „Świeci kontrolka” bez odpowiedzi albo z odpowiedzią „Pomarańczowa” nie miała żadnej akcji. Naprawa `hv-workshop` nie ma części (brak „Jeśli trzeba wymienić”), a pilność to nie `stop` (brak „Znajdź warsztat albo pomoc drogową”), choć treść każe „odczytać błąd w warsztacie”.
+- **Decyzja:** jedna główna akcja „Znajdź warsztat” (bez „pomocy drogowej”, bo można dojechać), obok drugorzędne „Pokaż mechanikowi”. Zastrzeżenie o AI bez „Ceny przykładowe”, bo cen tu nie ma.
+
+### D-047 ✅ Słowa ogólne części (`genericKeywords`) pasują tylko jako całe zapytanie (sesja 10)
+- **Objaw (code review, R8):** „filtr oleju” zwracało filtr kabinowy z banerem „Wszystkie pasują… sprawdzone po VIN”. Słowo „filtr” dawało trafienie, a zapasowe dopasowanie szukało podciągów („agm” w „agmowy”).
+- **Decyzja:** w danych, nie w kodzie: `Part.genericKeywords` („filtr”, „filtry”) liczą się tylko, gdy są całym zapytaniem. Zapasowe dopasowanie działa na całych słowach. Lepiej pokazać stan pusty z „Opisz objaw” niż złą część z banerem pewności (D-023).
+- **Alternatywa odrzucona:** usunięcie „filtr” z danych (wtedy samo „filtr” nic by nie znajdowało, choć filtr kabinowy jest w katalogu).

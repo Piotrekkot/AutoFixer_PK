@@ -2,7 +2,7 @@
 import { parts } from '@/data';
 import type { Order, Part, PartTier, PartVariant } from '@/types/domain';
 
-import { matchInput } from './match';
+import { matchInput, partKeywords } from './match';
 import { normalize } from './text';
 
 export const TIER_LABEL: Record<PartTier, string> = {
@@ -28,7 +28,10 @@ export function searchParts(query: string): Part | undefined {
   const m = matchInput(query);
   if (m.kind === 'part') return m.part;
   // Objaw w trybie części („piszczą hamulce”): pokaż część z naprawy, jeśli istnieje.
-  return parts.find((p) => p.keywords.some((k) => q.includes(k)));
+  // Całe słowa, nie podciągi: krótkie słowo kluczowe nie może trafić w środek innego.
+  const tokens = q.split(' ');
+  const padded = ` ${q} `;
+  return parts.find((p) => partKeywords(p, tokens).some((k) => padded.includes(` ${k} `)));
 }
 
 export const partById = (id: string) => parts.find((p) => p.id === id);

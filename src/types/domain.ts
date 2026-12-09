@@ -137,6 +137,11 @@ export type Part = {
   name: string;
   /** Słowa do wyszukiwarki części (bez polskich znaków). */
   keywords: string[];
+  /**
+   * Słowa ogólne (nazwa kategorii, np. „filtr”): pasują tylko jako całe zapytanie. „Filtr oleju”
+   * to inna część, więc nie może zwrócić filtra kabinowego z banerem „pasuje po VIN”.
+   */
+  genericKeywords?: string[];
   /** Pewność katalogowa: dopasowanie po VIN (D-023). W prototypie zawsze `true`. */
   fitsVehicle: boolean;
   image?: 'agm' | 'wiper' | 'filter' | 'disc';

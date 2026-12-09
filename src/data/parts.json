@@ -43,7 +43,8 @@
       "id": "cabin-filter",
       "category": "filters",
       "name": "Filtr kabinowy",
-      "keywords": ["filtr kabinowy", "filtr kabiny", "filtr pylkowy", "filtr", "filtry"],
+      "keywords": ["filtr kabinowy", "filtr kabiny", "filtr pylkowy"],
+      "genericKeywords": ["filtr", "filtry"],
       "fitsVehicle": true,
       "image": "filter",
       "variants": [

@@ -57,7 +57,12 @@ export default function SearchScreen() {
             labelHidden
             value={query}
             onChangeText={setQuery}
-            onSubmit={() => setSubmitted(query.trim())}
+            onSubmit={() => {
+              const q = query.trim();
+              setSubmitted(q);
+              // Po powrocie pole na ekranie głównym pokazuje ostatnie wyszukiwanie, nie pierwsze.
+              if (q) dispatch({ type: 'setPartsQuery', query: q });
+            }}
             placeholder={category ? category.label : 'np. pióra wycieraczek'}
           />
         </View>

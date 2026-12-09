@@ -112,6 +112,8 @@ function Sheet({
 
   /** Snap, do którego arkusz właśnie jedzie (gest albo przycisk), żeby nie animować go drugi raz. */
   const settled = useRef<SheetSnap>(snap);
+  /** Snap, dla którego fokus czytnika już trafił na tytuł. Fokus tylko przy zmianie snapu, nie przy każdym renderze. */
+  const focusedSnap = useRef<SheetSnap>(snap);
   const titleRef = useRef<TextRef>(null);
 
   const focusTitle = useCallback(() => {
@@ -166,13 +168,18 @@ function Sheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Snap zmieniony przyciskiem w treści („Jeśli trzeba wymienić”).
+  // Snap zmieniony przyciskiem w treści („Jeśli trzeba wymienić”), gestem albo „wstecz”.
+  // Efekt rusza też, gdy zmieni się `animateTo` (nowe `onClosed` po odpowiedzi w treści), dlatego
+  // fokus tylko przy faktycznej zmianie snapu: inaczej TalkBack zabierałby użytkownika z odpowiedzi.
   useEffect(() => {
     if (settled.current !== snap) {
       settled.current = snap;
       animateTo(snap);
     }
-    focusTitle();
+    if (focusedSnap.current !== snap) {
+      focusedSnap.current = snap;
+      focusTitle();
+    }
   }, [snap, animateTo, focusTitle]);
 
   const settle = useCallback(

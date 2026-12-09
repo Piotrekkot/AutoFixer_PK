@@ -130,6 +130,13 @@ export function DiagnosisSheet({ request, onClosed }: Props) {
       }),
     }).catch(() => {});
 
+  const findWorkshop = () => Linking.openURL(WORKSHOP_SEARCH).catch(() => {});
+  const disclaimer = (withPrices: boolean) => (
+    <AppText variant="caption" tone="secondary" style={styles.center}>
+      Adam to asystent AI. Rekomendacje nie zastępują oceny mechanika.{withPrices ? ' Ceny przykładowe.' : ''}
+    </AppText>
+  );
+
   let footer: React.ReactNode;
   if (snap === 1 && variant) {
     footer = (
@@ -147,9 +154,7 @@ export function DiagnosisSheet({ request, onClosed }: Props) {
             <AddToCartButton name={variant.name} primary label="Dodaj do koszyka" />
           </View>
         </View>
-        <AppText variant="caption" tone="secondary" style={styles.center}>
-          Adam to asystent AI. Rekomendacje nie zastępują oceny mechanika. Ceny przykładowe.
-        </AppText>
+        {disclaimer(true)}
       </>
     );
   } else if (stop) {
@@ -159,11 +164,37 @@ export function DiagnosisSheet({ request, onClosed }: Props) {
         size="large"
         label="Znajdź warsztat albo pomoc drogową"
         accessibilityHint="Otwiera mapę z warsztatami w pobliżu"
-        onPress={() => Linking.openURL(WORKSHOP_SEARCH).catch(() => {})}
+        onPress={findWorkshop}
       />
     );
   } else if (canExpand) {
     footer = <Button label="Jeśli trzeba wymienić" icon="chevron-up" size="large" onPress={expand} />;
+  } else if (diagnosis && repair) {
+    // Naprawa bez części do kupienia (np. kontrolka: odczyt błędu w warsztacie). Bez stopki kierowca
+    // nie miałby żadnej akcji, choć treść każe jechać do warsztatu. Jedna główna akcja: warsztat.
+    footer = (
+      <>
+        <View style={[styles.row, large && largeTextStyles.stack]}>
+          <Button
+            label="Pokaż mechanikowi"
+            icon="share"
+            iconPosition="start"
+            size="large"
+            onPress={share}
+            style={large ? undefined : styles.flex}
+          />
+          <Button
+            variant="primary"
+            size="large"
+            label="Znajdź warsztat"
+            accessibilityHint="Otwiera mapę z warsztatami w pobliżu"
+            onPress={findWorkshop}
+            style={large ? undefined : styles.flex}
+          />
+        </View>
+        {disclaimer(false)}
+      </>
+    );
   }
 
   return (

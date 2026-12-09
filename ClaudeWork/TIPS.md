@@ -64,6 +64,14 @@ Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy ostatnio robiłem 
 - **Sprawdzaj licencję ikon i zdjęć przed użyciem, nie po.** SVG Repo ma różne licencje w różnych kolekcjach: CC0 i MIT są bezpieczne, CC BY wymaga podania autora, a **GPL** jest „zaraźliwa”. Zmodyfikowany plik zostaje na GPL, a w aplikacji komercyjnej (sklep, App Store) to realne ryzyko prawne. W demo wystarczy uczciwy opis w README. W produkcie wybierz CC0/MIT albo własny zestaw.
 - **`LICENSE` z szablonu `create-expo-app`** ma copyright Expo (650 Industries). W swoim repo podmień go na własny albo usuń.
 
+## Testowanie na emulatorze (sesja 10)
+
+- **Klikaj po elementach z drzewa ekranu, nie po stałych współrzędnych.** Układ się zmienia (u nas chipy przesuwały się po każdej diagnozie), a stałe x,y trafiają w coś innego.
+- `adb shell input swipe` wysyła za mało zdarzeń, żeby aktywować gest z Gesture Handlera. Do przeciągania używaj `input motionevent DOWN / MOVE… / UP`.
+- Klawisze z `adb` (ENTER, DEL) działają jak fizyczna klawiatura: włączają fokus klawiaturowy (szara ramka), a ENTER „klika” element z fokusem. Dotyk tego nie robi.
+- Zanim uznasz coś za crash, sprawdź `topResumedActivity` i `pidof`. „Wstecz” na ekranie głównym po prostu zamyka aplikację na Androidzie.
+- Gdy znika pole tekstowe z fokusem, Android przenosi fokus na następne pole. Przed ukryciem pola wywołaj `Keyboard.dismiss()`.
+
 ## Nagranie ekranu
 
 - Emulator: `…` (Extended controls) → **Record and playback** → nagraj i zapisz (webm/gif).

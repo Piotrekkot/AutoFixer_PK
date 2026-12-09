@@ -13,6 +13,9 @@ type Props<T extends string> = {
   accessibilityLabel: string;
 };
 
+/** Cel dotyku rozszerzony o padding toru: 44 + 2 × 4 = 52 dp (≥ 48 dp), bez zmiany wyglądu. */
+const HIT_SLOP = { top: space[1], bottom: space[1] };
+
 /** Przełącznik trybu ekranu (D-031). Semantyka zakładek: zmienia całą treść poniżej. */
 export function SegmentedControl<T extends string>({ options, value, onChange, accessibilityLabel }: Props<T>) {
   return (
@@ -25,6 +28,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
             onPress={() => !selected && onChange(o.value)}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
+            hitSlop={HIT_SLOP}
             style={[styles.segment, selected && styles.selected]}>
             <AppText variant="label" tone={selected ? 'inverse' : 'primary'}>
               {o.label}
@@ -46,7 +50,7 @@ const styles = StyleSheet.create({
     borderColor: colors.borderControl,
     backgroundColor: colors.surface,
   },
-  // 44 + 4 padding toru = 48 dp celu dotyku.
+  // Wysokość wizualna 44 dp; cel dotyku 52 dp dzięki `HIT_SLOP` (padding toru nie powiększa `Pressable`).
   segment: { flex: 1, minHeight: 44, borderRadius: radius.segment, alignItems: 'center', justifyContent: 'center' },
   selected: { backgroundColor: colors.selected },
 });

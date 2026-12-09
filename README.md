@@ -19,7 +19,7 @@ Wymagania: Node LTS (sprawdzone na 24), emulator Androida z **Expo Go dla SDK 58
 ```bash
 npm install
 npx expo start      # potem „a”, żeby otworzyć w emulatorze Androida
-npm test            # ewaluacje i niezmienniki bezpieczeństwa (37 testów, ~3 s)
+npm test            # ewaluacje, logika i spójność danych (140 testów, ~3 s)
 ```
 
 Sprawdzone na emulatorze Pixel 10 (Android) i na telefonie OnePlus 8 Pro (haptyka, TalkBack). iOS nie był testowany.
@@ -91,6 +91,7 @@ Zasady: [`ClaudeWork/DESIGN.md`](ClaudeWork/DESIGN.md) (WCAG 2.2 AA).
 - **Czas „teraz” jest symulowany.** Aplikacja nie czyta zegara urządzenia, tylko `today` z [`src/data/vehicle.json`](src/data/vehicle.json) (`2026-12-09T07:42`). Dlatego karta mówi „Ostatnia diagnoza · dziś, 7:42”, nawet gdy zegar emulatora pokazuje inną godzinę. Tak samo stałe są pora roku i temperatura („Częste w grudniu · −8°C”). Dzięki temu każde uruchomienie i każdy test daje ten sam ekran.
 - **Typy jako kontrakt wyjścia LLM.** [`src/types/`](src/types/) opisuje to, co model zwracałby jako structured output (przyczyny z prawdopodobieństwem i uzasadnieniem, pytanie doprecyzowujące, pilność). Zamiana JSON na LLM to zmiana źródła danych, a nie UI.
 - **Ewaluacje** ([`evals/diagnosis.test.ts`](evals/diagnosis.test.ts), `npm test`): 17 „złotych przypadków” (tekst objawu → objaw, główna przyczyna, pilność) oraz niezmienniki bezpieczeństwa, m.in. czerwona kontrolka nigdy nie ma koszyka, naprawy wysokiego napięcia i hamulców kierują do warsztatu, a nie do „zrób sam”, odpowiedź nigdy nie obniża pilności, a prawdopodobieństwa po każdej odpowiedzi sumują się do 100. W produkcji ten sam zestaw sprawdzałby odpowiedzi modelu przed wdrożeniem.
+- **Testy logiki i danych** ([`evals/logic.test.ts`](evals/logic.test.ts), [`evals/data-integrity.test.ts`](evals/data-integrity.test.ts)): stan, korekta przebiegu, wyszukiwarka części, formatowanie pl-PL oraz spójność plików JSON (odwołania między objawami, naprawami i częściami). Pokrycie `src/lib` ok. 90%. Scenariusze ręczne na emulatorze i znaleziska: [`ClaudeWork/TESTS.md`](ClaudeWork/TESTS.md).
 
 ## Struktura kodu
 
@@ -121,7 +122,15 @@ _do uzupełnienia_ (dziennik: [`ClaudeWork/PLAN.md`](ClaudeWork/PLAN.md))
 - **Przełącznik scenariuszy w `__DEV__`** (mróz / przebieg / czerwona kontrolka) do szybkiego demo.
 - Prawdziwy koszyk, onboarding po VIN albo tablicy rejestracyjnej, wiele aut, zdjęcie lub nagranie dźwięku objawu, OBD2.
 - Testy na iOS.
+- E2E w Maestro (scenariusze z `ClaudeWork/TESTS.md`) uruchamiane w CI.
 - Własny zestaw ilustracji (albo CC0/MIT) zamiast ikon na GPL.
+- **Drobne poprawki z testów i code review** (sesja 10, szczegóły w [`ClaudeWork/TESTS.md`](ClaudeWork/TESTS.md)):
+  - po błędnym przebiegu i „Enter” pole traci fokus, a przyciski „Anuluj / Zapisz” chowają się pod klawiaturą;
+  - wybór trybu w pierwszych milisekundach po starcie może zostać nadpisany odczytem z AsyncStorage;
+  - fokus TalkBacka po przełączeniu trybu tam i z powrotem wraca na kartę wyniku, choć drawer nie był zamykany;
+  - powrót ze snapu 2 do 1 powtarza animację „Adam analizuje…” (`ScrollView key={snap}`);
+  - „Nie jedź” jest ogłaszane przez czytnik dwa razy (komunikat + baner `alert`);
+  - pusty submit na ekranie wyników pokazuje „Nie znaleźliśmy części „””.
 
 ## Workflow z AI
 

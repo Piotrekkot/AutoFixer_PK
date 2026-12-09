@@ -33,21 +33,25 @@ function phraseScore(tokens: string[], phrase: string): number {
 const score = (tokens: string[], keywords: string[]) =>
   keywords.reduce((sum, kw) => sum + phraseScore(tokens, kw), 0);
 
-function best<T extends { keywords: string[] }>(tokens: string[], items: T[]) {
+function best<T>(tokens: string[], items: T[], keywordsOf: (item: T) => string[]) {
   let top: { item: T; score: number } | undefined;
   for (const item of items) {
-    const s = score(tokens, item.keywords);
+    const s = score(tokens, keywordsOf(item));
     if (s > 0 && (!top || s > top.score)) top = { item, score: s };
   }
   return top;
 }
 
+/** Słowa kluczowe części dla danego zapytania: ogólne tylko wtedy, gdy są całym zapytaniem. */
+export const partKeywords = (part: Part, tokens: string[]) =>
+  tokens.length === 1 ? [...part.keywords, ...(part.genericKeywords ?? [])] : part.keywords;
+
 export function matchInput(text: string): MatchResult {
   const tokens = normalize(text).split(' ').filter(Boolean);
   if (tokens.length === 0) return { kind: 'none' };
 
-  const symptom = best(tokens, symptoms);
-  const part = best(tokens, parts);
+  const symptom = best(tokens, symptoms, (s) => s.keywords);
+  const part = best(tokens, parts, (p) => partKeywords(p, tokens));
 
   // Przy remisie wygrywa objaw: „piszczą hamulce” to opis problemu, nie zamówienie.
   if (symptom && (!part || symptom.score >= part.score)) return { kind: 'symptom', symptom: symptom.item };

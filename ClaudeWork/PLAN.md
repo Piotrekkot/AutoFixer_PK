@@ -49,7 +49,9 @@
 - [x] Przegląd detali z mockami: 7 artboardów + stan pusty; poprawki D-045 (sesja 09)
 - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`
 - [ ] README (teza, GIF, uruchomienie, decyzje, haptyka, dane symulowane, **realny czas**, co dalej, workflow z AI): treść gotowa (sesja 09), brakuje GIF-a i realnego czasu
-- [ ] Testy + code review przed nagraniem (sesja 10)
+- [x] Testy (sesja 10): 132/132 przed poprawkami, pokrycie `src/lib` 90%, świeży klon OK, 18 scenariuszy E2E na emulatorze, 4 znaleziska → `TESTS.md`
+- [x] Code review (`/code-review medium src`): poprawione R1, R2, R8, R9 i Z1, Z3, Z4 (D-046, D-047), reszta w README „Co dalej”, 140/140 (sesja 10)
+- [ ] TalkBack na telefonie po R2 (fokus zostaje na odpowiedzi)
 - [ ] Nagranie 30–60 s z emulatora
 - [ ] Eksport sesji → `ClaudeWork/sessions/`
 - [ ] Wszystko z `SUBMISSION.md` odhaczone, wysłany mail

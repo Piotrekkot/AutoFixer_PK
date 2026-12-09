@@ -24,6 +24,8 @@ export type AppState = {
   lastDiagnosis?: LastDiagnosis;
   replaced: Record<string, ReplacedAnswer>;
   cartCount: number;
+  /** Ostatnie wyszukiwanie części: pole na ekranie głównym pokazuje to samo co ekran wyników. */
+  partsQuery: string;
 };
 
 export type AppAction =
@@ -34,7 +36,8 @@ export type AppAction =
   | { type: 'finishDiagnosis'; symptomId: string; at: string }
   | { type: 'diagnosisOutcome'; outcome: 'confirmed' | 'other' }
   | { type: 'setReplaced'; itemId: string; answer: ReplacedAnswer }
-  | { type: 'addToCart' };
+  | { type: 'addToCart' }
+  | { type: 'setPartsQuery'; query: string };
 
 export const initialState = (mileageKm: number): AppState => ({
   mode: 'symptom',
@@ -42,6 +45,7 @@ export const initialState = (mileageKm: number): AppState => ({
   answers: {},
   replaced: {},
   cartCount: 0,
+  partsQuery: '',
 });
 
 export function appReducer(state: AppState, action: AppAction): AppState {
@@ -54,17 +58,24 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       return { ...state, mileage: { km: action.km, status: 'corrected' } };
     case 'answer':
       return { ...state, answers: { ...state.answers, [action.symptomId]: action.answerId } };
-    case 'finishDiagnosis':
+    case 'finishDiagnosis': {
+      const answerId = state.answers[action.symptomId];
+      const prev = state.lastDiagnosis;
+      // „Wróć do diagnozy” bez zmian nie kasuje odpowiedzi „Okazało się, że…” (nie pytamy drugi raz).
+      const same = prev?.symptomId === action.symptomId && prev.answerId === answerId;
       return {
         ...state,
-        lastDiagnosis: { symptomId: action.symptomId, answerId: state.answers[action.symptomId], at: action.at },
+        lastDiagnosis: { symptomId: action.symptomId, answerId, at: action.at, outcome: same ? prev.outcome : undefined },
       };
+    }
     case 'diagnosisOutcome':
       return state.lastDiagnosis ? { ...state, lastDiagnosis: { ...state.lastDiagnosis, outcome: action.outcome } } : state;
     case 'setReplaced':
       return { ...state, replaced: { ...state.replaced, [action.itemId]: action.answer } };
     case 'addToCart':
       return { ...state, cartCount: state.cartCount + 1 };
+    case 'setPartsQuery':
+      return { ...state, partsQuery: action.query };
   }
 }
 

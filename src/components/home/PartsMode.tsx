@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import { AddToCartButton } from '@/components/parts/AddToCartButton';
@@ -20,9 +20,10 @@ import { reorderItems } from '@/lib/parts';
 /** Tryb „Szukam części” (mock HomeParts, D-031): wszystko z katalogu dopasowanego po VIN. */
 export function PartsMode() {
   const router = useRouter();
-  const { dispatch } = useAppState();
+  const { state, dispatch } = useAppState();
   const inputRef = useRef<TextInputInstance>(null);
-  const [query, setQuery] = useState('');
+  const query = state.partsQuery;
+  const setQuery = (q: string) => dispatch({ type: 'setPartsQuery', query: q });
 
   const search = () => {
     const q = query.trim();
