@@ -1,3 +1,4 @@
+import type { ComponentRef, Ref } from 'react';
 import { Text, type TextProps } from 'react-native';
 
 import { colors, maxFontScale, type } from '@/constants/theme';
@@ -15,7 +16,10 @@ const TONE: Record<TextTone, string> = {
   stop: colors.status.stop.fg,
 };
 
-type Props = TextProps & { variant?: TextVariant; tone?: TextTone };
+export type TextRef = ComponentRef<typeof Text>;
+
+/** `ref`: np. fokus czytnika na tytule drawera po otwarciu. */
+type Props = TextProps & { variant?: TextVariant; tone?: TextTone; ref?: Ref<TextRef> };
 
 /** Tekst z tokenów: wariant typografii + ton koloru. Duże nagłówki rosną z limitem (DESIGN A). */
 export function AppText({ variant = 'body', tone = 'primary', style, ...rest }: Props) {

@@ -5,7 +5,7 @@
 import type { ServiceStatus } from '@/types/diagnosis';
 import type { ReplacedAnswer, ServiceRule, Vehicle } from '@/types/domain';
 
-import { formatKm, formatPlnRange } from './format';
+import { formatKm, formatPlnRange, pluralPl } from './format';
 
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 const HORIZON_MONTHS = 3;
@@ -83,4 +83,45 @@ export function serviceSummary(items: ServiceStatus[], vehicle: Vehicle, today: 
     parts.push(formatPlnRange([min, max]));
   }
   return `Najbliższe 3 mies.: ${parts.length > 0 ? parts.join(' · ') : 'nic pilnego'}`;
+}
+
+/** Dane wykresu „Zużycie” w trybie serwisowym (mock Korekta): pasek „przypuszczenia” + kreski normy. */
+export type WearChart = {
+  label: string;
+  valueText: string;
+  /** Wartość i kreski w tej samej skali, `max` = pełna szerokość toru. */
+  value: number;
+  ticks: number[];
+  max: number;
+  caption: string;
+  accessibilityLabel: string;
+};
+
+const yearsText = (n: number) => `${n} ${pluralPl(n, 'rok', 'lata', 'lat')}`;
+
+export function wearChart(rule: ServiceRule, status: ServiceStatus): WearChart {
+  if (rule.basis === 'age' && status.ageYears !== undefined) {
+    const age = Math.round(status.ageYears);
+    const ticks = rule.lifeYears ?? [rule.intervalYears ?? 5];
+    const norm = ticks.length === 2 ? `${ticks[0]}–${yearsText(ticks[1])}` : yearsText(ticks[0]);
+    return {
+      label: 'Wiek',
+      valueText: `~${yearsText(age)}`,
+      value: status.ageYears,
+      ticks,
+      max: Math.max(status.ageYears, ticks[ticks.length - 1] * 1.25),
+      caption: `${ticks.length === 2 ? 'Kreski: typowa żywotność' : 'Kreska: zalecana wymiana co'} ${norm}.${rule.coldSensitive ? ' Mróz skraca ją dodatkowo.' : ''}`,
+      accessibilityLabel: `Wiek około ${yearsText(age)}, ${ticks.length === 2 ? 'typowa żywotność' : 'wymiana co'} ${norm}`,
+    };
+  }
+  const pct = Math.round(status.wear * 100);
+  return {
+    label: 'Od ostatniej wymiany',
+    valueText: `${pct}% interwału`,
+    value: pct,
+    ticks: [100],
+    max: Math.max(pct, 125),
+    caption: `Kreska: wymiana co ${formatKm(rule.intervalKm ?? 15000)}.`,
+    accessibilityLabel: `Zużyte ${pct} procent interwału wymiany co ${formatKm(rule.intervalKm ?? 15000)}`,
+  };
 }

@@ -1,0 +1,1468 @@
+ ▐▛███▛█   Claude Code v2.1.340
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   C:\Autofixer\AutoFixer_PK
+
+
+❯ /clear                                                                        
+
+❯ Prompt startowy: sesja 05                                                     
+                                                                                
+  Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla kierowców).   
+  Sesja 04 ustaliła styl i tokeny; teraz budujemy konkretne ekrany i            
+  scenariusze.                                                                  
+                                                                                
+  Najpierw kontekst (krótko, 2–3 zdania potwierdzenia):                         
+  - CLAUDE.md, ClaudeWork/PLAN.md, ClaudeWork/CONCEPT.md (§4 z dopiskiem D-031, 
+  §6 drawer, §7 bezpieczeństwo, §11 haptyka, §12 scenariusz demo),              
+  ClaudeWork/DESIGN.md, ClaudeWork/DECISIONS.md D-006, D-007, D-015, D-019,     
+  D-023, D-027, D-029…D-031, ClaudeWork/plans/02-kierunek-wizualny.md.          
+  - Wzór wizualny: canvas z mockami                                             
+  https://claude.ai/artifact/JLG7errgFXu4HebGrtPPQh (artboardy: Ekran główny    
+  „Coś się dzieje”, „Szukam części”, Drawer snap 1 i 2, Drawer serwisowy,       
+  Ostatnia diagnoza, Lista wyników). Przeczytaj pliki .dc.html przez narzędzia  
+  artefaktów i trzymaj się ich odstępów i hierarchii.                           
+  - Kod, który już jest: src/constants/theme.ts (tokeny: colors, type, space,   
+  layout, radius, shadow, certainty, motion, haptics), font Host Grotesk w      
+  src/app/_layout.tsx, tymczasowy podgląd tokenów w src/app/index.tsx (do       
+  zastąpienia).                                                                 
+  - Zasoby: assets/svgs/autofixer/*.svg (ikony ilustracyjne w palecie; reguła:  
+  ilustracja = stan, linia = akcja), assets/images/agm.png (zdjęcie AGM, do     
+  zmniejszenia), logo AF dark.svg i portret Adama (pobrać ze sklepu AF do       
+  assets/images/, jak na canvasie).                                             
+                                                                                
+  Cel sesji: działające ekrany i scenariusze z CONCEPT.md §12. Najpierw plan w  
+  plan mode (zapisze się w ClaudeWork/plans/, nazwij 03-...), potem kod         
+  etapami, każdy etap: tsc + expo lint + zrzut z emulatora (mobile-mcp).        
+  1. Dane i logika (bez JSX): typy w src/types (kontrakt jak structured output  
+  LLM, D-027), JSON w src/data (auto, objawy z pilnością, przyczyny z           
+  „dlaczego” i followUp, naprawy z pitfalls/workshopRecommended, części z       
+  wariantami, historia zamówień, wskazówki Adama), logika w src/lib             
+  (dopasowanie tekstu do objawu, applyFollowUp, pilność, lista „Warto           
+  sprawdzić” zależna od przebiegu, losowa wskazówka bez powtórzeń).             
+  2. Ekran główny: przełącznik trybów (domyślnie „Coś się dzieje”, pamięta      
+  ostatni), karta auta, pole + chipy sezonowe, „Warto sprawdzić”, korekta       
+  przebiegu (zmienia stan), karta „Ostatnia diagnoza”; tryb „Szukam części” z   
+  „Kup ponownie”, kategoriami i listą wyników.                                  
+  3. Drawer (własny, D-006): Reanimated 4 + Gesture Handler 3, 2 snapy,         
+  zamykanie gestem / ✕ / tłem / „wstecz”, fokus TalkBack, reduced motion. Snap  
+  1: wykres przyczyn (forma szkicowa) z płynnym przeliczeniem po pytaniu o      
+  czerwony trójkąt; „Nie jedź” bez koszyka. Snap 2: wariant AGM z „Pasuje ✓” +  
+  zdjęcie, Zrób sam / Warsztat (wzór robocizny), pułapki, losowa „Wskazówka     
+  Adama”, „Pokaż mechanikowi” (Share), „Dodaj do koszyka”. Tryb serwisowy: blok 
+  „Skąd to wiemy / Wymieniałeś go już?”.                                        
+  4. Haptyka wg theme.haptics (src/lib/haptics.ts), test na OnePlus 8 Pro przez 
+  QR.                                                                           
+  5. Jeśli starczy czasu: evals/ (D-027) i odinstalowanie nieużywanych          
+  zależności szablonu (D-015).                                                  
+                                                                                
+  Przed każdym API Expo/Reanimated/GH sprawdź docs SDK 58 (AGENTS.md) i skill   
+  expo:expo-animation. Limit debugowania z CLAUDE.md obowiązuje. Commit po      
+  każdym działającym etapie, zawsze po mojej akceptacji.                        
+                                                                                
+  Koryguj mnie, jeśli coś proponuję nieoptymalnie. Musimy działać sprawnie.     
+
+● Czytam kontekst sesji.
+
+  Searched for 2 patterns, read 1 file, listed 1 directory, ran 1 shell command · 1 failed (ctrl+o to expand)
+
+∷ Interrupted · What should Claude do instead?
+
+❯ jaki jest limit debugowania                                                   
+
+● Limit debugowania (z CLAUDE.md, decyzja D-009):
+
+  - Jeden problem to maksymalnie ok. 10 minut albo 3 nieudane próby, zależnie od
+    tego, co nastąpi pierwsze. Problem to na przykład błąd, animacja, która nie
+    działa jak trzeba, albo konflikt wersji.
+  - Na początku debugowania notuję godzinę (date), żeby dało się sprawdzić, ile
+    minęło.
+  - Po przekroczeniu limitu przerywam i pytam Cię o decyzję. Pokazuję wtedy:
+    a. co już wiemy: objaw i hipotezy, które sprawdziłem,
+    b. 2–3 opcje: kolejną konkretną hipotezę, obejście albo uproszczenie lub
+       wycięcie funkcji (trafia do README → „Co dalej”),
+    c. którą opcję polecam.
+  - Nie powtarzam w kółko tej samej poprawki. Jeśli coś zawiedzie drugi raz tak
+    samo, zmieniam podejście albo pytam.
+
+  Kontekst sesji 05 mam już prawie wczytany: PLAN.md, CONCEPT.md, DESIGN.md,
+  decyzje, theme.ts i plan 02. Zostały mi jeszcze pliki z mockami. Mam
+  przeczytać mocki i przejść do plan mode (plan 03-...)?
+
+✻ Sautéed for 5s · done 3:05 PM
+
+❯ Prompt startowy: sesja 05                                                     
+                                                                                
+  Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla kierowców).   
+  Sesja 04 ustaliła styl i tokeny; teraz budujemy konkretne ekrany i            
+  scenariusze.                                                                  
+                                                                                
+  Najpierw kontekst (krótko, 2–3 zdania potwierdzenia):                         
+  - CLAUDE.md, ClaudeWork/PLAN.md, ClaudeWork/CONCEPT.md (§4 z dopiskiem D-031, 
+  §6 drawer, §7 bezpieczeństwo, §11 haptyka, §12 scenariusz demo),              
+  ClaudeWork/DESIGN.md, ClaudeWork/DECISIONS.md D-006, D-007, D-015, D-019,     
+  D-023, D-027, D-029…D-031, ClaudeWork/plans/02-kierunek-wizualny.md.          
+  - Wzór wizualny: canvas z mockami                                             
+  https://claude.ai/artifact/JLG7errgFXu4HebGrtPPQh (artboardy: Ekran główny    
+  „Coś się dzieje”, „Szukam części”, Drawer snap 1 i 2, Drawer serwisowy,       
+  Ostatnia diagnoza, Lista wyników). Przeczytaj pliki .dc.html przez narzędzia  
+  artefaktów i trzymaj się ich odstępów i hierarchii.                           
+  - Kod, który już jest: src/constants/theme.ts (tokeny: colors, type, space,   
+  layout, radius, shadow, certainty, motion, haptics), font Host Grotesk w      
+  src/app/_layout.tsx, tymczasowy podgląd tokenów w src/app/index.tsx (do       
+  zastąpienia).                                                                 
+  - Zasoby: assets/svgs/autofixer/*.svg (ikony ilustracyjne w palecie; reguła:  
+  ilustracja = stan, linia = akcja), assets/images/agm.png (zdjęcie AGM, do     
+  zmniejszenia), logo AF dark.svg i portret Adama (pobrać ze sklepu AF do       
+  assets/images/, jak na canvasie).                                             
+                                                                                
+  Cel sesji: działające ekrany i scenariusze z CONCEPT.md §12. Najpierw plan w  
+  plan mode (zapisze się w ClaudeWork/plans/, nazwij 03-...), potem kod         
+  etapami, każdy etap: tsc + expo lint + zrzut z emulatora (mobile-mcp).        
+  1. Dane i logika (bez JSX): typy w src/types (kontrakt jak structured output  
+  LLM, D-027), JSON w src/data (auto, objawy z pilnością, przyczyny z           
+  „dlaczego” i followUp, naprawy z pitfalls/workshopRecommended, części z       
+  wariantami, historia zamówień, wskazówki Adama), logika w src/lib             
+  (dopasowanie tekstu do objawu, applyFollowUp, pilność, lista „Warto           
+  sprawdzić” zależna od przebiegu, losowa wskazówka bez powtórzeń).             
+  2. Ekran główny: przełącznik trybów (domyślnie „Coś się dzieje”, pamięta      
+  ostatni), karta auta, pole + chipy sezonowe, „Warto sprawdzić”, korekta       
+  przebiegu (zmienia stan), karta „Ostatnia diagnoza”; tryb „Szukam części” z   
+  „Kup ponownie”, kategoriami i listą wyników.                                  
+  3. Drawer (własny, D-006): Reanimated 4 + Gesture Handler 3, 2 snapy,         
+  zamykanie gestem / ✕ / tłem / „wstecz”, fokus TalkBack, reduced motion. Snap  
+  1: wykres przyczyn (forma szkicowa) z płynnym przeliczeniem po pytaniu o      
+  czerwony trójkąt; „Nie jedź” bez koszyka. Snap 2: wariant AGM z „Pasuje ✓” +  
+  zdjęcie, Zrób sam / Warsztat (wzór robocizny), pułapki, losowa „Wskazówka     
+  Adama”, „Pokaż mechanikowi” (Share), „Dodaj do koszyka”. Tryb serwisowy: blok 
+  „Skąd to wiemy / Wymieniałeś go już?”.                                        
+  4. Haptyka wg theme.haptics (src/lib/haptics.ts), test na OnePlus 8 Pro przez 
+  QR.                                                                           
+  5. Jeśli starczy czasu: evals/ (D-027) i odinstalowanie nieużywanych          
+  zależności szablonu (D-015).                                                  
+                                                                                
+  Przed każdym API Expo/Reanimated/GH sprawdź docs SDK 58 (AGENTS.md) i skill   
+  expo:expo-animation. Limit debugowania z CLAUDE.md obowiązuje. Commit po      
+  każdym działającym etapie, zawsze po mojej akceptacji.                        
+                                                                                
+  Koryguj mnie, jeśli coś proponuję nieoptymalnie. Musimy działać sprawnie.     
+
+● Kontekst wczytany, teraz czytam mocki z canvasu.
+
+  Called Claude Artifacts 8 times (ctrl+o to expand)
+
+● Mocki przeczytane (7 artboardów, wszystkie odstępy i teksty mam). Wchodzę w
+  plan mode, sprawdzam API w docs SDK 58 i piszę plan 03-....
+
+● Entered plan mode
+  Claude is exploring and planning an approach.
+
+  Searched for 2 patterns, listed 1 directory, ran 2 shell commands (ctrl+o to expand)
+
+● Sprawdzam API Gesture Handler 3 (nowe hooki zamiast przestarzałego
+  Gesture.Pan()) i Reanimated, zanim zapiszę plan.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Mam wszystko, czego potrzebuję: użyję usePanGesture zamiast przestarzałego
+  Gesture.Pan(), a react-native-svg nie będzie potrzebne. Piszę teraz plan. 
+  · summary
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Approved Claude's plan
+  ⎿  Plan saved to: ClaudeWork\plans\hidden-conjuring-crane-of-e8175d2c-4de7-473
+     c-8e08-28be0be07296.md · /plan to edit
+     Plan 03: Ekrany i scenariusze (dane → ekran główny → drawer → haptyka)
+
+     ▎ Status: DO AKCEPTACJI (sesja 05, 2026-12-09). Po akceptacji plik dostaje 
+     ▎ nazwę 03-ekrany-i-scenariusze.md.
+
+     Context
+
+     Styl i tokeny są gotowe (sesja 04: theme.ts, Host Grotesk, canvas z
+     mockami). W src/app/index.tsx jest tylko tymczasowy podgląd tokenów. Teraz
+     budujemy działającą aplikację, która przechodzi scenariusz demo z
+     CONCEPT.md §12 (READY → pytanie o trójkąt → przeliczenie → 0 zł → AGM →
+     Pokaż mechanikowi → Ostatnia diagnoza → czerwona kontrolka = „Nie jedź”).
+     Wzór wizualny: 7 artboardów z canvasu (przeczytane: Home, HomeParts,
+     PartsResults, Drawer, Drawer2, Korekta, HomeAfter). Odstępy, teksty i
+     hierarchię biorę 1:1 z mocków, wartości tylko z theme.ts.
+
+     Ustalenia z weryfikacji API (SDK 58, node_modules)
+
+     - Gesture Handler 3.3: Gesture.Pan() ma @deprecated → używam usePanGesture
+       (hook API v3: onBegin/onActivate/onUpdate/onDeactivate/onFinalize,
+       translationY, velocityY) + GestureDetector. GestureHandlerRootView w
+       _layout.tsx.
+     - Reanimated 4.7: withSpring({ duration, dampingRatio }) (już w motion),
+       useReducedMotion, layout animations (LinearTransition, FadeIn). Przed
+       drawerem czytam skill expo:expo-animation.
+     - SVG: expo-image renderuje SVG z require(), więc bez react-native-svg.
+       Ikony liniowe (strzałka, ✕, koszyk, lupa, kategorie) jako małe pliki .svg
+       w assets/svgs/line/, ze ścieżkami z mocków.
+     - Zapamiętanie trybu: @react-native-async-storage/async-storage 2.2.0 jest
+       w Expo Go (bundledNativeModules.json) → npx expo install. Jedyna nowa
+       zależność.
+     - Share i BackHandler z react-native. predictiveBackGestureEnabled: false
+       już jest w app.json.
+
+     Etap A: typy, dane, logika (bez JSX) → commit
+
+     src/types/ (domain.ts, diagnosis.ts): opisane jako schemat structured
+     output LLM (D-027), komentarz „JSON → LLM to zmiana źródła danych, nie UI”.
+     - Vehicle (marka, model, silnik, rok, VIN, mileage: { km, estimated, source
+       }), Order, Urgency = 'ok' | 'soon' | 'stop'.
+     - Symptom (id, etykieta, keywords[], months[] do chipów sezonowych,
+       urgency, causes[], followUp?, checkFirst?, repairId?).
+     - Cause (id, etykieta, probability, why), FollowUp (pytanie, odpowiedzi z
+       nowymi probabilities i opcjonalną urgency).
+     - Repair (diy: { minutes, tools, difficulty }, labourHours,
+       workshopRecommended, pitfalls[], safetyNote?, warrantyNote?, tips[] =
+       Wskazówki Adama, partCategory).
+     - Part + PartVariant (tier, cena, OE, dostawa, fitsVehicle: true = pewność
+       katalogowa), ServiceRule (wiek lub km, interwał, koszt, assumption =
+       „Skąd to wiemy”).
+     - Diagnosis = wyjście (to, co zwróciłby LLM): symptomId, urgency, causes
+       (posortowane, suma 100), answeredFollowUp?, checkFirst, repairId?,
+       showCart: boolean.
+
+     src/data/*.json: vehicle.json (Auris + kontekst „grudzień, −8°C, dziś
+     2026-12-09”), symptoms.json (READY, Parują szyby, Zgrzyt przy hamowaniu,
+     Świeci kontrolka z pytaniem o kolor), repairs.json (akumulator AGM, filtr
+     kabinowy, tarcze, „warsztat: układ HV”), parts.json (AGM 3 warianty, filtr
+     kabinowy, pióra 3 warianty, tarcze), orders.json (filtr 10.2025, pióra
+     11.2024, olej), service.json (akumulator, filtr baterii HV, tylne tarcze,
+     olej, płyn hamulcowy). Bez prawdziwych marek (nazwy opisowe: „AGM 45 Ah, 12
+     V”), ceny i numery OE oznaczone jako przykładowe.
+
+     src/lib/ (czyste funkcje, testowalne):
+     - match.ts: matchInput(text) → { kind: 'symptom' | 'part' | 'none' }:
+       normalizacja (małe litery, bez polskich znaków), słowa kluczowe +
+       potoczne opisy („nie chce ruszyć rano”), literówki (odległość
+       Levenshteina ≤ 1 dla słów ≥ 5 liter). Nazwa części → wyniki wyszukiwania.
+     - diagnosis.ts: diagnose(symptom, answer?), applyFollowUp (normalizacja
+       do 100), pilność z danych (czerwona = stop deterministycznie), showCart =
+       urgency !== 'stop'.
+     - service.ts: serviceItems(vehicle, mileageKm, today) →
+       status/kolejność/„dlaczego”, nagłówek „Najbliższe 3 mies.: … ~X–Y zł”.
+       Korekta przebiegu zmienia wynik (np. olej i tarcze z „OK” na „Wkrótce”).
+     - tips.ts: pickTip(tips, lastIndex): losowo, bez powtórzeń pod rząd.
+     - parts.ts: searchParts(query | category), reorderItems(orders).
+     - format.ts: Intl pl-PL (km, zł, %, data „dziś, 7:42”).
+     - haptics.ts: haptic(kind: HapticKind) wg theme.haptics; na Androidzie
+       performAndroidHapticsAsync (enum sprawdzę w typach), iOS: selectionAsync
+       / impactAsync / notificationAsync.
+     - storage.ts: loadMode / saveMode (AsyncStorage, błąd = tryb domyślny).
+
+     src/hooks/useAppState.tsx: Context + useReducer: tryb, przebieg
+     (potwierdzony / poprawiony), ostatnia diagnoza, licznik koszyka, odpowiedzi
+     serwisowe („Wymieniałeś go już?”). Bez trwałości poza trybem (demo zawsze
+     startuje czysto).
+
+     Etap B: ekran główny + wyszukiwarka → commit
+
+     - src/app/_layout.tsx: GestureHandlerRootView, AppStateProvider, Stack
+       (index, search).
+     - src/app/index.tsx (zastępuje podgląd tokenów): nagłówek (logo AF + koszyk
+       z licznikiem), karta auta, ModeSwitch, potem tryb:
+       - „Coś się dzieje” (Home / HomeAfter): karta „Ostatnia diagnoza” (gdy
+         jest: pewność „szkicowa”, „Okazało się…? Tak / Coś innego”, „Wróć do
+         diagnozy”); H1 „Co się dzieje z autem?” (po diagnozie: „Coś jeszcze się
+         dzieje?”); linia Adama; pole + przycisk; chipy „Częste w grudniu ·
+         −8°C”; „Warto sprawdzić” (3 pozycje + „Pokaż wszystkie (5)”,
+         LinearTransition przy zmianie kolejności); karta „Przebieg ~168 400 km.
+         Zgadza się?” (Tak → znika z potwierdzeniem; Popraw → pole liczbowe +
+         Zapisz → przeliczenie listy, ogłoszenie dla TalkBack).
+       - Brak dopasowania tekstu: „Nie jestem pewien. Wybierz najbliższy objaw”
+         (live region) pod polem.
+       - „Szukam części” (HomeParts): H1, znacznik „Dopasowane po VIN”, pole,
+         „Kup ponownie” (Do koszyka → success + licznik), kategorie 3×2, karta
+         Adama „Opisz objaw” (przełącza tryb).
+     - src/app/search.tsx (PartsResults): wstecz + pole, pasek „Wszystkie
+       pasują… po VIN”, filtry (Komplet / Przód / Tył), karty wyników (polecany
+       = główna akcja pomarańczowa), wskazówka Adama.
+     - Komponenty: src/components/ui/ (Button, Chip, SegmentedControl, Card,
+       PressableScale ze skalą 0.97, Icon = expo-image SVG, StatusLabel = kolor
+       + ikona + tekst) oraz src/components/home/, src/components/parts/.
+     - Zasoby: portret Adama i logo AF pobieram z zasobów canvasu (read_asset)
+       do assets/images/; agm.png zmniejszam do ~800 px (jpg) dostępnym
+       narzędziem (Python/PIL lub sharp); ilustracje z assets/svgs/autofixer/.
+
+     Etap C: drawer + diagnoza → commit
+
+     src/components/sheet/BottomSheet.tsx (ogólny, D-006):
+     - Dwa snapy: snap 1 ≈ 82% wysokości ekranu (diagnoza), snap 2 = pełna 
+       wysokość pod safe area. Sprężyna motion.spring.sheet, haptyka snap po
+       dojściu do snapu.
+     - Gest przeciągania na uchwycie + nagłówku (nie na całej treści), bo treść
+       to ScrollView. Zamyka przeciągnięcie w dół o >25% wysokości albo z
+       prędkością >800. Alternatywy: ✕, tap w tło, „wstecz” (BackHandler).
+       Decyzja do DECISIONS.md.
+     - Dostępność: tło importantForAccessibility="no-hide-descendants" gdy
+       otwarty, fokus na tytuł po otwarciu
+       (AccessibilityInfo.sendAccessibilityEvent(ref, 'focus')), powrót fokusu
+       do wyzwalacza po zamknięciu; accessibilityViewIsModal.
+     - Reduced motion: zamiast sprężyny withTiming z fade
+       (motion.duration.fade), bez staggera.
+
+     DiagnosisSheet.tsx (treść), etapy jak w mockach:
+     - Etap 1 (Drawer): tytuł, znacznik „Diagnoza AI · przypuszczenie,
+       niewiążąca” (przerywany), skeleton „Adam analizuje…” (~600 ms),
+       UrgencyBanner przy stop, CauseChart (słupki certainty.guess, szerokość
+       animowana 280 ms, accessibilityLabel z %, linia „Dlaczego”),
+       FollowUpQuestion (selection; „Tak” → warning + baner „Nie jedź i nie
+       naprawiaj sam”, brak koszyka, przycisk „Znajdź warsztat albo pomoc
+       drogową”), „Sprawdź najpierw (0 zł)”, przycisk „Jeśli trzeba wymienić” →
+       snap 2.
+     - Etap 2 (Drawer2, na pełnej wysokości treść zmienia się na „Jeśli trzeba
+       wymienić”, nad nią linia „Nie zapala się READY · akumulator ~85%”;
+       przeciągnięcie w dół wraca do etapu 1): nota AGM, VariantPicker (3
+       warianty), karta części z „Pasuje do Twojego auta ✓” (certainty.certain,
+       tap rozwija „sprawdzone po VIN”) + zdjęcie „poglądowe”, „Zrób sam /
+       Warsztat” (wzór robocizny liczony z labourHours × stawki), „Zanim
+       zaczniesz” (pułapki), nota o gwarancji, „Wskazówka Adama” (pickTip przy
+       każdym otwarciu), stopka: „Pokaż mechanikowi” (Share: objaw, odpowiedź,
+       VIN, OE) + „Dodaj do koszyka” (success).
+     - Tryb serwisowy (Korekta, z „Warto sprawdzić”): blok „Skąd to wiemy
+       (założenie)” + „Wymieniałeś go już? < 2 lata / dawniej / nie wiem”
+       (zmienia status pozycji na liście), wykres zużycia (wiek vs typowa
+       żywotność), „Sprawdź najpierw (0 zł)”, „Jeśli trzeba wymienić” → ten sam
+       etap 2.
+     - Zamknięcie diagnozy zapisuje „Ostatnią diagnozę” w stanie → karta na
+       ekranie głównym.
+
+     Etap D: haptyka na telefonie + szlif → commit
+
+     - Test na OnePlus 8 Pro przez QR (autor): otwarcie (light), chip /
+       odpowiedź / snap (selection), koszyk (success), „Nie jedź” (warning).
+     - Przegląd z mockami (zrzuty z emulatora obok artboardów), duża czcionka
+       systemowa, TalkBack na drawerze, reduced motion.
+     - PLAN.md, DECISIONS.md (D-032: gest tylko na nagłówku drawera; D-033:
+       hooki GH 3; D-034: SVG przez expo-image; D-035: AsyncStorage tylko dla
+       trybu), TIPS.md.
+
+     Etap E (jeśli starczy czasu) → commit
+
+     - evals/ (D-027): ~15 złotych przypadków matchInput →
+       objaw/przyczyna/pilność + niezmienniki (czerwona ⇒ brak koszyka,
+       workshopRecommended ⇒ brak DIY jako głównej opcji, suma = 100 po
+       applyFollowUp, pickTip bez powtórzeń). npm test.
+     - Usunięcie zależności szablonu z D-015 (@expo/ui, expo-glass-effect,
+       expo-symbols, expo-web-browser, expo-device, jeśli nieużywane) i obrazów
+       szablonu; expo-doctor.
+
+     Weryfikacja (każdy etap)
+
+     - npx tsc --noEmit, npx expo lint; od etapu A szybki npm test na logice
+       (dymny).
+     - Emulator Pixel_10 przez mobile-mcp: zrzut każdego stanu i porównanie z
+       artboardem; przejście scenariusza §12 klikami (chip → „Nie” → snap 2 →
+       Share → zamknięcie → karta → „Świeci kontrolka” → czerwona).
+     - Limit debugowania: 10 min / 3 próby na problem, z date na starcie.
+     - Commit po każdym etapie tylko po akceptacji autora (lista plików + skrót
+       + komunikat).
+
+● Plan zaakceptowany. Zmieniam nazwę pliku planu i zaczynam etap A.
+
+● Bash(cd /c/Autofixer/AutoFixer_PK/ClaudeWork/plans && mv
+      hidden-conjuring-crane-of-e8175d2c-4de7-473c-8e08-28be0be07296.md
+      03-ekrany-i-scenariusze.md && sed -i 's/^>…)
+  ⎿  # Plan 03: Ekrany i scenariusze (dane → ekran główny → drawer → haptyk
+     a)
+     … +3 lines (ctrl+o to expand)
+  ⎿  Created ClaudeWork\plans\03-ekrany-i-scenariusze.md +74
+       1 +# Plan 03: Ekrany i scenariusze (dane → ekran główny → drawer →
+         + haptyka)                                                      
+       2 +                                                               
+       3 +> Status: **ZAAKCEPTOWANY, W REALIZACJI** (sesja 05, 2026-12-09
+         +). Plik powstał w plan mode z losową nazwą i dostał nazwę wg ko
+         +nwencji.                                                       
+       4 +                                                               
+       5 +## Context                                                     
+       6 +Styl i tokeny są gotowe (sesja 04: `theme.ts`, Host Grotesk, ca
+         +nvas z mockami). W `src/app/index.tsx` jest tylko tymczasowy po
+         +dgląd tokenów. Teraz budujemy działającą aplikację, która przec
+         +hodzi scenariusz demo z `CONCEPT.md` §12 (READY → pytanie o tró
+         +jkąt → przeliczenie → 0 zł → AGM → Pokaż mechanikowi → Ostatnia
+         + diagnoza → czerwona kontrolka = „Nie jedź”). Wzór wizualny: 7 
+         +artboardów z canvasu (przeczytane: Home, HomeParts, PartsResult
+         +s, Drawer, Drawer2, Korekta, HomeAfter). Odstępy, teksty i hier
+         +archię biorę 1:1 z mocków, wartości tylko z `theme.ts`.        
+       7 +                                                               
+       8 +## Ustalenia z weryfikacji API (SDK 58, `node_modules`)        
+       9 +- **Gesture Handler 3.3:** `Gesture.Pan()` ma `@deprecated` → u
+         +żywam **`usePanGesture`** (hook API v3: `onBegin/onActivate/onU
+         +pdate/onDeactivate/onFinalize`, `translationY`, `velocityY`) + 
+         +`GestureDetector`. `GestureHandlerRootView` w `_layout.tsx`.   
+      10 +- **Reanimated 4.7:** `withSpring({ duration, dampingRatio })` 
+         +(już w `motion`), `useReducedMotion`, layout animations (`Linea
+         +rTransition`, `FadeIn`). Przed drawerem czytam skill `expo:expo
+         +-animation`.                                                   
+      11 +- **SVG:** `expo-image` renderuje SVG z `require()`, więc **bez
+         + `react-native-svg`**. Ikony liniowe (strzałka, ✕, koszyk, lupa
+         +, kategorie) jako małe pliki `.svg` w `assets/svgs/line/`, ze ś
+         +cieżkami z mocków.                                             
+      12 +- **Zapamiętanie trybu:** `@react-native-async-storage/async-st
+         +orage` 2.2.0 jest w Expo Go (`bundledNativeModules.json`) → `np
+         +x expo install`. Jedyna nowa zależność.                        
+      13 +- **Share** i **BackHandler** z `react-native`. `predictiveBack
+         +GestureEnabled: false` już jest w `app.json`.                  
+      14 +                                                               
+      15 +## Etap A: typy, dane, logika (bez JSX) → commit               
+      16 +**`src/types/`** (`domain.ts`, `diagnosis.ts`): opisane jako sc
+         +hemat structured output LLM (D-027), komentarz „JSON → LLM to z
+         +miana źródła danych, nie UI”.                                  
+      17 +- `Vehicle` (marka, model, silnik, rok, VIN, `mileage: { km, es
+         +timated, source }`), `Order`, `Urgency = 'ok' | 'soon' | 'stop'
+         +`.                                                             
+      18 +- `Symptom` (id, etykieta, `keywords[]`, `months[]` do chipów s
+         +ezonowych, `urgency`, `causes[]`, `followUp?`, `checkFirst?`, `
+         +repairId?`).                                                   
+      19 +- `Cause` (id, etykieta, `probability`, `why`), `FollowUp` (pyt
+         +anie, odpowiedzi z nowymi `probabilities` i opcjonalną `urgency
+         +`).                                                            
+      20 +- `Repair` (`diy: { minutes, tools, difficulty }`, `labourHours
+         +`, `workshopRecommended`, `pitfalls[]`, `safetyNote?`, `warrant
+         +yNote?`, `tips[]` = Wskazówki Adama, `partCategory`).          
+      21 +- `Part` + `PartVariant` (tier, cena, OE, dostawa, `fitsVehicle
+         +: true` = pewność katalogowa), `ServiceRule` (wiek lub km, inte
+         +rwał, koszt, `assumption` = „Skąd to wiemy”).                  
+      22 +- `Diagnosis` = **wyjście** (to, co zwróciłby LLM): `symptomId`
+         +, `urgency`, `causes` (posortowane, suma 100), `answeredFollowU
+         +p?`, `checkFirst`, `repairId?`, `showCart: boolean`.           
+      23 +                                                               
+      24 +**`src/data/*.json`:** `vehicle.json` (Auris + kontekst „grudzi
+         +eń, −8°C, dziś 2026-12-09”), `symptoms.json` (READY, Parują szy
+         +by, Zgrzyt przy hamowaniu, Świeci kontrolka z pytaniem o kolor)
+         +, `repairs.json` (akumulator AGM, filtr kabinowy, tarcze, „wars
+         +ztat: układ HV”), `parts.json` (AGM 3 warianty, filtr kabinowy,
+         + pióra 3 warianty, tarcze), `orders.json` (filtr 10.2025, pióra
+         + 11.2024, olej), `service.json` (akumulator, filtr baterii HV, 
+         +tylne tarcze, olej, płyn hamulcowy). **Bez prawdziwych marek** 
+         +(nazwy opisowe: „AGM 45 Ah, 12 V”), ceny i numery OE oznaczone 
+         +jako przykładowe.                                              
+      25 +                                                               
+      26 +**`src/lib/`** (czyste funkcje, testowalne):                   
+      27 +- `match.ts`: `matchInput(text)` → `{ kind: 'symptom' | 'part' 
+         +| 'none' }`: normalizacja (małe litery, bez polskich znaków), s
+         +łowa kluczowe + potoczne opisy („nie chce ruszyć rano”), literó
+         +wki (odległość Levenshteina ≤ 1 dla słów ≥ 5 liter). Nazwa częś
+         +ci → wyniki wyszukiwania.                                      
+      28 +- `diagnosis.ts`: `diagnose(symptom, answer?)`, `applyFollowUp`
+         + (normalizacja do 100), pilność z danych (czerwona = `stop` det
+         +erministycznie), `showCart = urgency !== 'stop'`.              
+      29 +- `service.ts`: `serviceItems(vehicle, mileageKm, today)` → sta
+         +tus/kolejność/„dlaczego”, nagłówek „Najbliższe 3 mies.: … ~X–Y 
+         +zł”. Korekta przebiegu zmienia wynik (np. olej i tarcze z „OK” 
+         +na „Wkrótce”).                                                 
+      30 +- `tips.ts`: `pickTip(tips, lastIndex)`: losowo, bez powtórzeń 
+         +pod rząd.                                                      
+      31 +- `parts.ts`: `searchParts(query | category)`, `reorderItems(or
+         +ders)`.                                                        
+      32 +- `format.ts`: `Intl` pl-PL (km, zł, %, data „dziś, 7:42”).    
+      33 +- `haptics.ts`: `haptic(kind: HapticKind)` wg `theme.haptics`; 
+         +na Androidzie `performAndroidHapticsAsync` (enum sprawdzę w typ
+         +ach), iOS: `selectionAsync` / `impactAsync` / `notificationAsyn
+         +c`.                                                            
+      34 +- `storage.ts`: `loadMode` / `saveMode` (AsyncStorage, błąd = t
+         +ryb domyślny).                                                 
+      35 +                                                               
+      36 +**`src/hooks/useAppState.tsx`:** Context + `useReducer`: tryb, 
+         +przebieg (potwierdzony / poprawiony), ostatnia diagnoza, liczni
+         +k koszyka, odpowiedzi serwisowe („Wymieniałeś go już?”). Bez tr
+         +wałości poza trybem (demo zawsze startuje czysto).             
+      37 +                                                               
+      38 +## Etap B: ekran główny + wyszukiwarka → commit                
+      39 +- `src/app/_layout.tsx`: `GestureHandlerRootView`, `AppStatePro
+         +vider`, Stack (`index`, `search`).                             
+      40 +- `src/app/index.tsx` (zastępuje podgląd tokenów): nagłówek (lo
+         +go AF + koszyk z licznikiem), karta auta, `ModeSwitch`, potem t
+         +ryb:                                                           
+     … +34 lines (ctrl+o to expand)
+  ⎿  Deleted ClaudeWork\plans\hidden-conjuring-crane-of-e8175d2c-4de7-473c-
+     8e08-28be0be07296.md -74
+       1 -# Plan 03: Ekrany i scenariusze (dane → ekran główny → drawer →
+         - haptyka)                                                      
+       2 -                                                               
+       3 -> Status: **DO AKCEPTACJI** (sesja 05, 2026-12-09). Po akceptac
+         -ji plik dostaje nazwę `03-ekrany-i-scenariusze.md`.            
+       4 -                                                               
+       5 -## Context                                                     
+       6 -Styl i tokeny są gotowe (sesja 04: `theme.ts`, Host Grotesk, ca
+         -nvas z mockami). W `src/app/index.tsx` jest tylko tymczasowy po
+         -dgląd tokenów. Teraz budujemy działającą aplikację, która przec
+         -hodzi scenariusz demo z `CONCEPT.md` §12 (READY → pytanie o tró
+         -jkąt → przeliczenie → 0 zł → AGM → Pokaż mechanikowi → Ostatnia
+         - diagnoza → czerwona kontrolka = „Nie jedź”). Wzór wizualny: 7 
+         -artboardów z canvasu (przeczytane: Home, HomeParts, PartsResult
+         -s, Drawer, Drawer2, Korekta, HomeAfter). Odstępy, teksty i hier
+         -archię biorę 1:1 z mocków, wartości tylko z `theme.ts`.        
+       7 -                                                               
+       8 -## Ustalenia z weryfikacji API (SDK 58, `node_modules`)        
+       9 -- **Gesture Handler 3.3:** `Gesture.Pan()` ma `@deprecated` → u
+         -żywam **`usePanGesture`** (hook API v3: `onBegin/onActivate/onU
+         -pdate/onDeactivate/onFinalize`, `translationY`, `velocityY`) + 
+         -`GestureDetector`. `GestureHandlerRootView` w `_layout.tsx`.   
+      10 -- **Reanimated 4.7:** `withSpring({ duration, dampingRatio })` 
+         -(już w `motion`), `useReducedMotion`, layout animations (`Linea
+         -rTransition`, `FadeIn`). Przed drawerem czytam skill `expo:expo
+         --animation`.                                                   
+      11 -- **SVG:** `expo-image` renderuje SVG z `require()`, więc **bez
+         - `react-native-svg`**. Ikony liniowe (strzałka, ✕, koszyk, lupa
+         -, kategorie) jako małe pliki `.svg` w `assets/svgs/line/`, ze ś
+         -cieżkami z mocków.                                             
+      12 -- **Zapamiętanie trybu:** `@react-native-async-storage/async-st
+         -orage` 2.2.0 jest w Expo Go (`bundledNativeModules.json`) → `np
+         -x expo install`. Jedyna nowa zależność.                        
+      13 -- **Share** i **BackHandler** z `react-native`. `predictiveBack
+         -GestureEnabled: false` już jest w `app.json`.                  
+      14 -                                                               
+      15 -## Etap A: typy, dane, logika (bez JSX) → commit               
+      16 -**`src/types/`** (`domain.ts`, `diagnosis.ts`): opisane jako sc
+         -hemat structured output LLM (D-027), komentarz „JSON → LLM to z
+         -miana źródła danych, nie UI”.                                  
+      17 -- `Vehicle` (marka, model, silnik, rok, VIN, `mileage: { km, es
+         -timated, source }`), `Order`, `Urgency = 'ok' | 'soon' | 'stop'
+         -`.                                                             
+      18 -- `Symptom` (id, etykieta, `keywords[]`, `months[]` do chipów s
+         -ezonowych, `urgency`, `causes[]`, `followUp?`, `checkFirst?`, `
+         -repairId?`).                                                   
+      19 -- `Cause` (id, etykieta, `probability`, `why`), `FollowUp` (pyt
+         -anie, odpowiedzi z nowymi `probabilities` i opcjonalną `urgency
+         -`).                                                            
+      20 -- `Repair` (`diy: { minutes, tools, difficulty }`, `labourHours
+         -`, `workshopRecommended`, `pitfalls[]`, `safetyNote?`, `warrant
+         -yNote?`, `tips[]` = Wskazówki Adama, `partCategory`).          
+      21 -- `Part` + `PartVariant` (tier, cena, OE, dostawa, `fitsVehicle
+         -: true` = pewność katalogowa), `ServiceRule` (wiek lub km, inte
+         -rwał, koszt, `assumption` = „Skąd to wiemy”).                  
+      22 -- `Diagnosis` = **wyjście** (to, co zwróciłby LLM): `symptomId`
+         -, `urgency`, `causes` (posortowane, suma 100), `answeredFollowU
+         -p?`, `checkFirst`, `repairId?`, `showCart: boolean`.           
+      23 -                                                               
+      24 -**`src/data/*.json`:** `vehicle.json` (Auris + kontekst „grudzi
+         -eń, −8°C, dziś 2026-12-09”), `symptoms.json` (READY, Parują szy
+         -by, Zgrzyt przy hamowaniu, Świeci kontrolka z pytaniem o kolor)
+         -, `repairs.json` (akumulator AGM, filtr kabinowy, tarcze, „wars
+         -ztat: układ HV”), `parts.json` (AGM 3 warianty, filtr kabinowy,
+         - pióra 3 warianty, tarcze), `orders.json` (filtr 10.2025, pióra
+         - 11.2024, olej), `service.json` (akumulator, filtr baterii HV, 
+         -tylne tarcze, olej, płyn hamulcowy). **Bez prawdziwych marek** 
+         -(nazwy opisowe: „AGM 45 Ah, 12 V”), ceny i numery OE oznaczone 
+         -jako przykładowe.                                              
+      25 -                                                               
+      26 -**`src/lib/`** (czyste funkcje, testowalne):                   
+      27 -- `match.ts`: `matchInput(text)` → `{ kind: 'symptom' | 'part' 
+         -| 'none' }`: normalizacja (małe litery, bez polskich znaków), s
+         -łowa kluczowe + potoczne opisy („nie chce ruszyć rano”), literó
+         -wki (odległość Levenshteina ≤ 1 dla słów ≥ 5 liter). Nazwa częś
+         -ci → wyniki wyszukiwania.                                      
+      28 -- `diagnosis.ts`: `diagnose(symptom, answer?)`, `applyFollowUp`
+         - (normalizacja do 100), pilność z danych (czerwona = `stop` det
+         -erministycznie), `showCart = urgency !== 'stop'`.              
+      29 -- `service.ts`: `serviceItems(vehicle, mileageKm, today)` → sta
+         -tus/kolejność/„dlaczego”, nagłówek „Najbliższe 3 mies.: … ~X–Y 
+         -zł”. Korekta przebiegu zmienia wynik (np. olej i tarcze z „OK” 
+         -na „Wkrótce”).                                                 
+      30 -- `tips.ts`: `pickTip(tips, lastIndex)`: losowo, bez powtórzeń 
+         -pod rząd.                                                      
+      31 -- `parts.ts`: `searchParts(query | category)`, `reorderItems(or
+         -ders)`.                                                        
+      32 -- `format.ts`: `Intl` pl-PL (km, zł, %, data „dziś, 7:42”).    
+      33 -- `haptics.ts`: `haptic(kind: HapticKind)` wg `theme.haptics`; 
+         -na Androidzie `performAndroidHapticsAsync` (enum sprawdzę w typ
+         -ach), iOS: `selectionAsync` / `impactAsync` / `notificationAsyn
+         -c`.                                                            
+      34 -- `storage.ts`: `loadMode` / `saveMode` (AsyncStorage, błąd = t
+         -ryb domyślny).                                                 
+      35 -                                                               
+      36 -**`src/hooks/useAppState.tsx`:** Context + `useReducer`: tryb, 
+         -przebieg (potwierdzony / poprawiony), ostatnia diagnoza, liczni
+         -k koszyka, odpowiedzi serwisowe („Wymieniałeś go już?”). Bez tr
+         -wałości poza trybem (demo zawsze startuje czysto).             
+      37 -                                                               
+      38 -## Etap B: ekran główny + wyszukiwarka → commit                
+      39 -- `src/app/_layout.tsx`: `GestureHandlerRootView`, `AppStatePro
+         -vider`, Stack (`index`, `search`).                             
+      40 -- `src/app/index.tsx` (zastępuje podgląd tokenów): nagłówek (lo
+         -go AF + koszyk z licznikiem), karta auta, `ModeSwitch`, potem t
+         -ryb:                                                           
+     … +34 lines (ctrl+o to expand)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Teraz piszę typy (kontrakt danych i wyjścia LLM).
+
+● Write(src\types\domain.ts)
+  ⎿  Wrote 175 lines to src\types\domain.ts
+       1 /**
+       2  * Model domenowy Autofixer × Adam.
+       3  *
+       4  * Dane wejściowe (auto, objawy, naprawy, części, zamówienia) w
+         prototypie pochodzą z JSON
+       5  * w `src/data`. W produkcji te same kształty zwraca katalog i n
+         arzędzia Adama
+       6  * (`src/lib/adam-tools.ts`), a LLM tylko dobiera, dopytuje i tł
+         umaczy (CONCEPT §7, D-019).
+       7  * „JSON → LLM to zmiana źródła danych, nie UI.”
+     … +168 lines (ctrl+o to expand)
+
+● Write(src\types\diagnosis.ts)
+  ⎿  Wrote 46 lines to src\types\diagnosis.ts
+       1 /**
+       2  * Wyjście diagnozy: kontrakt, który w produkcji zwraca LLM jako
+          structured output
+       3  * (D-027). Prototyp wylicza go deterministycznie w `src/lib/dia
+         gnosis.ts`.
+       4  *
+       5  * Reguły kontraktu (sprawdzane w `evals/`):
+       6  * - `causes` posortowane malejąco, suma `probability` = 100;
+       7  * - `urgency` pochodzi z danych objawu i odpowiedzi, model nie
+         może jej obniżyć;
+     … +39 lines (ctrl+o to expand)
+
+  Read 1 file (ctrl+o to expand)
+
+● Teraz dane JSON.
+
+● Write(src\data\vehicle.json)
+  ⎿  Wrote 24 lines to src\data\vehicle.json
+       1 {
+       2   "vehicle": {
+       3     "make": "Toyota",
+       4     "model": "Auris II",
+       5     "displayName": "Toyota Auris Hybrid",
+       6     "engine": "1.8 Hybrid",
+       7     "year": 2015,
+       8     "vin": "SB1XXXXXXXX004821",
+       9     "mileage": {
+      10       "km": 168400,
+     … +14 lines (ctrl+o to expand)
+
+● Write(src\data\symptoms.json)  ⎿  Wrote 124 lines to src\data\symptoms.json
+       1 [
+       2   {
+       3     "id": "ready",
+       4     "label": "Nie zapala się READY",
+       5     "keywords": [
+       6       "ready",
+       7       "nie zapala",
+       8       "nie odpala",
+       9       "nie chce zapalic",
+      10       "nie chce odpalic",
+     … +114 lines (ctrl+o to expand)
+
+● Write(src\data\repairs.json)
+  ⎿  Wrote 73 lines to src\data\repairs.json
+       1 [
+       2   {
+       3     "id": "battery-agm",
+       4     "title": "Akumulator 12 V",
+       5     "partCategory": "batteries",
+       6     "partNote": "Tylko AGM: akumulator stoi w bagażniku i wymaga
+          odpowietrzenia.",
+       7     "diy": { "minutes": 30, "tools": ["klucz 10 mm"], "difficult
+         y": 2 },
+       8     "labourHours": 0.5,
+     … +65 lines (ctrl+o to expand)
+
+● Write(src\data\parts.json)
+  ⎿  Wrote 69 lines to src\data\parts.json
+       1 {
+       2   "categories": [
+       3     { "id": "batteries", "label": "Akumulatory", "icon": "batter
+         y" },
+       4     { "id": "wipers", "label": "Wycieraczki", "icon": "wiper" },
+       5     { "id": "filters", "label": "Filtry", "icon": "filter" },
+       6     { "id": "brakes", "label": "Hamulce", "icon": "brake" },
+       7     { "id": "oils", "label": "Oleje", "icon": "oil" },
+       8     { "id": "lighting", "label": "Oświetlenie", "icon": "bulb" }
+       9   ],
+     … +60 lines (ctrl+o to expand)
+
+● Write(src\data\orders.json)
+  ⎿  Wrote 4 lines to src\data\orders.json
+      1 [
+      2   { "id": "o-2025-10", "partId": "cabin-filter", "name": "Filtr k
+        abinowy z węglem", "date": "2025-10-14", "pricePln": 59 },
+      3   { "id": "o-2024-11", "partId": "wipers", "name": "Pióra wyciera
+        czek, komplet", "date": "2024-11-03", "pricePln": 89 }
+      4 ]
+
+● Write(src\data\service.json)
+  ⎿  Wrote 69 lines to src\data\service.json
+       1 [
+       2   {
+       3     "id": "battery",
+       4     "title": "Akumulator 12 V",
+       5     "basis": "age",
+       6     "lifeYears": [5, 8],
+       7     "costPln": [450, 700],
+       8     "soonNote": "Pewnie oryginał z 2015",
+       9     "assumption": "W Twoich zamówieniach nie ma akumulatora, wię
+         c zakładamy oryginał z 2015.",
+     … +60 lines (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      import re…)
+  ⎿  50:    "id": "oil",
+     167:  soonNote?: string;
+  ⎿  Updated src\data\service.json +68 -69
+       1 -[                                                              
+       2 -  {                                                            
+       3 -    "id": "battery",                                           
+       4 -    "title": "Akumulator 12 V",                                
+       5 -    "basis": "age",                                            
+       6 -    "lifeYears": [5, 8],                                       
+       7 -    "costPln": [450, 700],                                     
+       8 -    "soonNote": "Pewnie oryginał z 2015",                      
+       9 -    "assumption": "W Twoich zamówieniach nie ma akumulatora, wi
+         -ęc zakładamy oryginał z 2015.",                                
+      10 -    "checkFirst": {                                            
+      11 -      "title": "Sprawdź najpierw (0 zł)",                      
+      12 -      "body": "Rano, przed uruchomieniem, zmierz napięcie. Poni
+         -żej 12,2 V: do wymiany.",                                      
+      13 -      "costPln": 0                                             
+      14 -    },                                                         
+      15 -    "repairId": "battery-agm",                                 
+      16 -    "coldSensitive": true                                      
+      17 -  },                                                           
+      18 -  {                                                            
+      19 -    "id": "hv-fan-filter",                                     
+      20 -    "title": "Filtr baterii hybrydowej",                       
+      21 -    "basis": "km",                                             
+      22 -    "lastDoneKm": 140000,                                      
+      23 -    "intervalKm": 30000,                                       
+      24 -    "costPln": [0, 0],                                         
+      25 -    "soonNote": "Do wyczyszczenia",                            
+      26 -    "assumption": "Toyota zaleca czyszczenie co ok. 30 000 km. 
+         -Ostatnie czyszczenie zakładamy przy przeglądzie na 140 000 km."
+         -,                                                              
+      27 -    "checkFirst": {                                            
+      28 -      "title": "Zrób sam (0 zł)",                              
+      29 -      "body": "Kratka pod tylną kanapą po prawej. Odkurz ją i f
+         -iltr pod spodem. Zapchany filtr przegrzewa baterię.",          
+      30 -      "costPln": 0                                             
+      31 -    }                                                          
+      32 -  },                                                           
+      33 -  {                                                            
+      34 -    "id": "rear-discs",                                        
+      35 -    "title": "Tylne tarcze",                                   
+      36 -    "basis": "km",                                             
+      37 -    "lastDoneKm": 95000,                                       
+      38 -    "intervalKm": 80000,                                       
+      39 -    "costPln": [260, 390],                                     
+      40 -    "okNote": "Obejrzeć przy przeglądzie",                     
+     … +97 lines (ctrl+o to expand)
+  ⎿  Updated src\types\domain.ts +178 -175
+        1 -/**                                                           
+        2 - * Model domenowy Autofixer × Adam.                           
+        3 - *                                                            
+        4 - * Dane wejściowe (auto, objawy, naprawy, części, zamówienia) 
+          -w prototypie pochodzą z JSON                                  
+        5 - * w `src/data`. W produkcji te same kształty zwraca katalog i
+          - narzędzia Adama                                              
+        6 - * (`src/lib/adam-tools.ts`), a LLM tylko dobiera, dopytuje i 
+          -tłumaczy (CONCEPT §7, D-019).                                 
+        7 - * „JSON → LLM to zmiana źródła danych, nie UI.”              
+        8 - */                                                           
+        9 -                                                              
+       10 -/** Pilność z kuratorowanej definicji objawu, nie z modelu. `s
+          -top` = nie jedź, brak koszyka. */                             
+       11 -export type Urgency = 'ok' | 'soon' | 'stop';                 
+       12 -                                                              
+       13 -export type Vehicle = {                                       
+       14 -  make: string;                                               
+       15 -  model: string;                                              
+       16 -  /** Nazwa wyświetlana w pasku auta, np. „Toyota Auris Hybrid
+          -”. */                                                         
+       17 -  displayName: string;                                        
+       18 -  engine: string;                                             
+       19 -  year: number;                                               
+       20 -  vin: string;                                                
+       21 -  mileage: {                                                  
+       22 -    km: number;                                               
+       23 -    /** Szacunek (przegląd + średni przebieg), dlatego w UI z 
+          -„~”. */                                                       
+       24 -    estimated: boolean;                                       
+       25 -    source: string;                                           
+       26 -  };                                                          
+       27 -  /** Data pierwszej rejestracji (ISO), od niej liczymy wiek c
+          -zęści „oryginalnych”. */                                      
+       28 -  firstRegistration: string;                                  
+       29 -  lastInspection: { date: string; km: number };               
+       30 -  /** Średni roczny przebieg użyty do prognozy. */            
+       31 -  kmPerYear: number;                                          
+       32 -};                                                            
+       33 -                                                              
+       34 -/** Kontekst czasu i pogody. W prototypie stały, żeby demo i e
+          -waluacje były powtarzalne. */                                 
+       35 -export type DriveContext = {                                  
+       36 -  today: string;                                              
+       37 -  monthLabel: string;                                         
+       38 -  temperatureC: number;                                       
+       39 -};                                                            
+       40 -                                                              
+     … +313 lines (ctrl+o to expand)
+
+● Teraz warstwa danych i logika w src/lib.
+
+● Write(src\data\index.ts)
+  ⎿  Wrote 37 lines to src\data\index.ts
+       1 /**
+       2  * Jedno wejście do danych przykładowych. JSON nie zna typów lit
+         eralnych (`'ok' | 'soon'`),
+       3  * więc rzutujemy tutaj, w jednym miejscu. Poprawność kształtu p
+         ilnują `evals/`.
+       4  * W produkcji ten moduł zastąpią narzędzia Adama (`src/lib/adam
+         -tools.ts`).
+       5  */
+       6 import type {
+       7   DriveContext,
+     … +30 lines (ctrl+o to expand)
+
+● Write(src\lib\text.ts)
+  ⎿  Wrote 25 lines to src\lib\text.ts
+       1 /** Normalizacja tekstu do dopasowania: małe litery, bez polskic
+         h znaków i interpunkcji. */
+       2 const PL: Record<string, string> = { ą: 'a', ć: 'c', ę: 'e', ł:
+         'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
+       3 
+       4 export function normalize(text: string): string {
+       5   return text
+       6     .toLowerCase()
+       7     .replace(/[ąćęłńóśźż]/g, (ch) => PL[ch] ?? ch)
+       8     .replace(/[^a-z0-9\s]/g, ' ')
+     … +17 lines (ctrl+o to expand)
+
+● Write(src\lib\match.ts)
+  ⎿  Wrote 56 lines to src\lib\match.ts
+       1 /**
+       2  * Symulowane rozumienie tekstu (D-022): lokalne słowa kluczowe,
+          potoczne frazy i literówki.
+       3  * W produkcji zastąpi to LLM z narzędziami, ale kontrakt wyniku
+          zostaje ten sam.
+       4  */
+       5 import { parts, symptoms } from '@/data';
+       6 import type { Part, Symptom } from '@/types/domain';
+       7 
+       8 import { editDistance, normalize } from './text';
+     … +48 lines (ctrl+o to expand)
+
+● Write(src\lib\diagnosis.ts)
+  ⎿  Wrote 60 lines to src\lib\diagnosis.ts
+       1 /**
+       2  * Diagnoza z danych objawu: deterministyczna, bez losowości (D-
+         021).
+       3  * Pilność decydują dane (D-019): odpowiedź może ją tylko podnie
+         ść.
+       4  */
+       5 import type { Diagnosis, DiagnosisCause } from '@/types/diagnosi
+         s';
+       6 import type { Cause, FollowUpAnswer, Symptom, Urgency } from '@/
+         types/domain';
+     … +54 lines (ctrl+o to expand)
+
+● Write(src\lib\format.ts)
+  ⎿  Wrote 36 lines to src\lib\format.ts
+       1 /** Formatowanie pl-PL: liczby zawsze z jednostką (DESIGN B). */
+       2 const int = new Intl.NumberFormat('pl-PL', { maximumFractionDigi
+         ts: 0 });
+       3 
+       4 /** Intl na Androidzie (Hermes) daje twardą spację; zostawiamy j
+         ą, bo nie łamie liczby w wierszu. */
+       5 export const formatNumber = (n: number) => int.format(n);
+       6 export const formatKm = (km: number, estimated = false) => `${es
+         timated ? '~' : ''}${formatNumber(km)} km`;
+       7 export const formatPln = (pln: number) => `${formatNumber(pln)} 
+     … +30 lines (~1 KB) (ctrl+o to expand)
+
+● Write(src\lib\service.ts)
+  ⎿  Wrote 86 lines to src\lib\service.ts
+       1 /**
+       2  * „Warto sprawdzić”: stan pozycji serwisowych wnioskowany z dan
+         ych auta (D-018).
+       3  * Użytkownik nic nie wpisuje, tylko koryguje: przebieg i „Wymie
+         niałeś go już?”.
+       4  */
+       5 import type { ServiceStatus } from '@/types/diagnosis';
+       6 import type { ReplacedAnswer, ServiceRule, Vehicle } from '@/typ
+         es/domain';
+       7 
+     … +79 lines (ctrl+o to expand)
+
+● Write(src\lib\tips.ts)
+  ⎿  Wrote 11 lines to src\lib\tips.ts
+       1 /**
+       2  * „Wskazówka Adama”: jedyne miejsce z losowością (D-021). Inna
+         przy każdym otwarciu,
+       3  * nigdy ta sama dwa razy pod rząd. `random` wstrzykiwane dla po
+         wtarzalnych testów.
+       4  */
+       5 export function pickTipIndex(count: number, lastIndex: number | 
+         undefined, random: () => number = Math.random): number {
+       6   if (count <= 1) return 0;
+       7   if (lastIndex === undefined || lastIndex < 0 || lastIndex >= c
+     … +5 lines (ctrl+o to expand)
+
+● Write(src\lib\parts.ts)
+  ⎿  Wrote 39 lines to src\lib\parts.ts
+       1 /** Wyszukiwarka części i „Kup ponownie”. Wszystko z katalogu do
+         pasowanego po VIN (D-023). */
+       2 import { parts } from '@/data';
+       3 import type { Order, Part, PartTier, PartVariant } from '@/types
+         /domain';
+       4 
+       5 import { matchInput } from './match';
+       6 import { normalize } from './text';
+       7 
+       8 export const TIER_LABEL: Record<PartTier, string> = {
+     … +31 lines (ctrl+o to expand)
+
+● Write(src\lib\haptics.ts)
+  ⎿  Wrote 36 lines to src\lib\haptics.ts
+      1 /**
+      2  * Haptyka semantyczna (CONCEPT §11, `theme.haptics`). Zawsze w p
+        arze ze zmianą wizualną.
+      3  * Android: `performAndroidHapticsAsync` (systemowe wzorce `View.
+        performHapticFeedback`,
+      4  * respektują ustawienia telefonu, bez uprawnienia VIBRATE). iOS:
+         standardowe generatory.
+      5  */
+      6 import * as Haptics from 'expo-haptics';
+      7 import { Platform } from 'react-native';
+     … +29 lines (ctrl+o to expand)
+
+● Instaluję AsyncStorage (jedyna nowa zależność, jest w Expo Go).
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(src\lib\storage.ts)
+  ⎿  Wrote 22 lines to src\lib\storage.ts
+      1 /**
+      2  * Trwałość tylko dla ostatniego trybu ekranu (D-031). Reszta sta
+        nu startuje czysto,
+      3  * żeby demo zawsze zaczynało się tak samo.
+      4  */
+      5 import AsyncStorage from '@react-native-async-storage/async-stora
+        ge';
+      6 
+      7 export type HomeMode = 'symptom' | 'parts';
+      8 
+     … +14 lines (ctrl+o to expand)
+
+● Write(src\lib\app-state.ts)
+  ⎿  Wrote 77 lines to src\lib\app-state.ts
+      1 /**
+      2  * Stan aplikacji: czysty reducer (testowalny) + kontekst. Provid
+        er z JSX jest w
+      3  * `src/components/AppStateProvider.tsx`, bo `src/lib` nie zawier
+        a widoków.
+      4  */
+      5 import { createContext, useContext, type Dispatch } from 'react';
+      6 
+      7 import type { ReplacedAnswer } from '@/types/domain';
+      8 
+     … +69 lines (ctrl+o to expand)
+
+● Write(src\components\AppStateProvider.tsx)
+  ⎿  Wrote 20 lines to src\components\AppStateProvider.tsx
+       1 import { useEffect, useReducer, type ReactNode } from 'react';
+       2 
+       3 import { vehicle } from '@/data';
+       4 import { appReducer, AppStateContext, initialState } from '@/lib
+         /app-state';
+       5 import { loadMode, saveMode } from '@/lib/storage';
+       6 
+       7 export function AppStateProvider({ children }: { children: React
+         Node }) {
+       8   const [state, dispatch] = useReducer(appReducer, vehicle.milea
+     … +13 lines (ctrl+o to expand)
+
+● Write(src\components\AppStateProvider.tsx)
+  ⎿  Added 8 lines, removed 3 lines
+      1 -import { useEffect, useReducer, type ReactNode } from 'react';  
+      1 +import { useEffect, useReducer, useRef, type ReactNode } from 'r
+        +eact';                                                          
+      2 
+      3  import { vehicle } from '@/data';
+      4  import { appReducer, AppStateContext, initialState } from '@/lib
+         /app-state';
+     ...
+       6 
+       7  export function AppStateProvider({ children }: { children: Reac
+          tNode }) {
+       8    const [state, dispatch] = useReducer(appReducer, vehicle.mile
+          age.km, initialState);
+       9 +  const loaded = useRef(false);                                
+      10 
+      11    // Ostatni tryb z pamięci (D-031). Do czasu odczytu: domyślny
+           „Coś się dzieje”.
+      12    useEffect(() => {
+      12 -    loadMode().then((mode) => dispatch({ type: 'setMode', mode 
+         -}));                                                           
+      13 +    loadMode().then((mode) => {                                
+      14 +      loaded.current = true;                                   
+      15 +      dispatch({ type: 'setMode', mode });                     
+      16 +    });                                                        
+      17    }, []);
+      18 
+      19 +  // Zapis dopiero po odczycie, żeby domyślny tryb nie nadpisał
+         + zapamiętanego.                                                
+      20    useEffect(() => {
+      16 -    saveMode(state.mode);                                      
+      21 +    if (loaded.current) saveMode(state.mode);                  
+      22    }, [state.mode]);
+      23 
+      24    return <AppStateContext value={{ state, dispatch }}>{children
+          }</AppStateContext>;
+● Typecheck i lint dla etapu A, potem szybki test dymny logiki.
+
+  Listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+● Nie ma jeszcze testów. Napiszę od razu zalążek evals/. To nic nie kosztuje
+  dodatkowo, a sprawdza logikę etapu A.
+
+● Bash(python - <<'EOF'
+      import json…)
+  ⎿  diff --git a/package.json b/package.json
+     index 068880d..e8c5505 100644
+     --- a/package.json
+     … +23 lines (ctrl+o to expand)
+  ⎿  Updated package.json +61 -55
+       1 -{                                                              
+       2 -  "name": "autofixer_pk",                                      
+       3 -  "version": "1.0.0",                                          
+       4 -  "main": "expo-router/entry",                                 
+       5 -  "dependencies": {                                            
+       6 -    "@expo-google-fonts/host-grotesk": "^0.4.1",               
+       7 -    "@expo/ui": "~58.1.1",                                     
+       8 -    "@react-native-async-storage/async-storage": "2.2.0",      
+       9 -    "expo": "~58.1.2",                                         
+      10 -    "expo-constants": "~58.0.16",                              
+      11 -    "expo-device": "~58.0.5",                                  
+      12 -    "expo-font": "~58.0.12",                                   
+      13 -    "expo-glass-effect": "~58.0.6",                            
+      14 -    "expo-haptics": "~58.0.8",                                 
+      15 -    "expo-image": "~58.0.19",                                  
+      16 -    "expo-linking": "~58.0.17",                                
+      17 -    "expo-router": "~58.0.35",                                 
+      18 -    "expo-splash-screen": "~58.0.15",                          
+      19 -    "expo-status-bar": "~58.0.6",                              
+      20 -    "expo-symbols": "~58.0.5",                                 
+      21 -    "expo-system-ui": "~58.0.7",                               
+      22 -    "expo-web-browser": "~58.1.0",                             
+      23 -    "react": "19.3.0",                                         
+      24 -    "react-dom": "19.3.0",                                     
+      25 -    "react-native": "0.88.1",                                  
+      26 -    "react-native-gesture-handler": "~3.3.0",                  
+      27 -    "react-native-reanimated": "4.7.1",                        
+      28 -    "react-native-safe-area-context": "~5.11.1",               
+      29 -    "react-native-screens": "~4.31.0",                         
+      30 -    "react-native-web": "~0.21.4",                             
+      31 -    "react-native-worklets": "0.13.0"                          
+      32 -  },                                                           
+      33 -  "devDependencies": {                                         
+      34 -    "@types/jest": "30.0.0",                                   
+      35 -    "@types/react": "~19.3.0",                                 
+      36 -    "eslint": "^9.0.0",                                        
+      37 -    "eslint-config-expo": "~58.0.4",                           
+      38 -    "jest": "~30.5.2",                                         
+      39 -    "jest-expo": "~58.0.16",                                   
+      40 -    "typescript": "~6.0.3"                                     
+     … +76 lines (ctrl+o to expand)
+
+● Write(evals\diagnosis.test.ts)
+  ⎿  Wrote 157 lines to evals\diagnosis.test.ts
+      1 /**
+      2  * Ewaluacje (D-027): „złote przypadki” rozumienia objawu + niezm
+        ienniki bezpieczeństwa.
+      3  * W produkcji ten sam zestaw sprawdza odpowiedzi LLM (structured
+         output) przed wdrożeniem.
+      4  */
+      5 import { findRepair, findSymptom, repairs, serviceRules, symptoms
+        , vehicle, driveContext } from '@/data';
+      6 import { applyFollowUp, diagnose, normalizeTo100, topCause } from
+         '@/lib/diagnosis';
+     … +151 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● 36/36 testów przechodzi. Sprawdzam jeszcze tsc i lint z plikiem ewaluacji.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● Bash(sed -i 's/^- \[ \] Model danych: typy w `src\/types`, przykładowe dane w
+      `src\/data\/\*.json`/- [x] Model danych: typy w `src\/types` (kontrakt
+      LLM), dane w `sr…)
+  ⎿  warning: in the working copy of 'ClaudeWork/PLAN.md', LF will be repla
+     ced by CRLF the next time Git touches it
+     warning: in the working copy of 'package-lock.json', LF will be replac
+     … +12 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\PLAN.md +60 -60
+       1 -# Plan                                                         
+       2 -                                                               
+       3 -> Budżet z maila: **max 2 h**. Decyzja autora (D-028): zakres =
+         - najlepszy produkt, a README podaje realny czas i dlaczego. Lim
+         -it debugowania (D-009) zostaje.                                
+       4 -> Budżet pierwotny: max 2 h pracy nad aplikacją. Deadline: 7 dn
+         -i od maila (uzupełnij datę: `____`).                           
+       5 -> Zasada: najpierw coś działającego end-to-end, potem polish. Z
+         -akres tnij bez litości.                                        
+       6 -                                                               
+       7 -## Etap 0: Setup (≈10 min) ✅ w trakcie                        
+       8 -- [x] Projekt Expo (SDK 58, expo-router, TypeScript)           
+       9 -- [x] Struktura `ClaudeWork/`, `CLAUDE.md`, pliki robocze      
+      10 -- [x] Publiczne repo na GitHubie                               
+      11 -- [x] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 p
+         -rzez Expo Go (`npx expo start` → `a`): Expo Go 58.0.6, OK (sesj
+         -a 02)                                                          
+      12 -- [x] Audyt: `expo-doctor` 20/20 (po `expo install --fix`), `ts
+         -c` OK, `expo lint` OK → D-013, D-014                           
+      13 -- [~] Wyczyszczenie szablonu: kod demo usunięty (sesja 04); **z
+         -ostało** odinstalowanie nieużywanych zależności z D-015        
+      14 -- [x] Narzędzia AI wg decyzji autora (D-016): plugin expo, mobi
+         -le-mcp, `.claude/settings.json` + hook typecheck               
+      15 -- [x] Zależności zainstalowane (D-015): `expo-haptics`, `jest-e
+         -xpo` + `jest` 30 (test dymny OK)                               
+      16 -                                                               
+      17 -## Etap 1: Research i koncepcja (≈15 min)                      
+      18 -- [x] Research: Autofixer, konkurencja, potrzeby kierowcy → `RE
+         -SEARCH.md`                                                     
+      19 -- [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy 
+         -→ części + trudność naprawy)                                   
+      20 -- [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debug
+         -owania → `CLAUDE.md`                                           
+      21 -- [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepc
+         -ja-v2.md` (zapisany, **niewykonany**)                          
+      22 -- [x] Sesja 02: audyt setupu (środowisko, zależności, skille/MC
+         -P) → `sessions/02-prompt-startowy.md`                          
+      23 -- [x] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md` (D-017…D-02
+         -8), `RESEARCH.md`, `DESIGN.md` (sesja 03)                      
+      24 -- [x] Sesja stylów (wymagania autora) → kierunek wizualny: `pla
+         -ns/02-kierunek-wizualny.md`, canvas z 9 mockami, D-029…D-031 (s
+         -esja 04)                                                       
+      25 -- [x] Biblioteki wybrane i zweryfikowane pod SDK 58 / Expo Go →
+         - D-006 (własny drawer), D-007 (wykres na `View`), D-015        
+      26 -- [ ] Model danych: typy w `src/types`, przykładowe dane w `src
+         -/data/*.json`                                                  
+      27 -                                                               
+      28 -## Etap 2: Ekran główny (≈40 min)                              
+      29 -- [x] Design tokens w `src/constants/theme.ts` (kolory, typogra
+         -fia, spacing, cień, ruch, dwie pewności) + Host Grotesk; podglą
+         -d sprawdzony na Pixel_10 (sesja 04)                            
+      30 -- [ ] Logika stanu z danych (np. pilność pozycji serwisowych), 
+         -w `src/lib`, bez JSX                                           
+      31 -- [ ] Sekcje ekranu generowane z danych (karty/lista)          
+      32 -- [ ] Interakcja, która zmienia stan ekranu (+ haptyka)        
+      33 -                                                               
+      34 -## Etap 3: Drawer (≈30 min)                                    
+      35 -- [ ] Przycisk → drawer z dołu, sprężyste otwieranie, zamykanie
+         - gestem                                                        
+      36 -- [ ] Losowy tekst (inny przy każdym otwarciu: bez powtórzeń po
+         -d rząd)                                                        
+      37 -- [ ] Obraz                                                    
+      38 -- [ ] Wykres (animowany)                                       
+      39 -- [ ] Staggered pojawianie się elementów                       
+      40 -- [ ] Haptyka: otwarcie, zamknięcie, „snap” punktów            
+     … +81 lines (ctrl+o to expand)
+
+● Etap A (dane i logika) jest gotowy: tsc i expo lint przechodzą, a ewaluacje
+  dają 36/36 (npm test).
+
+  Co powstało:
+  - src/types/: kontrakt danych (domain.ts) i wyjście diagnozy (diagnosis.ts).
+    Diagnosis jest opisane jako structured output LLM, z zasadami: suma 100,
+    model nie obniża pilności, przy „nie jedź” nie ma koszyka.
+  - src/data/: auto, 4 objawy z pytaniami doprecyzowującymi, 4 naprawy z
+    pułapkami i wskazówkami Adama, części z wariantami i 6 kategoriami,
+    zamówienia, 5 pozycji serwisowych. index.ts rzutuje JSON na typy w jednym
+    miejscu.
+  - src/lib/:
+    - match.ts: dopasowanie tekstu z frazami potocznymi i literówkami; przy
+      remisie objaw wygrywa z częścią;
+    - diagnosis.ts: diagnose, applyFollowUp, normalizacja zaokrągleń do 100;
+    - service.ts: lista „Warto sprawdzić” zależna od przebiegu i od korekty
+      „wymieniony niedawno”;
+    - tips.ts: losowanie bez powtórzeń, jedno losowanie bez pętli;
+    - pozostałe: parts.ts, format.ts (pl-PL, wzór robocizny), haptics.ts,
+      storage.ts, app-state.ts (reducer).
+  - src/components/AppStateProvider.tsx: provider stanu. Zapamiętany tryb
+    zapisuje się dopiero po odczycie, żeby domyślny tryb go nie nadpisał.
+  - evals/diagnosis.test.ts: 17 złotych przypadków (w tym „nie chce ruszyć rano”
+    i literówki), sprawdzenie części i braku dopasowania, niezmienniki
+    bezpieczeństwa, losowanie wskazówek oraz przeliczenie listy po korekcie
+    przebiegu do 176 000 km. Zrobiłem to już teraz, bo i tak potrzebowałem
+    testu, który sprawdzi logikę.
+  - package.json: nowa zależność AsyncStorage 2.2.0 (jest w Expo Go). W
+    konfiguracji Jest dodałem mapowanie @/ i katalog evals/.
+  - PLAN.md: odhaczone 3 pozycje. Plan sesji zapisałem jako
+    ClaudeWork/plans/03-ekrany-i-scenariusze.md.
+
+  Tip: dane i logika są czystym TypeScriptem bez JSX, więc dało się je
+  przetestować w Jest w 3 sekundy, bez emulatora. To ten sam argument, który
+  pada w README: „JSON → LLM to zmiana źródła danych, nie UI”.
+
+  Proponowany commit:
+  Session 05 stage A: domain types, sample data, logic and evals
+
+  - types as LLM structured-output contract (Diagnosis, ServiceStatus)
+  - JSON data: vehicle, symptoms with follow-ups, repairs, parts, orders, 
+  service
+  - lib: text matching with typos, applyFollowUp, service status by mileage,
+    tips without repeats, haptics map, mode storage, app reducer
+  - evals: 17 golden cases + safety invariants (36 tests)
+  - add @react-native-async-storage/async-storage (Expo Go), jest @/ mapping
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+  Commitujemy? Jeśli tak, uruchomię git commit i zatwierdzisz go w oknie
+  uprawnień. Push puszczę osobno, gdy zechcesz.
+
+✻ Brewed for 8m 29s · done 3:14 PM
+
+❯ tak, commit push i prompt do następnej rozmowy                                
+
+● Przed commitem przygotuję jeszcze rzeczy z końca sesji (prompt startowy 06,
+  wpis do AI_WORKFLOW.md, snapshot pamięci, spis sesji), żeby weszły do tego
+  samego commita.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(ClaudeWork\sessions\06-prompt-startowy.md)
+  ⎿  Wrote 33 lines to ClaudeWork\sessions\06-prompt-startowy.md
+      1 # Prompt startowy: sesja 06
+      2 
+      3 Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla k
+        ierowców). Sesja 05 zrobiła **etap A planu 03** (typy, dane JSON,
+         logika, ewaluacje 36/36). Teraz **UI: ekran główny, wyszukiwarka
+        , drawer**.
+      4 
+      5 **Najpierw kontekst (krótko, 2–3 zdania potwierdzenia):**
+      6 - `CLAUDE.md`, `ClaudeWork/PLAN.md`, **`ClaudeWork/plans/03-ekran
+        y-i-scenariusze.md`** (zaakceptowany plan; robimy etapy B, C, D,
+     … +28 lines (~3 KB) (ctrl+o to expand)
+
+● Bash(cat >> ClaudeWork/AI_WORKFLOW.md <<'EOF'…)
+  ⎿  | 2026-12-09 | 03 | Wykonanie planu 01 (koncepcja v2 do plików), weryf
+     ikacja narzędzi po zmianie katalogu startowego | |
+     | 2026-12-09 | 04 | Kierunek wizualny: styl AF + prompt, mocki na canv
+     … +15 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\AI_WORKFLOW.md +7
+      49  - **Design przed kodem, na wspólnym canvasie:** 9 mocków (w tym
+           klikalny drawer z przeliczaniem słupków), iteracje po moich uw
+          agach, dopiero potem `theme.ts`.
+      50  - **Własne zasoby, sprawdzone:** dostarczyłem ikony i zdjęcie;
+          agent wychwycił, że pierwsze zdjęcie to nie AGM (sprzeczne z ko
+          ncepcją), więc podmieniłem je na właściwe.
+      51  - **„Gotowe” = sprawdzone na emulatorze:** font, przerywane obr
+          amowania i cień zweryfikowane zrzutem z Pixel_10 przez mobile-m
+          cp.
+      52 +                                                               
+      53 +## Sesja 05: dane, logika i ewaluacje przed UI (2026-12-09)    
+      54 +- **Prompt startowy jako kontrakt sesji:** przygotowany w poprz
+         +edniej sesji, z zakresem, kolejnością etapów i plikami do przec
+         +zytania. Start bez odtwarzania kontekstu z pamięci rozmowy.    
+      55 +- **Guardrail sprawdzony na starcie:** zanim ruszył kod, dopyta
+         +łem o limit debugowania (10 min / 3 próby), żeby obie strony gr
+         +ały według tych samych zasad.                                  
+      56 +- **Plan przed kodem, a w planie weryfikacja API w `node_module
+         +s`, nie z pamięci modelu:** wyszło, że `Gesture.Pan()` w Gestur
+         +e Handler 3.3 jest przestarzały (→ hooki `usePanGesture`), a `e
+         +xpo-image` renderuje SVG, więc nie potrzebujemy `react-native-s
+         +vg`. Jedna nowa zależność (AsyncStorage), sprawdzona w `bundled
+         +NativeModules.json`.                                           
+      57 +- **Logika przetestowana, zanim powstał ekran:** typy jako kont
+         +rakt wyjścia LLM, a ewaluacje (17 złotych przypadków + niezmien
+         +niki bezpieczeństwa) od razu w `npm test`: 36/36 w 3 s, bez emu
+         +latora.                                                        
+      58 +- **Małe commity po etapach:** etap A zamknięty commitem; UI w 
+         +następnej sesji z gotowym promptem startowym.                  
+  ⎿  Updated ClaudeWork\PLAN.md +62 -61
+       1 -# Plan                                                         
+       2 -                                                               
+       3 -> Budżet z maila: **max 2 h**. Decyzja autora (D-028): zakres =
+         - najlepszy produkt, a README podaje realny czas i dlaczego. Lim
+         -it debugowania (D-009) zostaje.                                
+       4 -> Budżet pierwotny: max 2 h pracy nad aplikacją. Deadline: 7 dn
+         -i od maila (uzupełnij datę: `____`).                           
+       5 -> Zasada: najpierw coś działającego end-to-end, potem polish. Z
+         -akres tnij bez litości.                                        
+       6 -                                                               
+       7 -## Etap 0: Setup (≈10 min) ✅ w trakcie                        
+       8 -- [x] Projekt Expo (SDK 58, expo-router, TypeScript)           
+       9 -- [x] Struktura `ClaudeWork/`, `CLAUDE.md`, pliki robocze      
+      10 -- [x] Publiczne repo na GitHubie                               
+      11 -- [x] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 p
+         -rzez Expo Go (`npx expo start` → `a`): Expo Go 58.0.6, OK (sesj
+         -a 02)                                                          
+      12 -- [x] Audyt: `expo-doctor` 20/20 (po `expo install --fix`), `ts
+         -c` OK, `expo lint` OK → D-013, D-014                           
+      13 -- [~] Wyczyszczenie szablonu: kod demo usunięty (sesja 04); **z
+         -ostało** odinstalowanie nieużywanych zależności z D-015        
+      14 -- [x] Narzędzia AI wg decyzji autora (D-016): plugin expo, mobi
+         -le-mcp, `.claude/settings.json` + hook typecheck               
+      15 -- [x] Zależności zainstalowane (D-015): `expo-haptics`, `jest-e
+         -xpo` + `jest` 30 (test dymny OK)                               
+      16 -                                                               
+      17 -## Etap 1: Research i koncepcja (≈15 min)                      
+      18 -- [x] Research: Autofixer, konkurencja, potrzeby kierowcy → `RE
+         -SEARCH.md`                                                     
+      19 -- [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy 
+         -→ części + trudność naprawy)                                   
+      20 -- [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debug
+         -owania → `CLAUDE.md`                                           
+      21 -- [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepc
+         -ja-v2.md` (zapisany, **niewykonany**)                          
+      22 -- [x] Sesja 02: audyt setupu (środowisko, zależności, skille/MC
+         -P) → `sessions/02-prompt-startowy.md`                          
+      23 -- [x] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md` (D-017…D-02
+         -8), `RESEARCH.md`, `DESIGN.md` (sesja 03)                      
+      24 -- [x] Sesja stylów (wymagania autora) → kierunek wizualny: `pla
+         -ns/02-kierunek-wizualny.md`, canvas z 9 mockami, D-029…D-031 (s
+         -esja 04)                                                       
+      25 -- [x] Biblioteki wybrane i zweryfikowane pod SDK 58 / Expo Go →
+         - D-006 (własny drawer), D-007 (wykres na `View`), D-015        
+      26 -- [x] Model danych: typy w `src/types` (kontrakt LLM), dane w `
+         -src/data/*.json` (sesja 05)                                    
+      27 -                                                               
+      28 -## Etap 2: Ekran główny (≈40 min)                              
+      29 -- [x] Design tokens w `src/constants/theme.ts` (kolory, typogra
+         -fia, spacing, cień, ruch, dwie pewności) + Host Grotesk; podglą
+         -d sprawdzony na Pixel_10 (sesja 04)                            
+      30 -- [x] Logika w `src/lib` (dopasowanie tekstu, `applyFollowUp`, 
+         -pilność, serwis zależny od przebiegu, wskazówki bez powtórzeń),
+         - bez JSX (sesja 05)                                            
+      31 -- [ ] Sekcje ekranu generowane z danych (karty/lista)          
+      32 -- [ ] Interakcja, która zmienia stan ekranu (+ haptyka)        
+      33 -                                                               
+      34 -## Etap 3: Drawer (≈30 min)                                    
+      35 -- [ ] Przycisk → drawer z dołu, sprężyste otwieranie, zamykanie
+         - gestem                                                        
+      36 -- [ ] Losowy tekst (inny przy każdym otwarciu: bez powtórzeń po
+         -d rząd)                                                        
+      37 -- [ ] Obraz                                                    
+      38 -- [ ] Wykres (animowany)                                       
+      39 -- [ ] Staggered pojawianie się elementów                       
+      40 -- [ ] Haptyka: otwarcie, zamknięcie, „snap” punktów            
+     … +83 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\sessions\README.md +24 -21
+       1 -# Eksporty sesji Claude Code                                   
+       2 -                                                               
+       3 -Wymóg oddania: zrzut sesji z promptami i odpowiedziami. Bez teg
+         -o zadanie nie jest oceniane.                                   
+       4 -                                                               
+       5 -## Jak eksportować                                             
+       6 -                                                               
+       7 -Na koniec każdej sesji (oraz **przed `/clear` i `/compact`**) w
+         -pisz w Claude Code:                                            
+       8 -                                                               
+       9 -```                                                            
+      10 -/export ClaudeWork/sessions/NN-krotki-opis.txt                 
+      11 -```                                                            
+      12 -                                                               
+      13 -Konwencja nazw: `01-setup-i-koncepcja.txt`, `02-ekran-glowny.tx
+         -t`, `03-drawer.txt`, ...                                       
+      14 -                                                               
+      15 -## Spis sesji                                                  
+      16 -                                                               
+      17 -| Nr | Data | Zakres | Plik |                                  
+      18 -|---|---|---|---|                                              
+      19 -| 01 | 2026-12-09 | Analiza zadania, init, repo, research rynku
+         -, zasady WCAG/UX, koncepcja v2 + 2 review agentów | `01-setup-r
+         -esearch-koncepcja.txt` |                                       
+      20 -| 02 | 2026-12-09 | Audyt setupu: doctor/tsc/lint, start w Expo
+         - Go na Pixel_10, weryfikacja bibliotek pod SDK 58, propozycje s
+         -killi/MCP/ustawień Claude Code | prompt: `02-prompt-startowy.md
+         -`, eksport: `02-audyt-setupu.txt` |                            
+      21 -| 03 | — | Wykonanie planu 01 (koncepcja v2) | prompt: `03-prom
+         -pt-startowy.md` |                                              
+       1 +# Eksporty sesji Claude Code                                   
+       2 +                                                               
+       3 +Wymóg oddania: zrzut sesji z promptami i odpowiedziami. Bez teg
+         +o zadanie nie jest oceniane.                                   
+       4 +                                                               
+       5 +## Jak eksportować                                             
+       6 +                                                               
+       7 +Na koniec każdej sesji (oraz **przed `/clear` i `/compact`**) w
+         +pisz w Claude Code:                                            
+       8 +                                                               
+       9 +```                                                            
+      10 +/export ClaudeWork/sessions/NN-krotki-opis.txt                 
+      11 +```                                                            
+      12 +                                                               
+      13 +Konwencja nazw: `01-setup-i-koncepcja.txt`, `02-ekran-glowny.tx
+         +t`, `03-drawer.txt`, ...                                       
+      14 +                                                               
+      15 +## Spis sesji                                                  
+      16 +                                                               
+      17 +| Nr | Data | Zakres | Plik |                                  
+      18 +|---|---|---|---|                                              
+      19 +| 01 | 2026-12-09 | Analiza zadania, init, repo, research rynku
+         +, zasady WCAG/UX, koncepcja v2 + 2 review agentów | `01-setup-r
+         +esearch-koncepcja.txt` |                                       
+     … +5 lines (ctrl+o to expand)
+
+● Bash(sed -i 's/^> Status: \*\*ZAAKCEPTOWANY, W REALIZACJI\*\* (sesja 05,
+      2026-12-09)\./> Status: **W REALIZACJI**: etap A wykonany w sesji 05
+      (2026-12-09), etapy B–E…)
+  ⎿  > Status: **W REALIZACJI**: etap A wykonany w sesji 05 (2026-12-09), e
+     tapy B–E w sesji 06. Plik powstał w plan mode z losową nazwą i dostał
+     nazwę wg konwencji.
+     … +49 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\plans\03-ekrany-i-scenariusze.md +1 -1
+      1  # Plan 03: Ekrany i scenariusze (dane → ekran główny → drawer →
+         haptyka)
+      2 
+      3 -> Status: **ZAAKCEPTOWANY, W REALIZACJI** (sesja 05, 2026-12-09)
+        -. Plik powstał w plan mode z losową nazwą i dostał nazwę wg konw
+        -encji.                                                          
+      3 +> Status: **W REALIZACJI**: etap A wykonany w sesji 05 (2026-12-
+        +09), etapy B–E w sesji 06. Plik powstał w plan mode z losową naz
+        +wą i dostał nazwę wg konwencji.                                 
+      4 
+      5  ## Context
+      6  Styl i tokeny są gotowe (sesja 04: `theme.ts`, Host Grotesk, can
+         vas z mockami). W `src/app/index.tsx` jest tylko tymczasowy podg
+         ląd tokenów. Teraz budujemy działającą aplikację, która przechod
+         zi scenariusz demo z `CONCEPT.md` §12 (READY → pytanie o trójkąt
+          → przeliczenie → 0 zł → AGM → Pokaż mechanikowi → Ostatnia diag
+         noza → czerwona kontrolka = „Nie jedź”). Wzór wizualny: 7 artboa
+         rdów z canvasu (przeczytane: Home, HomeParts, PartsResults, Draw
+         er, Drawer2, Korekta, HomeAfter). Odstępy, teksty i hierarchię b
+         iorę 1:1 z mocków, wartości tylko z `theme.ts`.
+
+● Commituję. Zatwierdź w oknie uprawnień.
+
+  Pushed to master, ran 1 shell command (ctrl+o to expand)
+
+● Etap A jest zacommitowany (a0d704b) i wypchnięty na master.
+
+  W tym samym commicie są też rzeczy z końca sesji:
+  - plan ClaudeWork/plans/03-ekrany-i-scenariusze.md ze statusem „etap A
+    wykonany”,
+  - wpis o sesji 05 w AI_WORKFLOW.md,
+  - nowy wiersz w dzienniku czasu w PLAN.md,
+  - uzupełniony spis sesji w sessions/README.md: brakowało wierszy 03–05,
+    dodałem też 06.
+
+  Snapshot pamięci w ClaudeWork/claude-memory/ nie wymagał zmian, bo w tej sesji
+  nie doszły nowe wpisy.
+
+  Prompt do następnej rozmowy jest w ClaudeWork/sessions/06-prompt-startowy.md.
+  Obejmuje:
+  - etapy B–E planu 03 (ekran główny, wyszukiwarka, drawer, haptyka),
+  - listę gotowych funkcji z src/lib, żeby nikt ich nie pisał drugi raz,
+  - ustalenia o API (hooki GH 3, SVG przez expo-image), żeby nie sprawdzać ich
+    ponownie,
+  - zasoby do zrobienia na starcie: portret Adama i logo z canvasu oraz
+    zmniejszenie agm.png.
+
+  Przed /clear:
+  1. Wpisz /export ClaudeWork/sessions/05-dane-i-logika.txt.
+  2. Eksport powstanie już po tym commicie, więc trzeba go dodać do repo osobno.
+     Najprościej na starcie sesji 06, razem z pierwszym commitem.
+  3. Po /clear wklej treść 06-prompt-startowy.md jako pierwszą wiadomość.
+
+✻ Churned for 57s · done 3:16 PM

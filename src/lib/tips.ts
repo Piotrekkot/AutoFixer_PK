@@ -9,3 +9,13 @@ export function pickTipIndex(count: number, lastIndex: number | undefined, rando
   const i = Math.floor(random() * (count - 1));
   return i >= lastIndex ? i + 1 : i;
 }
+
+/** Ostatnio pokazana wskazówka per naprawa: żyje przez sesję, żeby kolejne otwarcie drawera dało inną. */
+const lastShown = new Map<string, number>();
+
+/** Indeks wskazówki na to otwarcie drawera (wywołać raz przy montowaniu). */
+export function nextTipIndex(key: string, count: number, random: () => number = Math.random): number {
+  const i = pickTipIndex(count, lastShown.get(key), random);
+  lastShown.set(key, i);
+  return i;
+}

@@ -5,15 +5,15 @@ import { Button } from '@/components/ui/Button';
 import { useAppState } from '@/lib/app-state';
 import { haptic } from '@/lib/haptics';
 
-type Props = { name: string; primary?: boolean };
+type Props = { name: string; primary?: boolean; label?: string };
 
 /** „Do koszyka”: licznik w nagłówku + zmiana etykiety + haptyka success (nigdy sama haptyka). */
-export function AddToCartButton({ name, primary }: Props) {
+export function AddToCartButton({ name, primary, label = 'Do koszyka' }: Props) {
   const { dispatch } = useAppState();
   const [added, setAdded] = useState(false);
   return (
     <Button
-      label={added ? 'W koszyku' : 'Do koszyka'}
+      label={added ? 'W koszyku' : label}
       icon={added ? 'check' : undefined}
       iconPosition="start"
       variant={primary && !added ? 'primary' : 'secondary'}

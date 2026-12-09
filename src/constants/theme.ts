@@ -64,6 +64,10 @@ export const colors = {
   disabledLabel: palette.slate,
 
   backdrop: 'rgba(27, 36, 49, 0.5)',
+  /** Podkładka pod napis na zdjęciu („zdjęcie poglądowe”): tekst granatowy ≥ 12:1. */
+  imageTag: 'rgba(255, 255, 255, 0.92)',
+  /** Uchwyt drawera: dekoracja (gest ma alternatywy: ✕, tło, „wstecz”). */
+  handle: palette.mist,
   focusRing: palette.navy,
 
   /** Pilność: zawsze kolor + ikona + tekst (WCAG 1.4.1). Tekst na tincie ≥ 5,7:1. */
@@ -121,6 +125,18 @@ export const layout = {
   fieldHeight: 52,
   buttonHeight: 48,
   buttonHeightLarge: 52,
+} as const;
+
+/**
+ * Drawer (D-006, D-032): snap 1 = 82% ekranu (diagnoza), snap 2 = pełna wysokość pod safe area.
+ * `overdrag`: biały zapas pod arkuszem, żeby przy gumowym oporze nie było widać dziury.
+ */
+export const sheetLayout = {
+  peek: 0.82,
+  handle: { width: 36, height: 4 },
+  overdrag: 160,
+  /** Mniej niż tyle punktów ruchu to tap (np. ✕ w nagłówku), nie przeciąganie. */
+  activeOffset: 8,
 } as const;
 
 export const radius = { bar: 4, segment: 6, control: 8, card: 8, sheet: 16, pill: 999 } as const;
@@ -185,6 +201,8 @@ export const motion = {
   /** cubic-bezier dla `Easing.bezier(...)`: szybki start, miękkie lądowanie. */
   easing: [0.2, 0.8, 0.2, 1] as const,
   stagger: 40,
+  /** „Adam analizuje…”: krótki stan, żeby przeliczenie było widać jako pracę, nie skok. */
+  analyze: 600,
   pressScale: 0.97,
 } as const;
 

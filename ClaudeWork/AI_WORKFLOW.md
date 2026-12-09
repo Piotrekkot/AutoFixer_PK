@@ -63,3 +63,10 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
 - **Weryfikacja na emulatorze wyłapała to, czego nie złapie `tsc`:** klawiatura zasłaniała pole przebiegu (edge-to-edge na Androidzie 15+), a treść wjeżdżała pod pasek statusu. Obie rzeczy poprawione i sprawdzone drugim zrzutem.
 - **Limit debugowania w praktyce:** zawieszone Expo Go zdiagnozowane w ~6 min (Metro działał, telefon go nie widział) i obejście przez `adb reverse`, bez kręcenia się w kółko.
 - **Moja decyzja o zasobach:** agent zgłosił niezgodność zdjęcia akumulatora z danymi (marka, pojemność); zostawiłem zdjęcie jako poglądowe, ale w lżejszym JPG (97 KB zamiast 2,3 MB).
+
+## Sesja 07: drawer z diagnozą (2026-12-09)
+- **Ciągłość bez strat:** prompt startowy wskazał gotowy kod („nie przepisuj, używaj”) i miejsce podpięcia drawera, więc sesja poszła prosto do implementacji etapu C bez ruszania etapów A i B.
+- **Skill zamiast pamięci modelu:** przed drawerem agent przeczytał skill `expo-animation` (rzut palcem zamiast progu dystansu, prędkość przekazana do sprężyny, animacje na wątku UI) i sprawdził sygnatury Gesture Handler 3 w `node_modules`.
+- **Scenariusz §12 przeklikany na emulatorze, nie „na słowo”:** chip → przeliczenie → snap 2 gestem → Share → koszyk → „Nie jedź” → tryb serwisowy z korektą. Zrzut wyłapał błąd niewidoczny w `tsc`: przy edge-to-edge `useWindowDimensions` zaniża wysokość, więc stopka wisiała nad krawędzią. Poprawione pomiarem kontenera (`onLayout`).
+- **Higiena diffu:** formatter bez konfiguracji w repo przestawił styl plików; agent to zauważył i przywrócił oryginalne formatowanie, żeby w commicie były tylko realne zmiany.
+- **Bezpieczniki działają:** niechlujna komenda z `rm` została zablokowana przez kontrolę bezpieczeństwa; agent przepisał krok bez kasowania zamiast obchodzić blokadę.

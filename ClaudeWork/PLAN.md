@@ -32,12 +32,12 @@
 - [x] Interakcja, która zmienia stan ekranu: korekta przebiegu przelicza listę; „Do koszyka” + haptyka success (sesja 06)
 
 ## Etap 3: Drawer (≈30 min)
-- [ ] Przycisk → drawer z dołu, sprężyste otwieranie, zamykanie gestem
-- [ ] Losowy tekst (inny przy każdym otwarciu: bez powtórzeń pod rząd)
-- [ ] Obraz
-- [ ] Wykres (animowany)
-- [ ] Staggered pojawianie się elementów
-- [ ] Haptyka: otwarcie, zamknięcie, „snap” punktów
+- [x] Przycisk → drawer z dołu, sprężyste otwieranie, zamykanie gestem (rzut palcem, 2 snapy; ✕ / tło / „wstecz”) (sesja 07, etap C)
+- [x] Losowy tekst (inny przy każdym otwarciu: bez powtórzeń pod rząd): „Wskazówka Adama”, `nextTipIndex`
+- [x] Obraz: zdjęcie poglądowe AGM w karcie części
+- [x] Wykres (animowany): przyczyny z przeliczeniem po odpowiedzi + „Zużycie” w trybie serwisowym
+- [x] Staggered pojawianie się elementów (wiersze wykresu, 40 ms)
+- [~] Haptyka: otwarcie, snap, wybór, koszyk, „Nie jedź” (zamknięcie celowo bez haptyki, `theme.haptics`); **test na telefonie: etap D**
 
 ## Etap 3b: Ewaluacje i kontrakt LLM (D-027)
 - [x] `evals/`: 17 złotych przypadków + niezmienniki bezpieczeństwa, `npm test` 36/36 (sesja 05)
@@ -60,3 +60,5 @@
 | 2026-12-09 | 03 | Wykonanie planu 01 (koncepcja v2 do plików), weryfikacja narzędzi po zmianie katalogu startowego | |
 | 2026-12-09 | 04 | Kierunek wizualny: styl AF + prompt, mocki na canvasie, tryb „Szukam części”, `theme.ts`, czyszczenie szablonu | |
 | 2026-12-09 | 05 | Plan 03 (ekrany i scenariusze), etap A: typy, dane JSON, logika `src/lib`, ewaluacje 36/36 | |
+| 2026-12-09 | 06 | Etap B: ekran główny (oba tryby), wyszukiwarka części, zestaw UI | |
+| 2026-12-09 | 07 | Etap C: drawer (`BottomSheet`) + diagnoza, tryb serwisowy, „Jeśli trzeba wymienić” | |

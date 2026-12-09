@@ -12,6 +12,7 @@ const LINE = {
   cart: require('@/assets/svgs/line/cart.svg'),
   check: require('@/assets/svgs/line/check.svg'),
   'chevron-right': require('@/assets/svgs/line/chevron-right.svg'),
+  'chevron-up': require('@/assets/svgs/line/chevron-up.svg'),
   close: require('@/assets/svgs/line/close.svg'),
   filter: require('@/assets/svgs/line/filter.svg'),
   frost: require('@/assets/svgs/line/frost.svg'),
