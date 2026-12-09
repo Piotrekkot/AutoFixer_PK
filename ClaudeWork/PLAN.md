@@ -10,8 +10,11 @@
 - [ ] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 przez Expo Go (`npx expo start` → `a`)
 - [ ] Wyczyszczenie szablonu (usunięcie zakładek/ekranów demo)
 
-## Etap 1: Koncepcja (≈15 min)
-- [ ] Domknąć `CONCEPT.md`: ekran główny, przycisk, zawartość drawera, kierunek wizualny
+## Etap 1: Research i koncepcja (≈15 min)
+- [x] Research: Autofixer, konkurencja, potrzeby kierowcy → `RESEARCH.md`
+- [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy → części + trudność naprawy)
+- [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debugowania → `CLAUDE.md`
+- [ ] Przepisać `CONCEPT.md` na podstawie researchu: ekran główny, przycisk, zawartość drawera, kierunek wizualny
 - [ ] Wybrać biblioteki (drawer, wykres, haptyka) → `DECISIONS.md`
 - [ ] Model danych: typy w `src/types`, przykładowe dane w `src/data/*.json`
 

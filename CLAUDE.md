@@ -10,7 +10,9 @@ Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/start/oferta.m
 | Plik | Po co |
 |---|---|
 | `ClaudeWork/PLAN.md` | Etapy, budżet czasu, checklista: **źródło prawdy o tym, co dalej** |
+| `ClaudeWork/RESEARCH.md` | Research rynku i potrzeb kierowcy, analiza pomysłu: **uzasadnienie wszystkich decyzji produktowych** |
 | `ClaudeWork/CONCEPT.md` | Wizja produktu i ekranu głównego |
+| `ClaudeWork/DESIGN.md` | Zasady WCAG 2.2 AA + współczesny UX/UI: **obowiązkowe przy każdym komponencie** |
 | `ClaudeWork/DECISIONS.md` | Dziennik decyzji (ADR-light). Każda nietrywialna decyzja trafia tutaj |
 | `ClaudeWork/SUBMISSION.md` | Checklista rzeczy do odesłania + szkice tekstów |
 | `ClaudeWork/TIPS.md` | Tipy mobile/UX dla autora (dopisuj nowe, gdy się pojawią) |
@@ -36,8 +38,27 @@ Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/start/oferta.m
    - `src/types/`: typy domenowe
    - `src/lib/` lub `src/hooks/`: logika (np. wyliczanie stanu auta z danych), bez JSX
    - `src/constants/theme.ts`: kolory, typografia, odstępy (design tokens). Żadnych „magicznych” kolorów w komponentach.
-5. **Commity małe i opisowe** (po polsku lub angielsku, konsekwentnie), po każdym działającym etapie.
+5. **Git: jedna gałąź `master`**, bez feature branchy i PR-ów. Commity małe i opisowe, po każdym działającym etapie, a potem push.
 6. **Decyzje → `DECISIONS.md`, postęp → `PLAN.md`** (odhaczaj zadania, wpisuj czas).
+7. **Projektowanie wg `ClaudeWork/DESIGN.md`.** W skrócie:
+   - kontrast tekstu 4.5:1, a UI i wykresów 3:1;
+   - kolor nigdy nie jest jedynym nośnikiem informacji;
+   - cele dotyku ≥ 48 dp;
+   - każdy gest ma alternatywę (przycisk), na przykład drawer zamykany też przyciskiem, tapnięciem w tło i „wstecz”;
+   - `accessibilityRole`/`Label`/`State` na elementach interaktywnych, tekstowa alternatywa dla wykresu;
+   - respektowanie „Ogranicz animacje”;
+   - tokeny z `theme.ts`, jedna główna akcja na ekran, ruch i haptyka tylko z celem.
+
+## ⏱️ Limit debugowania (twardy)
+
+Mamy tylko 2 h. **Jeden problem (błąd, nieposłuszna animacja, konflikt wersji) może zająć maks. ~10 minut lub 3 nieudane próby, cokolwiek nastąpi pierwsze.**
+
+- Na starcie debugowania zanotuj czas (`date`), żeby limit był mierzalny.
+- Po przekroczeniu limitu **przerwij i zapytaj autora**. Pokaż:
+  1. co już wiadomo (objaw, sprawdzone hipotezy),
+  2. 2–3 opcje: kolejna konkretna hipoteza / obejście / uproszczenie albo wycięcie funkcji (→ README „Co dalej”),
+  3. swoją rekomendację.
+- Nie kręć się w kółko tą samą poprawką. Druga identyczna porażka oznacza zmianę podejścia albo pytanie.
 
 ## Tryb „mentor”
 

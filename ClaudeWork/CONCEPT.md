@@ -1,6 +1,6 @@
 # Koncepcja
 
-> Status: **SZKIC / propozycja Claude**. To ma być Twoja wizja, więc zmieniaj, wykreślaj i dopisuj. Otwarte pytania na dole.
+> ⚠️ Status: **NIEAKTUALNE, do przepisania** na podstawie `RESEARCH.md` (sekcja 5: analiza pomysłu autora i rekomendacja). Poniżej pierwszy szkic, zostawiony dla historii.
 
 ## 1. Kontekst produktu (z oferty)
 

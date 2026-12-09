@@ -22,6 +22,18 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 ### D-005 ✅ Dokumentacja robocza po polsku
 - **Dlaczego:** firma i rekruterzy polscy. README można rozważyć dwujęzyczne (wymóg: dobra komunikacja PL/EN).
 
+### D-008 ✅ Jedna gałąź `master`, bez PR-ów
+- **Dlaczego:** brak środowisk i wersji, bo to prototyp na 2 h. Gałęzie i PR-y to narzut bez wartości. Historia commitów i tak pokazuje proces.
+
+### D-009 ✅ Twardy limit debugowania: ~10 min lub 3 próby na problem
+- **Dlaczego:** budżet 2 h. Po limicie Claude przerywa i pyta: dalej / obejście / wycinamy. Szczegóły w `CLAUDE.md`.
+
+### D-010 ✅ Projektowanie wg WCAG 2.2 AA + zasad z `DESIGN.md`
+- **Dlaczego:** „smak i detale” to kryterium oceny, a dostępność jest jego częścią. Świadome odstępstwo: blokada orientacji pionowej (prototyp).
+
+### D-011 ✅ Research przed koncepcją
+- **Dlaczego:** pomysł na ekran ma wynikać z potrzeb kierowcy i strategii Autofixera, nie z intuicji. Wyniki w `RESEARCH.md`.
+
 ### D-006 🟡 Drawer: `@gorhom/bottom-sheet` vs własny na Reanimated + Gesture Handler
 - **Za gorhom:** gotowe gesty, snap points, backdrop, dobrze przetestowane; szybciej.
 - **Za własnym:** pełna kontrola nad „feelingiem” sprężyny, a w kodzie widać umiejętności.
