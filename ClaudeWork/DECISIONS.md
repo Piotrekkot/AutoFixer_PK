@@ -141,7 +141,7 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 - **Decyzje autora:** jasne tło jak sklep (zamiast ciemnej zieleni z promptu), font Host Grotesk (zamiast Montserrat AF), logo AF i portret Adama w UI.
 - **Korekty promptu (WCAG):** przycisk `#c2410c` zamiast `#ea580c` (biały 5,18:1 vs 3,56:1), zieleń pewności `#047857` zamiast mięty `#3fe0c5`, display 34 px zamiast 90 px (skala telefonu).
 - **Ikony:** zestaw SVG od autora (SVG Repo, styl „flat circle”) przekolorowany do palety skryptem `scripts/recolor-icons.js` → `assets/svgs/autofixer/`. Reguła: ilustracja = znaczenie/stan (32–52 px), ikona liniowa = akcja. **Licencję ikon sprawdza autor** (ew. atrybucja w README).
-- **Mocki:** canvas „Autofixer: kierunek wizualny (mocki)” (prywatny artefakt; 9 artboardów, drawer klikalny).
+- **Mocki:** canvas „Autofixer: kierunek wizualny (mocki)” (prywatny artefakt, link nieudostępniany; 9 artboardów, drawer klikalny). Eksport do repo: `ClaudeWork/design/mocki-sesja-04.pdf`.
 - **Odrzucone:** paleta z promptu (słabe skojarzenie z AF), Montserrat (szeroki, słabszy w małych rozmiarach).
 
 ### D-030 ✅ Forma dwóch pewności (realizacja D-023)

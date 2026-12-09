@@ -9,6 +9,7 @@ Odpowiedź na maila rekrutacyjnego. **Bez eksportu sesji zadanie nie jest ocenia
 - [ ] **Eksport(y) sesji AI** z `ClaudeWork/sessions/` (w repo i/lub jako załącznik)
 - [ ] Workflow z AI w kilku zdaniach (szkic niżej)
 - [ ] README → „Co dalej”: czego nie zdążyłem
+- [ ] README: link do mocków UI sprzed kodu (`ClaudeWork/design/mocki-sesja-04.pdf`) jako dowód procesu „design przed kodem”
 
 ## Szkic: opis decyzji (3–5 zdań)
 

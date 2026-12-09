@@ -58,6 +58,8 @@ Tytuł: „Autofixer: kierunek wizualny (mocki)”. Artboardy telefonu 390×844,
 
 Uwaga: skilla „frontend-design” nie ma w tej sesji, więc używam typu **Design** (canvas) z serwera artefaktów, czyli tego samego narzędzia.
 
+**Eksport mocków:** `ClaudeWork/design/mocki-sesja-04.pdf` (canvas pozostaje prywatny).
+
 ## 5. Po akceptacji mocków
 - `npx expo install @expo-google-fonts/host-grotesk` (0.4.1 jest na npm; przed instalacją sprawdzę, czy `useFonts` w SDK 58 działa w Expo Go).
 - `src/constants/theme.ts`: `colors` (semantyczne nazwy), `type` (skala + wagi + `tabular`), `space` (4/8), `radius`, `shadow` (jedno źródło światła), `motion` (sprężyny, czasy, stagger), `certainty` (style „szkic” / „pewne”). Bez JSX, bez magicznych wartości w komponentach.
