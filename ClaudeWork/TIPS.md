@@ -1,0 +1,52 @@
+# Tipy: mobile / Expo / UX
+
+Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy ostatnio robiłem mobile, oraz detale, na które patrzą oceniający.
+
+## Uruchamianie i środowisko
+
+- **Expo Go zamiast builda natywnego.** `npx expo start`, a potem w terminalu `a` (otwiera na uruchomionym emulatorze). Najpierw włącz emulator z Android Studio (Device Manager → Pixel_10 ▶).
+- **Zawsze `npx expo install <pakiet>`**, nigdy `npm install`. Expo dobiera wersję zgodną z SDK 58; zła wersja = crash w Expo Go.
+- **Java 1.8 na PATH** nie przeszkadza w Expo Go. Gdyby kiedyś był potrzebny `npx expo run:android`, ustaw `JAVA_HOME` na JDK z Android Studio: `C:\Program Files\Android\Android Studio\jbr`.
+- Szybkie akcje w terminalu Metro: `r` przeładowanie, `m` menu deweloperskie, `j` debugger. Po instalacji paczki czasem potrzebny `npx expo start -c` (czyści cache).
+- Fast Refresh zachowuje stan komponentu. Jeśli coś „dziwnie” działa po edycji, zrób pełny reload (`r`).
+
+## Haptyka: ważne!
+
+- **Emulator Androida NIE wibruje.** Haptyki nie poczujesz ani nie zobaczysz na nagraniu. Testuj na prawdziwym telefonie: zainstaluj Expo Go i zeskanuj QR z terminala (ta sama sieć Wi-Fi).
+- Na nagraniu/w README warto wspomnieć, gdzie jest haptyka (np. napisy na nagraniu albo lista w README), bo oceniający jej nie poczuje z wideo.
+- Haptyka ma *wspierać* akcję, nie spamować: lekka przy otwarciu, „selection” przy snapie/przełączeniu, „success” przy ukończeniu czegoś.
+
+## Animacje (Reanimated 4)
+
+- Animacje działają na wątku UI (`useSharedValue`, `useAnimatedStyle`, `withSpring`/`withTiming`). Nie animuj przez `useState`, bo przycina.
+- Sprężyna > timing dla rzeczy „fizycznych” (drawer, karty). Timing dla kolorów/opacity.
+- Stagger: kolejne elementy z opóźnieniem 40–80 ms. Więcej wygląda ślamazarnie.
+- Gesty wymagają `GestureHandlerRootView` w root layoucie.
+- Szanuj „Reduce motion” (`useReducedMotion` z Reanimated): ładny detal dostępności.
+
+## Layout na Androidzie (Pixel 10)
+
+- Android 15+ wymusza **edge-to-edge**: treść wchodzi pod status bar i pasek nawigacji. Używaj `useSafeAreaInsets()` / `SafeAreaView` z `react-native-safe-area-context` (nie tej z `react-native`!).
+- Drawer/przycisk na dole: dodaj `insets.bottom`, inaczej wejdzie pod gesture bar.
+- Minimalny obszar dotyku: **48×48 dp** (Android) / 44 pt (iOS). Mały przycisk = `hitSlop`.
+
+## Smak i detale (oceniane!)
+
+- Siatka odstępów 4/8 pt (4, 8, 12, 16, 24, 32). Jedna skala w `theme.ts`.
+- 3–4 rozmiary fontu na ekranie, hierarchia przez rozmiar **i** grubość **i** kolor (przygaszony tekst drugorzędny).
+- Liczby (km, zł, %) z `fontVariant: ['tabular-nums']`, żeby nie „skakały” przy animacji.
+- Kolor niesie znaczenie (stany), a nie dekorację. Kontrast tekstu min. 4.5:1.
+- Stany: ładowanie / puste / błąd też są designem (np. „Wszystko zrobione 🎉”).
+- Feedback na dotyk: `Pressable` + lekkie zmniejszenie (scale 0.97) na press-in.
+
+## Nagranie ekranu
+
+- Emulator: `…` (Extended controls) → **Record and playback** → nagraj i zapisz (webm/gif).
+- Alternatywa: `adb shell screenrecord /sdcard/demo.mp4` (Ctrl+C, aby zakończyć), potem `adb pull /sdcard/demo.mp4`.
+- Przed nagraniem: ukryj overlay dev (wyłącz Performance Monitor), ustaw pełną baterię/zegar w emulatorze (opcjonalnie: tryb demo).
+
+## Praca z Claude Code (to też jest oceniane)
+
+- Prompt = kontekst + cel + kryterium „gotowe”. Lepiej „Zrób X, sprawdź tsc i lint, pokaż mi plan przed edycją” niż „zrób X”.
+- Mów, co sprawdziłeś sam („na emulatorze drawer przycina przy zamykaniu, popraw”). To pokazuje, że weryfikujesz AI.
+- **`/export` na koniec każdej sesji** i przed `/clear` lub `/compact`. Zapisuj do `ClaudeWork/sessions/`.

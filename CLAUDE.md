@@ -1,0 +1,48 @@
+@AGENTS.md
+
+# AutoFixer_PK: zadanie rekrutacyjne (Fullstack Software Engineer, AI-native)
+
+Aplikacja Expo pokazująca wizję **ekranu głównego** produktu AI dla kierowców (Autofixer).
+Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/start/oferta.md`.
+
+## Pliki robocze (czytaj na starcie każdej sesji)
+
+| Plik | Po co |
+|---|---|
+| `ClaudeWork/PLAN.md` | Etapy, budżet czasu, checklista: **źródło prawdy o tym, co dalej** |
+| `ClaudeWork/CONCEPT.md` | Wizja produktu i ekranu głównego |
+| `ClaudeWork/DECISIONS.md` | Dziennik decyzji (ADR-light). Każda nietrywialna decyzja trafia tutaj |
+| `ClaudeWork/SUBMISSION.md` | Checklista rzeczy do odesłania + szkice tekstów |
+| `ClaudeWork/TIPS.md` | Tipy mobile/UX dla autora (dopisuj nowe, gdy się pojawią) |
+| `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export`): **obowiązkowe do oddania** |
+
+## Twarde ograniczenia zadania
+
+- React Native + Expo + TypeScript, start przez `npx expo start`, emulator Android (Pixel_10).
+- **Bez backendu i logowania.** Dane lokalnie w JSON.
+- Budżet: **max 2 h pracy**. Lepiej mniej, a dopracowane. Pilnuj zakresu, a pomysły „na później” zapisuj w README → „Co dalej”.
+- Wymagany drawer (przycisk → panel): losowy tekst (inny przy każdym otwarciu), obraz, wykres, płynna animacja, zamykanie gestem, haptyka.
+- Oceniane: smak (typografia, odstępy, kolory, hierarchia), ruch + haptyka, sens dla kierowcy, kod (typy, dane oddzielone od widoku), workflow z AI, komunikacja.
+
+## Zasady pracy
+
+1. **Najpierw plan, potem kod.** Przed większą zmianą: krótki plan w odpowiedzi, a po akceptacji implementacja.
+2. **Biblioteki tylko kompatybilne z Expo Go** (bez development builda). Instalacja wyłącznie przez `npx expo install`. Przed użyciem API sprawdź dokumentację SDK 58 (patrz AGENTS.md).
+3. **Weryfikacja po każdym etapie:** `npx tsc --noEmit` i `npx expo lint`, a następnie podgląd na emulatorze. Nie deklaruj „gotowe” bez tego.
+4. **Struktura kodu:**
+   - `src/app/`: tylko ekrany/routing (expo-router)
+   - `src/components/`: komponenty UI
+   - `src/data/`: dane przykładowe `*.json`
+   - `src/types/`: typy domenowe
+   - `src/lib/` lub `src/hooks/`: logika (np. wyliczanie stanu auta z danych), bez JSX
+   - `src/constants/theme.ts`: kolory, typografia, odstępy (design tokens). Żadnych „magicznych” kolorów w komponentach.
+5. **Commity małe i opisowe** (po polsku lub angielsku, konsekwentnie), po każdym działającym etapie.
+6. **Decyzje → `DECISIONS.md`, postęp → `PLAN.md`** (odhaczaj zadania, wpisuj czas).
+
+## Tryb „mentor”
+
+Autor dawno nie pracował z aplikacjami mobilnymi. **Koryguj go wprost**, gdy proponuje coś nieoptymalnego dla mobile/UX/Expo, i dodawaj krótkie tipy (zapisuj trwałe w `TIPS.md`). Komunikacja po polsku.
+
+## Koniec sesji
+
+Przypomnij o: odhaczeniu `PLAN.md`, commicie i **`/export` do `ClaudeWork/sessions/`** (nazwa: `NN-krotki-opis.txt`).

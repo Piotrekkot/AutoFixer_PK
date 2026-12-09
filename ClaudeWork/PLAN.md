@@ -1,0 +1,44 @@
+# Plan
+
+> Budżet: **max 2 h** pracy nad aplikacją. Deadline: 7 dni od maila (uzupełnij datę: `____`).
+> Zasada: najpierw coś działającego end-to-end, potem polish. Zakres tnij bez litości.
+
+## Etap 0: Setup (≈10 min) ✅ w trakcie
+- [x] Projekt Expo (SDK 58, expo-router, TypeScript)
+- [x] Struktura `ClaudeWork/`, `CLAUDE.md`, pliki robocze
+- [x] Publiczne repo na GitHubie
+- [ ] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 przez Expo Go (`npx expo start` → `a`)
+- [ ] Wyczyszczenie szablonu (usunięcie zakładek/ekranów demo)
+
+## Etap 1: Koncepcja (≈15 min)
+- [ ] Domknąć `CONCEPT.md`: ekran główny, przycisk, zawartość drawera, kierunek wizualny
+- [ ] Wybrać biblioteki (drawer, wykres, haptyka) → `DECISIONS.md`
+- [ ] Model danych: typy w `src/types`, przykładowe dane w `src/data/*.json`
+
+## Etap 2: Ekran główny (≈40 min)
+- [ ] Design tokens w `src/constants/theme.ts` (kolory, typografia, spacing)
+- [ ] Logika stanu z danych (np. pilność pozycji serwisowych), w `src/lib`, bez JSX
+- [ ] Sekcje ekranu generowane z danych (karty/lista)
+- [ ] Interakcja, która zmienia stan ekranu (+ haptyka)
+
+## Etap 3: Drawer (≈30 min)
+- [ ] Przycisk → drawer z dołu, sprężyste otwieranie, zamykanie gestem
+- [ ] Losowy tekst (inny przy każdym otwarciu: bez powtórzeń pod rząd)
+- [ ] Obraz
+- [ ] Wykres (animowany)
+- [ ] Staggered pojawianie się elementów
+- [ ] Haptyka: otwarcie, zamknięcie, „snap” punktów
+
+## Etap 4: Polish i oddanie (≈25 min)
+- [ ] Przegląd detali: odstępy, hierarchia, safe area, status bar, stany puste
+- [ ] `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`
+- [ ] README (uruchomienie, decyzje, co dalej, workflow z AI)
+- [ ] Nagranie 30–60 s z emulatora
+- [ ] Eksport sesji → `ClaudeWork/sessions/`
+- [ ] Wszystko z `SUBMISSION.md` odhaczone, wysłany mail
+
+## Dziennik czasu
+
+| Data | Sesja | Co | Czas |
+|---|---|---|---|
+| 2026-12-09 | 01 | Analiza zadania, init projektu, pliki robocze, repo | |
