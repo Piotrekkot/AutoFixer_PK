@@ -76,6 +76,28 @@ Wniosek: przeważają stare auta po gwarancji, serwisowane poza ASO, z częstymi
 ### Rekomendacja
 Idźmy w Twój pomysł z korektami: **„Moje auto”** na górze ekranu (stan i prognoza kosztów), pod nim **„Co Cię czeka”** (z przebiegu i dat) plus **„Opisz objaw”** (chipy). Każda pozycja otwiera **drawer z diagnozą/rekomendacją**: insight AI (losowy), zdjęcie części z odznaką dopasowania, wskaźnik trudności i słupki *zrób sam vs warsztat*. Interakcja zmieniająca stan: „Zrobione” albo aktualizacja przebiegu, po której przelicza się stan i lista.
 
+## 6. Review 1: kierowca + właściciel warsztatu (sesja 01)
+Agent z dwiema rolami ocenił plan koncepcji pod kątem realizmu, zaufania i bezpieczeństwa. Przyjęte uwagi (⟵R1 w `CONCEPT.md`):
+- przypuszczenie AI i pewność katalogowa muszą różnić się **formą**, nie tylko etykietą;
+- czerwona kontrolka = „nie jedź”, bez koszyka, decyduje definicja objawu, nie model;
+- robocizna jako jawny wzór (norma × stawka), bez „zaoszczędzisz”;
+- pułapki naprawy (tryb READY, pomarańczowe przewody wysokiego napięcia, reset szyb) i uwaga o gwarancji warsztatów na części klienta;
+- prognoza kosztów jako przedział z podziałem, każda pozycja ze źródłem i „To się nie zgadza”.
+
+## 7. Review 2: Head of Product (wyróżnienie na tle kandydatów)
+- **Teza w README**: sprzedawca części, który umie powiedzieć „nic nie kupuj”;
+- linia „dlaczego tak sądzę” przy każdej przyczynie, pytanie doprecyzowujące jako moment „aha” (słupki się przeliczają);
+- drawer z 2 snapami = stopniowe odsłanianie (najpierw sprawdzenie za 0 zł, potem część);
+- dowód inżynierski: ewaluacje, typy jako kontrakt LLM, telemetria jako plan, gotowość na 30 min na żywo;
+- lista „czego NIE dodajemy” (health score, maskotka, gamifikacja, Lottie…);
+- uczciwie o czasie (mail: „max 2 h”).
+
+## 8. Wybór auta demo
+- W imporcie aut używanych prowadzą Opel Astra i VW Golf, ale to wybór oczywisty i bez ciekawego scenariusza.
+- **Toyota** jest w czołówce marek w PL, a Corolla/Auris to najpopularniejsze hybrydy. Hybrydy z lat 2013–2016 masowo wchodzą w wiek pogwarancyjny, czyli w wiek części zamiennych.
+- Typowy zimowy problem hybryd Toyoty: **„nie zapala się READY”**. Winny zwykle mały akumulator 12 V (AGM, w bagażniku), a nie bateria trakcyjna. Kierowcy często tego nie wiedzą i boją się kosztu baterii hybrydowej, więc to idealny przypadek dla „sprawdź za 0 zł” i „nigdy sam: wysokie napięcie”.
+- Źródła: research w sesji 01 (eksport `sessions/01-*`). Dane w prototypie (ceny, numery OE) są przykładowe.
+
 ## Źródła
 - [Autofixer: strona główna PL](https://pl.autofixer.com/)
 - [XYZ.pl: Autofixer ma 3 mln euro na rozwój (28.10.2026)](https://xyz.pl/autofixer-ma-3-mln-euro-na-rozwoj-chcemy-byc-na-wszystkich-najwazniejszych-rynkach-w-europie/)

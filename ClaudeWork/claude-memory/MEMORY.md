@@ -1,5 +1,6 @@
 - [Autofixer recruitment task](autofixer-recruitment-task.md) — Expo home screen + drawer, 2h budget, /export every session
-- [User wants mobile mentoring](user-mobile-mentoring.md) — rusty with mobile, correct him and give tips, Polish
+- [User wants mobile mentoring](user-mobile-mentoring.md) — rusty with mobile, correct them and give tips, Polish
 - [Autofixer: process artifacts in repo](autofixer-process-artifacts-in-repo.md) — plans/reviews public in ClaudeWork, AI_WORKFLOW entry + handoff prompt each session
-- [Commit only on approval](commit-only-on-approval.md) — never commit/push without explicit yes; show files + message first
-- [Autofixer dev setup](autofixer-dev-setup.md) — launch from repo root, OnePlus 8 Pro haptics, mobile-mcp, Stop hook, own drawer
+- [Commit only on approval](commit-only-on-approval.md) — commit/push only via manual-accept permission dialog (ask rules), never on chat "yes" alone
+- [Autofixer dev setup](autofixer-dev-setup.md) — sessions start in repo root (topic closed), OnePlus 8 Pro haptics, mobile-mcp, Stop hook, own drawer
+- [Autofixer product feedback](autofixer-product-feedback.md) — zero chores, calm motion, non-Claude look, no scope cuts, stand out

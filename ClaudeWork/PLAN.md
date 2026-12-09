@@ -1,6 +1,7 @@
 # Plan
 
-> Budżet: **max 2 h** pracy nad aplikacją. Deadline: 7 dni od maila (uzupełnij datę: `____`).
+> Budżet z maila: **max 2 h**. Decyzja autora (D-028): zakres = najlepszy produkt, a README podaje realny czas i dlaczego. Limit debugowania (D-009) zostaje.
+> Budżet pierwotny: max 2 h pracy nad aplikacją. Deadline: 7 dni od maila (uzupełnij datę: `____`).
 > Zasada: najpierw coś działającego end-to-end, potem polish. Zakres tnij bez litości.
 
 ## Etap 0: Setup (≈10 min) ✅ w trakcie
@@ -19,7 +20,7 @@
 - [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debugowania → `CLAUDE.md`
 - [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepcja-v2.md` (zapisany, **niewykonany**)
 - [x] Sesja 02: audyt setupu (środowisko, zależności, skille/MCP) → `sessions/02-prompt-startowy.md`
-- [ ] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md`, `RESEARCH.md`, `DESIGN.md`
+- [x] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md` (D-017…D-028), `RESEARCH.md`, `DESIGN.md` (sesja 03)
 - [ ] Sesja stylów (wymagania autora) → kierunek wizualny
 - [x] Biblioteki wybrane i zweryfikowane pod SDK 58 / Expo Go → D-006 (własny drawer), D-007 (wykres na `View`), D-015
 - [ ] Model danych: typy w `src/types`, przykładowe dane w `src/data/*.json`
@@ -38,10 +39,14 @@
 - [ ] Staggered pojawianie się elementów
 - [ ] Haptyka: otwarcie, zamknięcie, „snap” punktów
 
+## Etap 3b: Ewaluacje i kontrakt LLM (D-027)
+- [ ] `evals/`: ~15 złotych przypadków (objaw → przyczyna + pilność) + niezmienniki bezpieczeństwa, `npm test`
+- [ ] `src/lib/adam-tools.ts` (sygnatury), `src/lib/analytics.ts` (no-op), przełącznik scenariuszy w `__DEV__`
+
 ## Etap 4: Polish i oddanie (≈25 min)
 - [ ] Przegląd detali: odstępy, hierarchia, safe area, status bar, stany puste
 - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`
-- [ ] README (uruchomienie, decyzje, co dalej, workflow z AI)
+- [ ] README (teza, GIF, uruchomienie, decyzje, haptyka, dane symulowane, **realny czas**, co dalej, workflow z AI)
 - [ ] Nagranie 30–60 s z emulatora
 - [ ] Eksport sesji → `ClaudeWork/sessions/`
 - [ ] Wszystko z `SUBMISSION.md` odhaczone, wysłany mail
@@ -52,3 +57,4 @@
 |---|---|---|---|
 | 2026-12-09 | 01 | Analiza zadania, init, repo, research, zasady WCAG/UX, plan koncepcji + 2 review | |
 | 2026-12-09 | 02 | Audyt setupu: doctor/tsc/lint, Expo Go na emulatorze, weryfikacja bibliotek, propozycje narzędzi AI | |
+| 2026-12-09 | 03 | Wykonanie planu 01 (koncepcja v2 do plików), weryfikacja narzędzi po zmianie katalogu startowego | |

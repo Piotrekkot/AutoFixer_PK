@@ -35,3 +35,9 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
   - hook `Stop` z typecheckiem, który nie pozwala zakończyć odpowiedzi z czerwonym `tsc`.
 - **Bezpieczeństwo łańcucha zależności:** MCP przypięty do konkretnej wersji (nie `@latest`); eksport sesji przeskanowany pod kątem sekretów przed publikacją.
 - **Haptyka na prawdziwym sprzęcie** (OnePlus 8 Pro), bo emulator jej nie odda.
+
+## Sesja 03: koncepcja v2 do plików (2026-12-09)
+- **Higiena konfiguracji:** zmieniłem katalog startowy sesji na root repo, żeby ładowały się ustawienia projektu (plugin, MCP, hook, reguły `ask`), i kazałem to zweryfikować zamiast zakładać.
+- **Pamięć agenta jako artefakt:** po zmianie ścieżki pamięć Claude była pusta, więc została odtworzona ze snapshotu w repo. Snapshot okazał się realnym backupem, nie tylko „do pokazania”.
+- **Świadome tempo:** niższy effort na zadania dokumentacyjne, żeby szybciej przejść do designu i kodu.
+- **Plan zatwierdzony wcześniej, wykonany 1:1:** koncepcja, decyzje D-017…D-028, research i zasady designu trafiły do plików bez ponownego otwierania ustaleń.

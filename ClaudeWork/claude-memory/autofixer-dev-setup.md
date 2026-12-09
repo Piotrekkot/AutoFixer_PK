@@ -1,15 +1,15 @@
 ---
 name: autofixer-dev-setup
-description: "Autofixer dev setup decided in session 02 - launch dir, haptics on OnePlus 8 Pro, mobile-mcp, Stop typecheck hook, own drawer"
+description: "Autofixer dev setup decided in session 02 - sessions start in repo root, haptics on OnePlus 8 Pro, mobile-mcp, Stop typecheck hook, own drawer"
 metadata:
   node_type: memory
   type: project
   originSessionId: 6b9a5b0f-6432-4110-95c7-64fc6acd9738
-  modified: 2026-12-09T13:05:55.000Z
+  modified: 2026-12-09T13:12:18.788Z
 ---
 
 Decided 2026-12-09 (session 02, see DECISIONS D-013…D-016):
-- Launch Claude Code from `C:\Autofixer\AutoFixer_PK` (repo root), not `C:\Autofixer`; otherwise the repo's `.claude/settings.json` and `.mcp.json` are not loaded. This memory folder may then differ: restore from `ClaudeWork/claude-memory/` if missing.
+- Since session 03 sessions start in the repo root `C:\Autofixer\AutoFixer_PK`; repo `.claude/settings.json` loads (expo plugin skills, mobile-mcp). Memory dir is `C--Autofixer-AutoFixer-PK` (restored from `ClaudeWork/claude-memory/`). Topic closed: don't bring up launch location again.
 - Haptics are tested by the author on a physical **OnePlus 8 Pro** via Expo Go (emulator does not vibrate). Android: prefer `performAndroidHapticsAsync`.
 - `mobile-mcp` (pinned 1.0.21, `.mcp.json`) lets Claude screenshot/tap the Pixel_10 emulator itself; use it to verify UI before saying "done".
 - Stop hook runs `tsc --noEmit` when uncommitted .ts/.tsx exist; `git commit`/`push` are "ask" rules.

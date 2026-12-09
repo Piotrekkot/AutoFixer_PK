@@ -53,3 +53,9 @@ Obowiązują przy każdym komponencie. Przy review sprawdzamy tę listę.
 - **Bezpieczeństwo ponad konwersję:** elementy bezpieczeństwa (hamulce, układ kierowniczy, zawieszenie) z rekomendacją warsztatu, nawet jeśli to oznacza mniejszą sprzedaż.
 - **Stany puste, ładowanie i błąd też są designem.** Pusty = pozytywny komunikat („Wszystko zrobione”), ładowanie = skeleton, nie spinner.
 - **Edge-to-edge (Android 15+):** treść pod paskami systemowymi, z paddingiem z `useSafeAreaInsets()`.
+
+## C. Ustalenia z koncepcji v2 (sesja 03)
+- **Ruch stonowany:** sprężyny mocno tłumione (200–300 ms), krótki stagger, płynne przeliczanie słupków, layout animation przy zmianie kolejności. **Zero pętli, odbić, konfetti i Lottie.**
+- **Dwa języki wizualne pewności:** przypuszczenie AI = forma „szkicowa” (np. przerywana linia, lżejsza waga), pewność katalogowa („Pasuje do Twojego auta ✓”) = forma pełna. Różnica w formie, nie tylko w kolorze (1.4.1).
+- **Styl nietypowy dla AI-generowanych aplikacji.** Kierunki do sesji stylów: „karta warsztatowa / dokumentacja techniczna” albo „szwajcarska informacja” (siatka, typografia, mało ozdobników).
+- **Haptyka:** otwarcie light; chip / odpowiedź / snap / wybór przyczyny selection; koszyk success; „nie jedź” warning.

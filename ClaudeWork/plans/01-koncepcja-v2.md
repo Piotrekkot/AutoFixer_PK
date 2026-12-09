@@ -1,6 +1,6 @@
 # Plan 01: koncepcja produktu v2 (po 2 review)
 
-> Status: **ZATWIERDZONY DO ZAPISU, NIEWYKONANY** (sesja 01, 2026-12-09). Wykonanie w kolejnej sesji.
+> Status: **WYKONANY** (sesja 03, 2026-12-09). Zatwierdzony w sesji 01. Treść przeniesiona do `CONCEPT.md`, decyzje D-017…D-027.
 
 ## Context
 Po researchu (`ClaudeWork/RESEARCH.md`) autor przyjął kierunek: **objaw → rekomendacja części + ocena naprawy**.

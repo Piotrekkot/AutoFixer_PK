@@ -27,7 +27,7 @@ Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/start/oferta.m
 
 - React Native + Expo + TypeScript, start przez `npx expo start`, emulator Android (Pixel_10).
 - **Bez backendu i logowania.** Dane lokalnie w JSON.
-- Budżet: **max 2 h pracy**. Lepiej mniej, a dopracowane. Pilnuj zakresu, a pomysły „na później” zapisuj w README → „Co dalej”.
+- Budżet z maila: **max 2 h**. Decyzja autora (D-028): zakres = najlepszy produkt wg `CONCEPT.md`, bez cięć pod czas; README podaje realny czas. Pomysły spoza `CONCEPT.md` zapisuj w README → „Co dalej”.
 - Wymagany drawer (przycisk → panel): losowy tekst (inny przy każdym otwarciu), obraz, wykres, płynna animacja, zamykanie gestem, haptyka.
 - Oceniane: smak (typografia, odstępy, kolory, hierarchia), ruch + haptyka, sens dla kierowcy, kod (typy, dane oddzielone od widoku), workflow z AI, komunikacja.
 

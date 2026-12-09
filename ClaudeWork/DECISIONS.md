@@ -73,7 +73,8 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 - **Do usunięcia przy czyszczeniu szablonu** (jeśli nic ich nie użyje): `@expo/ui`, `expo-glass-effect`, `expo-symbols`, `expo-web-browser`, `expo-device`.
 
 ### D-016 ✅ Narzędzia pracy z AI (sesja 02, wdrożone)
-- **Uruchamiać Claude Code z `C:\Autofixer\AutoFixer_PK`** (root repo). Sesja 02 ruszyła z `C:\Autofixer`, więc `AutoFixer_PK/.claude/settings.json` nie był ładowany.
+- **Sesje startują z `C:\Autofixer`** (katalog nad repo). Claude Code ładuje ustawienia stamtąd, więc reguły muszą być w `C:\Autofixer\.claude\settings.json`.
+- **Commit i push tylko przez okno akceptacji** (jak w trybie manual), także w trybie auto: reguły `ask` dla `git commit` / `git push` w `C:\Autofixer\.claude\settings.json`. Zgoda w czacie nie wystarcza. Commit `e2c2215` przeszedł bez okna, bo reguła była tylko w ustawieniach repo, które się nie ładowały.
 - **Plugin `expo@claude-plugins-official`:** był „enabled”, ale **niezainstalowany**. Daje skille `expo-animation` (Reanimated/GH/haptyka), `expo-design-system`, `expo-native-ui`, `expo-router` i inne, a także zdalny Expo MCP (wymaga konta Expo; wyszukiwanie w docs i symulatory w chmurze są płatne).
 - **`mobile-mcp`** (mobile-next): podgląd, zrzuty i tapnięcia w emulatorze Androida przez adb. Pozwala Claude samemu weryfikować UI.
 - **Ustawienia projektu:** `plansDirectory: ./ClaudeWork/plans`, allowlista komend tylko do odczytu i weryfikacji, `ask` dla `git commit` i `git push` (`deny` zablokowałby też push po akceptacji), a typecheck w hooku `Stop` (nie po każdej edycji).
@@ -84,3 +85,49 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
   - `.claude/settings.local.json` w `.gitignore`.
 - **Testy haptyki:** fizyczny OnePlus 8 Pro przez Expo Go (QR z `npx expo start`), bo emulator nie wibruje.
 - **Do sprawdzenia w sesji 03:** czy `plansDirectory` z ustawień projektu działa (pierwszy plan) i czy pamięć Claude jest widoczna po starcie z rootu repo.
+- **Sesja 03 (weryfikacja):** sesja startuje z **rootu repo** (`C:\Autofixer\AutoFixer_PK`). Ładują się ustawienia repo: skille pluginu expo widoczne (`expo:expo-animation` i in.), narzędzia `mobile-mcp` dostępne (`enabledMcpjsonServers`), Expo MCP połączony. Pamięć Claude dla nowej ścieżki była pusta, więc przywrócona ze snapshotu `ClaudeWork/claude-memory/`. Emulator był wyłączony, więc zrzut przez MCP przy następnym uruchomieniu. `plansDirectory` niesprawdzony (plan 01 był już zatwierdzony, w tej sesji nie było plan mode); sprawdzamy przy pierwszym planie. Hook `Stop` i reguły `ask` są w `.claude/settings.json` repo (do potwierdzenia przez `/hooks`).
+
+---
+
+## Koncepcja v2 (plan 01, wykonany w sesji 03)
+
+### D-017 ✅ Intencja na górze ekranu, nie dashboard
+- **Dlaczego:** kierowca otwiera aplikację, bo coś się dzieje. Pierwsze jest pytanie „Co się dzieje z autem?” (pole + chipy sezonowe), serwis jest drugorzędny („Warto sprawdzić”, maks. 3 pozycje).
+- **Odrzucone:** health score / dashboard stanu auta (szum, fałszywa precyzja).
+
+### D-018 ✅ Zero obowiązków: stan wnioskowany z danych, użytkownik tylko koryguje
+- **Dlaczego:** nikt nie odhacza wymian. Stan z historii zamówień, przeglądu i średniego przebiegu (oznaczony „~”). Korekty: „Przebieg … Zgadza się?”, „To się nie zgadza”, jednorazowe „Okazało się, że…”.
+- **Odrzucone:** ręczne „Zrobione” (pierwszy szkic).
+
+### D-019 ✅ Bezpieczeństwo decydują dane, nie AI
+- Pilność z kuratorowanej definicji objawu (`ok / wkrótce / nie jedź`), na poziomie naprawy `workshopRecommended`, `pitfalls[]`, `safetyNote`. Czerwona kontrolka deterministycznie daje „nie jedź” i brak koszyka. Zawsze znacznik „Diagnoza AI” + stopka.
+
+### D-020 ✅ Adam: istniejący asystent Autofixera, bez maskotki
+- Głos + podpis w drawerze i stopce. Spójność z marką, bez kosztu ilustracji.
+
+### D-021 ✅ Losowość tylko we „Wskazówce Adama”
+- Wymóg „losowego tekstu” spełniony tam, gdzie nie szkodzi. Losowa diagnoza zabiłaby zaufanie.
+
+### D-022 ✅ Pole tekstowe symulowane (lokalne słowa kluczowe)
+- Brak dopasowania → „Nie jestem pewien. Wybierz najbliższy objaw”. Skeleton „Adam analizuje…”. README wprost: odpowiedzi i dane (ceny, numery) przykładowe.
+- **Odrzucone:** czat wieloturowy (koszt czasu, bez backendu i tak udawany).
+
+### D-023 ✅ Dwie pewności rozróżnione formą
+- „Pasuje do Twojego auta ✓” (pewność katalogowa po VIN) w stylu pełnym; przyczyny AI w stylu „szkicowym” (np. przerywana linia) z linią „dlaczego tak sądzę”. Konkretna forma w sesji stylów.
+
+### D-024 ✅ „Nic nie kupuj” jest poprawną odpowiedzią
+- Najpierw „Sprawdź najpierw (0 zł)”, snap 2 („Jeśli trzeba wymienić”) dopiero potem. Przy „nie jedź” zamiast koszyka „Znajdź warsztat / pomoc drogowa”.
+
+### D-025 ✅ Auto demo: Toyota Auris II 1.8 Hybrid (2015), ~168 400 km
+- Popularna hybryda w wieku pogwarancyjnym, scenariusz zimowy „Nie zapala się READY” (akumulator 12 V) daje pełne spektrum: 0 zł / zrób sam (AGM) / nigdy sam (wysokie napięcie). Szczegóły: `RESEARCH.md` sekcja 8.
+- **Odrzucone:** Astra/Golf (najczęstsze w imporcie, ale oczywiste i bez wątku „sprawdź za 0 zł”).
+
+### D-026 ✅ Bez „ile zaoszczędzisz”, robocizna jako jawny wzór
+- „0,5 h normy × 150–250 zł/h ≈ 75–125 zł, orientacyjnie”. Kwota oszczędności byłaby fałszywą precyzją i brzmi sprzedażowo. Bez znacznika VIN w pasku auta.
+
+### D-027 ✅ Dowód inżynierski: ewaluacje + kontrakt LLM
+- `evals/` (~15 złotych przypadków + niezmienniki bezpieczeństwa) w `npm test`, typy jako schemat structured output, `src/lib/adam-tools.ts` (sygnatury narzędzi), `analytics.ts` no-op + lejek w README, przełącznik scenariuszy w `__DEV__`.
+- **Dlaczego:** oferta wymienia ewaluacje; „JSON → LLM to zmiana źródła danych, nie UI”.
+
+### D-028 ✅ Zakres: najlepszy produkt, nie cięcie pod 2 h
+- Decyzja autora. README podaje realny czas i jedno zdanie dlaczego. Limit debugowania (D-009) zostaje.
