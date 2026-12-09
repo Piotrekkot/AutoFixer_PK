@@ -1,0 +1,4 @@
+- [Autofixer recruitment task](autofixer-recruitment-task.md) — Expo home screen + drawer, 2h budget, /export every session
+- [User wants mobile mentoring](user-mobile-mentoring.md) — rusty with mobile, correct him and give tips, Polish
+- [Autofixer: process artifacts in repo](autofixer-process-artifacts-in-repo.md) — plans/reviews public in ClaudeWork, AI_WORKFLOW entry + handoff prompt each session
+- [Commit only on approval](commit-only-on-approval.md) — never commit/push without explicit yes; show files + message first

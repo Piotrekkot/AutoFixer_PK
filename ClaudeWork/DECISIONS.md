@@ -16,8 +16,8 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 ### D-003 ✅ Platforma docelowa: Android (emulator Pixel_10)
 - **Dlaczego:** praca na Windowsie, bez dostępu do symulatora iOS. Kod pisany cross-platform, ale testowany i nagrywany na Androidzie.
 
-### D-004 ✅ Publiczne repo GitHub `AutoFixer_PK`, materiały rekrutacyjne poza repo
-- **Dlaczego:** wymóg oddania (link do repo). Treść maila i oferty (`ClaudeWork/start/`) jest w `.gitignore`, bo to korespondencja z firmą, nie kod. Pozostałe pliki `ClaudeWork/` są publiczne, bo pokazują proces pracy z AI.
+### D-004 ✅ Publiczne repo GitHub `AutoFixer_PK`, **cały proces w repo** (zmienione w sesji 01)
+- **Dlaczego:** wymóg oddania (link do repo), a rekruter ocenia pracę z AI. Pierwotnie `ClaudeWork/start/` (mail, oferta) był w `.gitignore`. Autor zdecydował, że trafia do repo: ogłoszenie jest publiczne, a treść maila i tak jest w eksporcie sesji. Do repo trafia też snapshot pamięci Claude (`ClaudeWork/claude-memory/`).
 
 ### D-005 ✅ Dokumentacja robocza po polsku
 - **Dlaczego:** firma i rekruterzy polscy. README można rozważyć dwujęzyczne (wymóg: dobra komunikacja PL/EN).
@@ -33,6 +33,10 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 
 ### D-011 ✅ Research przed koncepcją
 - **Dlaczego:** pomysł na ekran ma wynikać z potrzeb kierowcy i strategii Autofixera, nie z intuicji. Wyniki w `RESEARCH.md`.
+
+### D-012 ✅ Commit i push tylko po ręcznej akceptacji autora
+- **Dlaczego:** autor przegląda każdy plik przed wejściem do publicznego repo. Claude proponuje commit (lista plików, skrót, komunikat) i czeka na „tak”.
+- Uwaga: numeracja decyzji z `plans/01-koncepcja-v2.md` przesuwa się o 1 (zaczyna od D-013).
 
 ### D-006 🟡 Drawer: `@gorhom/bottom-sheet` vs własny na Reanimated + Gesture Handler
 - **Za gorhom:** gotowe gesty, snap points, backdrop, dobrze przetestowane; szybciej.

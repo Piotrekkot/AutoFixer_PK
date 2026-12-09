@@ -197,7 +197,7 @@ Prawdziwe LLM z tool use (kontrakt już w typach), czat wieloturowy, zdjęcie lu
    - limit debugowania zostaje,
    - README z realnym czasem.
 6. Pamięć (feedback): „myśl jak realny użytkownik, zero obowiązków”, „animacje stonowane, styl nietypowy dla Claude”, „nie tnij zakresu pod czas”, „wyróżniaj się na tle kandydatów (nieoczywiste, ale uzasadnione wybory)”.
-7. Commit + push na `master`.
+7. Pokazanie zmian i propozycji commita. Commit + push na `master` **dopiero po akceptacji autora** (D-012).
 
 ## Następny krok (osobno)
 Sesja stylów z wymaganiami autora, potem `theme.ts` i kod.

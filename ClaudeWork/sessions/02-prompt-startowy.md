@@ -8,7 +8,7 @@ Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla kierowców). To 
 
 **Najpierw przeczytaj kontekst:** `CLAUDE.md`, `ClaudeWork/PLAN.md`, `ClaudeWork/plans/01-koncepcja-v2.md` (zatwierdzony, **jeszcze niewykonany**: na razie go nie wykonuj), `ClaudeWork/DECISIONS.md`, `ClaudeWork/AI_WORKFLOW.md`. Treść zadania jest w `ClaudeWork/start/email.md`. Potwierdź w 3–4 zdaniach, że rozumiesz stan projektu.
 
-**Porządki z sesji 01:** zcommituj i wypchnij eksport `ClaudeWork/sessions/01-setup-research-koncepcja.txt` i uzupełnij spis w `ClaudeWork/sessions/README.md`.
+**Porządki z sesji 01:** przygotuj do commita eksport `ClaudeWork/sessions/01-setup-research-koncepcja.txt` i uzupełnij spis w `ClaudeWork/sessions/README.md`. Pamiętaj: commit i push tylko po mojej akceptacji (pokaż pliki i komunikat).
 
 **Cel tej sesji: audyt setupu, zanim zaczniemy budować.**
 1. **Środowisko i projekt:** sprawdź `npx expo-doctor`, `npx tsc --noEmit` i `npx expo lint`. Sprawdź, czy szablon startuje na emulatorze Pixel_10 przez Expo Go (`npx expo start` → `a`) i czy wersja Expo Go pasuje do SDK 58. Napraw tylko oczywiste problemy, pamiętając o limicie debugowania.

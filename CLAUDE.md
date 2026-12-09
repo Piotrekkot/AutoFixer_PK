@@ -17,6 +17,7 @@ Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/start/oferta.m
 | `ClaudeWork/SUBMISSION.md` | Checklista rzeczy do odesłania + szkice tekstów |
 | `ClaudeWork/TIPS.md` | Tipy mobile/UX dla autora (dopisuj nowe, gdy się pojawią) |
 | `ClaudeWork/plans/` | **Wszystkie plany** (z plan mode i większe), numerowane `NN-nazwa.md`, ze statusem na górze |
+| `ClaudeWork/claude-memory/` | Snapshot pamięci Claude (`~/.claude/projects/C--Autofixer/memory/`), odświeżany na koniec sesji |
 | `ClaudeWork/AI_WORKFLOW.md` | Mocne strony pracy autora z AI: krótki wpis po każdej sesji |
 | `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export`): **obowiązkowe do oddania** + prompty startowe kolejnych sesji |
 
@@ -42,7 +43,10 @@ Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/start/oferta.m
    - `src/types/`: typy domenowe
    - `src/lib/` lub `src/hooks/`: logika (np. wyliczanie stanu auta z danych), bez JSX
    - `src/constants/theme.ts`: kolory, typografia, odstępy (design tokens). Żadnych „magicznych” kolorów w komponentach.
-5. **Git: jedna gałąź `master`**, bez feature branchy i PR-ów. Commity małe i opisowe, po każdym działającym etapie, a potem push.
+5. **Git: jedna gałąź `master`**, bez feature branchy i PR-ów. Commity małe i opisowe, po każdym działającym etapie.
+   - ⛔ **Commit i push WYŁĄCZNIE po ręcznej akceptacji autora.** Autor sprawdza pliki przed commitem.
+   - Gdy etap jest gotowy: pokaż listę zmienionych plików (`git status`) + skrót zmian + proponowany komunikat commita i **zapytaj o zgodę**.
+   - Bez wyraźnego „tak” nie wykonuj `git commit` ani `git push`, nawet na koniec sesji.
 6. **Decyzje → `DECISIONS.md`, postęp → `PLAN.md`** (odhaczaj zadania, wpisuj czas).
 7. **Projektowanie wg `ClaudeWork/DESIGN.md`.** W skrócie:
    - kontrast tekstu 4.5:1, a UI i wykresów 3:1;
@@ -72,8 +76,8 @@ Autor dawno nie pracował z aplikacjami mobilnymi. **Koryguj go wprost**, gdy pr
 
 Kolejność na koniec sesji:
 1. odhacz `PLAN.md`,
-2. skopiuj plany do `ClaudeWork/plans/`,
+2. skopiuj plany do `ClaudeWork/plans/` i odśwież snapshot pamięci w `ClaudeWork/claude-memory/`,
 3. dopisz wpis do `ClaudeWork/AI_WORKFLOW.md` (3–6 punktów: co autor zrobił dobrze, gdzie poprawił lub zweryfikował AI),
-4. commit + push,
+4. pokaż zmiany i proponowany commit, a **po akceptacji autora** wykonaj commit + push,
 5. przygotuj nazwę eksportu i prompt startowy następnej sesji (`ClaudeWork/sessions/NN-prompt-startowy.md`),
 6. przypomnij o **`/export ClaudeWork/sessions/NN-krotki-opis.txt`** przed `/clear`.

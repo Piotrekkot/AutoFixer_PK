@@ -21,4 +21,5 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
   - zakaz „dopaminowych” animacji,
   - jedna gałąź zamiast PR-ów.
 - **Niezależna weryfikacja wieloagentowa.** Zleciłem 2 review planu osobnym agentom z rolami (kierowca + właściciel warsztatu; Head of Product). Najlepsze uwagi przyjąłem selektywnie, bez przebudowy.
+- **Kontrola nad repo:** commit wyłącznie po mojej ręcznej akceptacji. Przeglądam pliki, zanim trafią do publicznego repo. Cały proces (brief, plany, review, pamięć agenta) jest jawny.
 - **Plan mode i higiena sesji:** plan zatwierdzony do zapisu, ale niewykonany; eksport rozmowy + prompt przekazania przed `/clear`, żeby nie tracić jakości w przepełnionym kontekście.
