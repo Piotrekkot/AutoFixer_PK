@@ -103,6 +103,7 @@ export function PartsMode() {
         <Button
           variant="link"
           label="Opisz objaw"
+          icon="arrow-right"
           accessibilityHint="Przełącza na tryb Coś się dzieje"
           onPress={() => dispatch({ type: 'setMode', mode: 'symptom' })}
         />

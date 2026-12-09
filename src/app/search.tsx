@@ -63,15 +63,18 @@ export default function SearchScreen() {
         </View>
       </View>
 
-      <View style={[styles.fits, certainty.certain.container, { backgroundColor: certainty.certain.bg }]}>
-        <Illustration name="check" size={32} />
-        <AppText variant="caption" style={styles.flex}>
-          <AppText variant="captionStrong" style={{ color: certainty.certain.fg }}>
-            Wszystkie pasują
-          </AppText>{' '}
-          do {vehicle.displayName} {vehicle.year} · sprawdzone po VIN
-        </AppText>
-      </View>
+      {/* Bez wyników baner „Wszystkie pasują” byłby sprzeczny z treścią. */}
+      {part && (
+        <View style={[styles.fits, certainty.certain.container, { backgroundColor: certainty.certain.bg }]}>
+          <Illustration name="check" size={32} />
+          <AppText variant="caption" style={styles.flex}>
+            <AppText variant="captionStrong" style={{ color: certainty.certain.fg }}>
+              Wszystkie pasują
+            </AppText>{' '}
+            do {vehicle.displayName} {vehicle.year} · sprawdzone po VIN
+          </AppText>
+        </View>
+      )}
 
       <View style={styles.head}>
         <AppText variant="title" accessibilityRole="header" style={styles.flex}>

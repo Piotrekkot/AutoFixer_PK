@@ -42,7 +42,7 @@ export function StopBanner({ title, body }: { title: string; body: string }) {
 export function CheckFirstRow({ check }: { check: CheckFirst }) {
   return (
     <View style={styles.check} accessible accessibilityLabel={`${check.title}. ${check.body}`}>
-      <Illustration name="check" size={40} />
+      <Illustration name="brightness" size={40} />
       <View style={styles.flex}>
         <AppText variant="label">{check.title}</AppText>
         <AppText variant="caption" tone="secondary">

@@ -1,0 +1,2083 @@
+ ▐▛███▛█   Claude Code v2.1.340
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   C:\Autofixer\AutoFixer_PK
+
+
+❯ /clear                                                                        
+
+❯ Prompt startowy: sesja 08                                                     
+                                                                                
+  Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla kierowców).   
+  Sesja 05 zrobiła etap A planu 03 (typy, dane, logika, ewaluacje), sesja 06    
+  etap B (ekran główny, wyszukiwarka, UI kit), sesja 07 etap C (drawer z        
+  diagnozą). Teraz etap D (szlif + haptyka + decyzje) i etap E (sprzątanie      
+  zależności), potem README i oddanie.                                          
+                                                                                
+  Najpierw kontekst (krótko, 2–3 zdania potwierdzenia):                         
+  - CLAUDE.md, ClaudeWork/PLAN.md, ClaudeWork/plans/03-ekrany-i-scenariusze.md  
+  (etapy D, E), ClaudeWork/DESIGN.md, ClaudeWork/DECISIONS.md (ostatnie         
+  numery), ClaudeWork/TIPS.md, ClaudeWork/SUBMISSION.md.                        
+  - Kod gotowy (nie przepisuj):                                                 
+    - src/components/sheet/BottomSheet.tsx: własny drawer, usePanGesture na     
+  uchwycie i nagłówku, rzut palcem (project) + gumowy opór, snapy 0 (82%) i 1   
+  (pełny), sąsiednie snapy tylko (z pełnego w dół → diagnoza), ✕ / tło /        
+  BackHandler (snap 1 → 0 → zamknięcie), wysokość z onLayout kontenera          
+  (edge-to-edge zaniża useWindowDimensions), reduced motion = fade, haptyka     
+  sheetOpen przy montowaniu, snap przy zmianie snapu.                           
+    - DiagnosisSheet.tsx (dane + stan, stopka zależna od etapu), DiagnosisStage 
+  (AI badge, „Adam analizuje…” 600 ms, CauseChart, pytanie, StopBanner,         
+  CheckFirstRow), ServiceStage (założenie, „Wymieniałeś go już?”, wearChart z   
+  src/lib/service.ts), ReplaceStage (warianty ChoiceButton, karta VIN +         
+  agm.jpg, Zrób sam / Warsztat z labourFormula, pułapki, AdamTip przez          
+  nextTipIndex), GuessBar (animowana szerokość absolutnego wypełnienia),        
+  src/lib/share.ts (mechanicMessage).                                           
+    - Zamknięcie diagnozy → finishDiagnosis w src/app/index.tsx → karta         
+  „Ostatnia diagnoza”. Ekran pod drawerem ma                                    
+  importantForAccessibility="no-hide-descendants".                              
+  - Ustalenia (nie sprawdzaj drugi raz): GH 3.3 usePanGesture + GestureDetector 
+  z korzenia pakietu; scheduleOnRN z react-native-worklets; AppText przyjmuje   
+  ref (typ TextRef). Repo nie ma konfiguracji Prettiera: nie uruchamiaj go na   
+  istniejących plikach (styl: pojedyncze cudzysłowy, ~120 znaków,               
+  bracketSameLine). Zdjęcie agm.jpg zostaje jako poglądowe (decyzja autora,     
+  sesja 06).                                                                    
+  - Emulator: Metro na 8082, adb reverse tcp:8082 tcp:8082, adb shell am start  
+  -W -a android.intent.action.VIEW -d                                           
+  "exp://127.0.0.1:8082?__expo_disable_fab=1". Urządzenie w mobile-mcp:         
+  Pixel_10.                                                                     
+                                                                                
+  Etap D (kolejność):                                                           
+  1. Haptyka na OnePlus 8 Pro przez QR (ja testuję): otwarcie (light),          
+  odpowiedź / snap / wariant (selection), koszyk (success), „Tak, świeci”       
+  (warning). Zbierz moje uwagi.                                                 
+  2. Znane poprawki z sesji 07: w trybie serwisowym ramka „Skąd to wiemy” po    
+  „Tak, < 2 lata” dalej mówi „zakładamy oryginał”: ma odzwierciedlać korektę;   
+  fokus TalkBack nie wraca do wyzwalacza po zamknięciu (świadome uproszczenie → 
+  decyzja albo szybka poprawka).                                                
+  3. Przegląd z mockami (zrzuty obok artboardów), duża czcionka systemowa,      
+  TalkBack na drawerze, „Ogranicz animacje” (ustawienie w emulatorze).          
+  4. DECISIONS.md: D-032 (gest tylko na nagłówku drawera, rzut zamiast progu),  
+  D-033 (hooki GH 3), D-034 (SVG przez expo-image), D-035 (AsyncStorage tylko   
+  dla trybu) + decyzje sesji 06 (Screen/KeyboardAvoidingView, nextStep w        
+  danych, koszyk jako wskaźnik) + sesji 07 (wysokość drawera z onLayout,        
+  zamknięcie bez haptyki). TIPS.md: edge-to-edge a useWindowDimensions.         
+                                                                                
+  Etap E: usunięcie nieużywanych zależności szablonu (D-015) i obrazów szablonu 
+  (react-logo*, expo-*, tutorial-web.png itd., po sprawdzeniu grep), npx        
+  expo-doctor.                                                                  
+                                                                                
+  Potem (etap 4 w PLAN.md): README (teza, GIF, uruchomienie, decyzje, haptyka,  
+  dane symulowane, realny czas, co dalej, workflow z AI), nagranie 30–60 s z    
+  emulatora, SUBMISSION.md.                                                     
+                                                                                
+  Każdy etap: npx tsc --noEmit + npx expo lint + npm test + zrzut z emulatora.  
+  Limit debugowania z CLAUDE.md obowiązuje. Commit po każdym działającym        
+  etapie, zawsze po mojej akceptacji.                                           
+                                                                                
+  Koryguj mnie, jeśli coś proponuję nieoptymalnie. Działamy sprawnie.           
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Kontekst jest gotowy (etapy A–C zrobione, ostatni commit 85bf02c), a teraz
+  prosisz Cię o test haptyki w Expo Go na OnePlusie pod adresem
+  exp://192.168.0.100:8082, z pięcioma sprawdzeniami; równolegle poprawiam ramkę
+  „Skąd to wiemy”. · summary
+
+  Searched for 1 pattern, listed 1 directory (ctrl+o to expand)
+
+● I'll add an assumptionText function to the logic layer (no JSX) and show it in
+  ServiceStage.
+
+● Update(src\lib\service.ts)
+  ⎿  Added 12 lines
+      62    };
+      63  }
+      64 
+      65 +/**                                                            
+      66 + * Ramka „Skąd to wiemy” w trybie serwisowym. Po korekcie „< 2 
+         +lata” pokazuje, od czego teraz liczymy,                        
+      67 + * zamiast pierwotnego założenia z danych (które przestało obow
+         +iązywać).                                                      
+      68 + */                                                            
+      69 +export function serviceAssumption(rule: ServiceRule, replaced?:
+         + ReplacedAnswer): { title: string; text: string } {            
+      70 +  if (replaced === 'recent') {                                 
+      71 +    const from = rule.basis === 'km' ? 'od przebiegu sprzed ok.
+         + roku' : 'od wymiany ok. rok temu';                            
+      72 +    return { title: 'Skąd to wiemy (Twoja korekta)', text: `Wym
+         +ieniony niecałe 2 lata temu, więc liczymy ${from}.` };         
+      73 +  }                                                            
+      74 +  return { title: 'Skąd to wiemy (założenie)', text: rule.assum
+         +ption };                                                       
+      75 +}                                                              
+      76 +                                                               
+      77  /** Pozycje posortowane: najpierw „Wkrótce”, potem wg zużycia. 
+          Kolejność zależy od przebiegu. */
+      78  export function serviceItems(rules: ServiceRule[], input: Input
+          ): ServiceStatus[] {
+      79    return rules
+
+● Update(src\components\sheet\ServiceStage.tsx)
+  ⎿  Added 4 lines, removed 2 lines
+      38 
+      39        <View style={[certainty.guess.container, styles.assumptio
+          n]}>
+      40          <AppText variant="captionStrong" tone="secondary">
+      41 -          Skąd to wiemy (założenie)                            
+      41 +          {assumption.title}                                   
+      42          </AppText>
+      43 -        <AppText variant="bodySmall">{rule.assumption}</AppText
+         ->                                                              
+      43 +        <AppText variant="bodySmall" accessibilityLiveRegion="p
+         +olite">                                                        
+      44 +          {assumption.text}                                    
+      45 +        </AppText>                                             
+      46          <AppText variant="label">Wymieniałeś go już?</AppText>
+      47          <View style={styles.answers} accessibilityRole="radiogr
+          oup" accessibilityLabel="Wymieniałeś go już?">
+      48            {REPLACED.map((a) => (
+
+● Update(src\components\sheet\ServiceStage.tsx)
+  ⎿  Added 1 line
+      30   */
+      31  export function ServiceStage({ rule, status, replaced, onReplac
+          ed }: Props) {
+      32    const chart = wearChart(rule, status);
+      33 +  const assumption = serviceAssumption(rule, replaced);        
+      34    return (
+      35      <View>
+      36        <AppText variant="caption" tone="secondary">
+
+● Update(src\components\sheet\ServiceStage.tsx)
+  ⎿  Added 1 line, removed 1 line
+       4  import { ChoiceButton } from '@/components/ui/ChoiceButton';
+       5  import { STATUS_LABEL, StatusIcon } from '@/components/ui/Statu
+          sIcon';
+       6  import { certainty, space } from '@/constants/theme';
+       7 -import { wearChart } from '@/lib/service';                     
+       7 +import { serviceAssumption, wearChart } from '@/lib/service';  
+       8  import type { ServiceStatus } from '@/types/diagnosis';
+       9  import type { ReplacedAnswer, ServiceRule } from '@/types/domai
+          n';
+      10 
+
+● I'm adding an eval test for this to the existing tests, and next I'll look at
+  the TalkBack focus.
+
+  Listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+● Update(evals\diagnosis.test.ts)
+  ⎿  Added 8 lines
+      154      });
+      155      expect(items.find((i) => i.id === 'battery')?.urgency).toB
+           e('ok');
+      156    });
+      157 +                                                              
+      158 +  test('po korekcie „< 2 lata” ramka nie mówi już o pierwotnym
+          + założeniu', () => {                                          
+      159 +    const battery = serviceRules.find((r) => r.id === 'battery
+          +')!;                                                          
+      160 +    expect(serviceAssumption(battery).text).toBe(battery.assum
+          +ption);                                                       
+      161 +    const corrected = serviceAssumption(battery, 'recent');   
+      162 +    expect(corrected.text).not.toBe(battery.assumption);      
+      163 +    expect(corrected.title).toContain('korekta');             
+      164 +  });                                                         
+      165  });
+
+● Update(evals\diagnosis.test.ts)
+  ⎿  Added 1 line, removed 1 line
+       5  import { findRepair, findSymptom, repairs, serviceRules, sympto
+          ms, vehicle, driveContext } from '@/data';
+       6  import { applyFollowUp, diagnose, normalizeTo100, topCause } fr
+          om '@/lib/diagnosis';
+       7  import { matchInput } from '@/lib/match';
+       8 -import { serviceItems } from '@/lib/service';                  
+       8 +import { serviceAssumption, serviceItems } from '@/lib/service'
+         +;                                                              
+       9  import { pickTipIndex } from '@/lib/tips';
+      10 
+      11  /* ───────── Złote przypadki: tekst → objaw → główna przyczyna 
+          i pilność ───────── */
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Osiągnięto limit użycia, więc zatrzymuję się tutaj.
+
+  Zrobione:
+  - Ramka „Skąd to wiemy” w trybie serwisowym odpowiada teraz na korektę. Po
+    „Tak, < 2 lata” nagłówek zmienia się na „Skąd to wiemy (Twoja korekta)”, a
+    tekst mówi, od czego teraz liczymy. Przy „Tak, dawniej” i „Nie wiem” zostaje
+    pierwotne założenie z danych. Tekst powstaje w nowej funkcji
+    serviceAssumption w src/lib/service.ts, a ServiceStage.tsx tylko go
+    wyświetla; czytnik ekranu ogłasza zmianę.
+  - Nowy test w evals/diagnosis.test.ts dla tej poprawki. tsc przechodzi, npm 
+    test 37/37. Lint nie wypisał żadnych błędów, ale jego wynik widziałem tylko
+    częściowo, więc warto go jeszcze raz uruchomić.
+  - Nie sprawdziłem tego jeszcze na emulatorze (brak zrzutu ekranu) i nic nie
+    jest zacommitowane.
+
+  Zostało:
+  1. Twój test haptyki na OnePlusie. W Expo Go wpisz exp://192.168.0.100:8082
+     (Metro działa na 8082) i przejdź listę z mojej poprzedniej wiadomości.
+     Potem daj znać, co czujesz.
+  2. Fokus TalkBack nie wraca do przycisku po zamknięciu drawera. Trzeba
+     zdecydować: zostawiamy jako świadome uproszczenie i wpisujemy decyzję, czy
+     robię szybką poprawkę.
+  3. Przegląd zrzutów z mockami, duża czcionka systemowa, TalkBack na drawerze,
+     „Ogranicz animacje”.
+  4. Wpisy D-032…D-035 i decyzje z sesji 06 i 07 w DECISIONS.md, tip o
+     edge-to-edge w TIPS.md, aktualizacja PLAN.md.
+  5. Etap E, czyli usunięcie zależności i obrazów szablonu oraz expo-doctor.
+     Potem README, nagranie i SUBMISSION.md.
+
+  Gdy limit się odnowi, zacznę od zrzutu tej poprawki na emulatorze, a potem
+  pokażę Ci pliki i proponowany commit do akceptacji.
+
+∷ Usage limit reached · set to continue automatically at 5:40pm
+
+✻ Worked for 1m 5s · done 3:54 PM
+
+∷ Usage limit reset · Continuing automatically
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Lint jest czysty. Teraz zrzut poprawki z emulatora.
+
+  Searched for 1 pattern, called mobile-mcp 5 times (ctrl+o to expand)
+
+● Krótko: sprawdzam poprawkę na emulatorze. Przy okazji wyszło „~0 zł” w
+  podsumowaniu „Warto sprawdzić” (filtr za 0 zł), naprawiam to i wracam do
+  zrzutu.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      import re,io…)
+  ⎿  9:  max === 0 ? formatPln(0) : min === max ? `~${formatPln(min)}` : `~
+     ${formatNumber(min)}–${formatPln(max)}`;
+     93:  if (due.some((i) => i.costPln[1] > 0)) {
+  ⎿  Updated src\lib\format.ts +47 -47
+       1 -/** Formatowanie pl-PL: liczby zawsze z jednostką (DESIGN B). *
+         -/                                                              
+       2 -const int = new Intl.NumberFormat('pl-PL', { maximumFractionDig
+         -its: 0 });                                                     
+       3 -                                                               
+       4 -/** Intl na Androidzie (Hermes) daje twardą spację; zostawiamy 
+         -ją, bo nie łamie liczby w wierszu. */                          
+       5 -export const formatNumber = (n: number) => int.format(n);      
+       6 -export const formatKm = (km: number, estimated = false) => `${e
+         -stimated ? '~' : ''}${formatNumber(km)} km`;                   
+       7 -export const formatPln = (pln: number) => `${formatNumber(pln)}
+         - zł`;                                                          
+       8 -export const formatPlnRange = ([min, max]: [number, number]) =>
+       9 -  min === max ? `~${formatPln(min)}` : `~${formatNumber(min)}–$
+         -{formatPln(max)}`;                                             
+      10 -export const formatPercent = (p: number) => `${p}%`;           
+      11 -export const formatTemperature = (c: number) => `${c < 0 ? '−' 
+         -: ''}${Math.abs(c)}°C`;                                        
+      12 -                                                               
+      13 -/** „dziś, 7:42” dla tej samej daty, inaczej „9.12, 7:42”. */  
+      14 -export function formatWhen(iso: string, todayIso: string): stri
+         -ng {                                                           
+      15 -  const d = new Date(iso);                                     
+      16 -  const today = new Date(todayIso);                            
+      17 -  const time = `${d.getHours()}:${String(d.getMinutes()).padSta
+         -rt(2, '0')}`;                                                  
+      18 -  const sameDay = d.toDateString() === today.toDateString();   
+      19 -  return sameDay ? `dziś, ${time}` : `${d.getDate()}.${d.getMon
+         -th() + 1}, ${time}`;                                           
+      20 -}                                                              
+      21 -                                                               
+      22 -/** „10.2025” z daty zamówienia. */                            
+      23 -export const formatMonthYear = (iso: string) => {              
+      24 -  const d = new Date(iso);                                     
+      25 -  return `${String(d.getMonth() + 1).padStart(2, '0')}.${d.getF
+         -ullYear()}`;                                                   
+      26 -};                                                             
+      27 -                                                               
+      28 -/** Wzór robocizny (D-026): „0,5 h × 150–250 zł/h ≈ 75–125 zł”.
+         - */                                                            
+      29 -export function labourFormula(hours: number, [rateMin, rateMax]
+         -: [number, number]) {                                          
+      30 -  const h = hours.toLocaleString('pl-PL');                     
+      31 -  return {                                                     
+      32 -    formula: `${h} h × ${rateMin}–${rateMax} zł/h`,            
+      33 -    result: `≈ ${formatNumber(hours * rateMin)}–${formatPln(hou
+         -rs * rateMax)}`,                                               
+      34 -    range: [hours * rateMin, hours * rateMax] as [number, numbe
+         -r],                                                            
+      35 -  };                                                           
+      36 -}                                                              
+      37 -                                                               
+      38 -/** Polska liczba mnoga: 1 wynik, 2–4 wyniki, 5+ wyników (12–14
+         - też „wyników”). */                                            
+      39 -export function pluralPl(n: number, one: string, few: string, m
+         -any: string): string {                                         
+      40 -  if (n === 1) return one;                                     
+     … +54 lines (ctrl+o to expand)
+  ⎿  Updated src\lib\service.ts +140 -139
+        1 -/**                                                           
+        2 - * „Warto sprawdzić”: stan pozycji serwisowych wnioskowany z d
+          -anych auta (D-018).                                           
+        3 - * Użytkownik nic nie wpisuje, tylko koryguje: przebieg i „Wym
+          -ieniałeś go już?”.                                            
+        4 - */                                                           
+        5 -import type { ServiceStatus } from '@/types/diagnosis';       
+        6 -import type { ReplacedAnswer, ServiceRule, Vehicle } from '@/t
+          -ypes/domain';                                                 
+        7 -                                                              
+        8 -import { formatKm, formatPlnRange, pluralPl } from './format';
+        9 -                                                              
+       10 -const YEAR_MS = 365.25 * 24 * 3600 * 1000;                    
+       11 -const HORIZON_MONTHS = 3;                                     
+       12 -                                                              
+       13 -const yearsBetween = (fromIso: string, toIso: string) =>      
+       14 -  (new Date(toIso).getTime() - new Date(fromIso).getTime()) / 
+          -YEAR_MS;                                                      
+       15 -                                                              
+       16 -const round100 = (km: number) => Math.round(km / 100) * 100;  
+       17 -                                                              
+       18 -type Input = {                                                
+       19 -  vehicle: Vehicle;                                           
+       20 -  mileageKm: number;                                          
+       21 -  today: string;                                              
+       22 -  replaced?: Record<string, ReplacedAnswer>;                  
+       23 -};                                                            
+       24 -                                                              
+       25 -export function serviceStatus(rule: ServiceRule, { vehicle, mi
+          -leageKm, today, replaced = {} }: Input): ServiceStatus {      
+       26 -  const recent = replaced[rule.id] === 'recent';              
+       27 -  const cost = formatPlnRange(rule.costPln);                  
+       28 -  const base = { id: rule.id, title: rule.title, costPln: rule
+          -.costPln };                                                   
+       29 -                                                              
+       30 -  if (rule.basis === 'km') {                                  
+       31 -    const interval = rule.intervalKm ?? 15000;                
+       32 -    const last = recent ? mileageKm - vehicle.kmPerYear : (rul
+          -e.lastDoneKm ?? 0);                                           
+       33 -    const remaining = last + interval - mileageKm;            
+       34 -    const soon = remaining <= (vehicle.kmPerYear * HORIZON_MON
+          -THS) / 12;                                                    
+       35 -    const due =                                               
+       36 -      remaining > 0 ? `za ${formatKm(round100(remaining), true
+          -)}` : `po terminie o ${formatKm(round100(-remaining), true)}`;
+       37 -    const detail = recent                                     
+       38 -      ? 'Wymieniony niedawno (Twoja korekta)'                 
+       39 -      : soon                                                  
+       40 -        ? `${rule.soonNote ?? due} · ${cost}`                 
+     … +239 lines (ctrl+o to expand)
+
+● Teraz otwieram w drawerze akumulator, który ma korektę „< 2 lata”.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Ramka reaguje na korektę. Zamykam drawer i sprawdzam podsumowanie bez „~0 zł”.
+
+  Called mobile-mcp (ctrl+o to expand)
+● Poprawki działają, a w podsumowaniu widać „przegląd (obowiązkowy)” bez „~0
+  zł”. Testy, tsc i lint uruchomię na końcu, a teraz sprawdzam koszt poprawki
+  TalkBack. · summary
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Fokus przy zamykaniu zostawiam do Twojej decyzji (opcje na końcu). Teraz wpisy
+  do DECISIONS.md i TIPS.md.
+
+  Searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+● Mam wszystkie fakty. Dopisuję decyzje.
+
+● Bash(cat >> ClaudeWork/DECISIONS.md <<'EOF'…)
+  ⎿  41
+  ⎿  Updated ClaudeWork\DECISIONS.md +32
+      154  - **Tryb części:** pole „nazwa albo numer OE”, „Kup ponownie”
+           z historii zamówień, kategorie, wyniki z paskiem „Wszystkie pa
+           sują… po VIN”.
+      155  - **Koszt przełącznika:** dwie główne akcje (po jednej na tryb
+           ). Łagodzimy: domyślnie tryb „Coś się dzieje” (wyróżnik w demo
+           ), pamiętanie ostatniego trybu, karta Adama „Nie wiesz, jaka c
+           zęść? → Opisz objaw”.
+      156  - **„Warto sprawdzić”:** wiersz = tytuł + jedno „dlaczego/kwot
+           a” + stan; szczegóły po stuknięciu. Stuknięcie otwiera **ten s
+           am drawer** w trybie serwisowym z blokiem „Skąd to wiemy / Wym
+           ieniałeś go już?” (zastępuje niejasne „To się nie zgadza”).
+      157 +                                                              
+      158 +### D-032 ✅ Drawer: gest tylko na uchwycie i nagłówku, rzut p
+          +alcem zamiast progu                                           
+      159 +- **Dlaczego:** treść drawera przewija się (`ScrollView`). Ges
+          +t na całym panelu walczy ze scrollem i wymaga koordynacji dwóc
+          +h gestów. Uchwyt + nagłówek to duży, przewidywalny obszar (≥ 4
+          +8 dp).                                                        
+      160 +- **Decyzja o snapie:** liczy się miejsce, w którym palec „wyl
+          +ądowałby” po rzucie (`project`: pozycja + prędkość × współczyn
+          +nik), a nie przekroczenie progu 50%. Krótki, szybki ruch w dół
+          + zamyka, a powolne przeciągnięcie wraca. Tylko sąsiednie snapy
+          +: z pełnej wysokości w dół → diagnoza, dopiero potem zamknięci
+          +e.                                                            
+      161 +- **Alternatywa odrzucona:** `@gorhom/bottom-sheet` (D-006) i 
+          +gest na całym panelu.                                         
+      162 +                                                              
+      163 +### D-033 ✅ Gesture Handler 3: hooki (`usePanGesture`) zamias
+          +t `Gesture.Pan()`                                             
+      164 +- **Dlaczego:** SDK 58 ma GH 3.3. API hookowe jest docelowe w 
+          +v3 i zamyka konfigurację gestu w cyklu życia komponentu. `Gest
+          +ureDetector` importowany z korzenia pakietu, wywołania z wątku
+          + UI do JS przez `scheduleOnRN` (`react-native-worklets`).     
+      165 +                                                              
+      166 +### D-034 ✅ Ikony i logo SVG przez `expo-image`              
+      167 +- **Dlaczego:** `expo-image` jest już w projekcie i w Expo Go 
+          +wyświetla SVG z `require()`. Bez `react-native-svg` i bez tran
+          +sformera Metro (`react-native-svg-transformer` wymaga konfigur
+          +acji bundlera). Kolor ikon jest wpisany w plik SVG, a ikon jes
+          +t kilkanaście, więc to wystarcza.                             
+      168 +                                                              
+      169 +### D-035 ✅ AsyncStorage tylko dla ostatniego trybu ekranu   
+      170 +- **Dlaczego:** pamiętanie trybu łagodzi koszt przełącznika (D
+          +-031). Reszta stanu (koszyk, korekty, ostatnia diagnoza) start
+          +uje czysto, żeby każdy przebieg demo u rekrutera wyglądał tak 
+          +samo.                                                         
+      171 +                                                              
+      172 +### D-036 ✅ `Screen`: wspólny kontener ekranu (sesja 06)     
+      173 +- **Dlaczego:** edge-to-edge na Androidzie 15+ nie zmniejsza o
+          +kna przy klawiaturze, a przewijana treść wjeżdża pod pasek sta
+          +tusu. Jeden komponent rozwiązuje oba problemy: `KeyboardAvoidi
+          +ngView` + tło pod paskiem o wysokości `insets.top`.           
+      174 +                                                              
+      175 +### D-037 ✅ „Następny krok” w danych objawu, nie w kodzie (se
+          +sja 06)                                                       
+      176 +- **Dlaczego:** karta „Ostatnia diagnoza” podaje jedno konkret
+          +ne działanie (`symptom.nextStep`, np. „zmierz napięcie rano (0
+          + zł)”). To treść ekspercka, więc należy do danych (później do 
+          +odpowiedzi modelu), a widok tylko ją pokazuje. Wyjątek w kodzi
+          +e: czerwona pilność zawsze daje „nie jedź…”, bez względu na da
+          +ne (niezmiennik bezpieczeństwa).                              
+      177 +                                                              
+      178 +### D-038 ✅ Koszyk jako wskaźnik w nagłówku (sesja 06)       
+      179 +- **Dlaczego:** sam koszyk i płatność są poza zakresem (bez ba
+          +ckendu). Licznik w nagłówku z `accessibilityLiveRegion` + hapt
+          +yka `success` daje widoczną i odczuwalną zmianę stanu po „Do k
+          +oszyka”.                                                      
+      180 +                                                              
+      181 +### D-039 ✅ Wysokość drawera z `onLayout` kontenera (sesja 07
+          +)                                                             
+      182 +- **Dlaczego:** przy edge-to-edge `useWindowDimensions().heigh
+          +t` na Androidzie bywa zaniżone o paski systemowe, więc snap „p
+          +ełny” nie dochodził do góry. Mierzymy rzeczywisty kontener (`o
+          +nLayout`) i z niego liczymy snapy.                            
+      183 +                                                              
+      184 +### D-040 ✅ Haptyka semantyczna; zamknięcie drawera bez hapty
+          +ki (sesja 07)                                                 
+      185 +- **Dlaczego:** haptyka niesie znaczenie: otwarcie (light), wy
+          +bór / snap (selection), koszyk (success), „Nie jedź” (warning)
+          +. Zamknięcie to powrót, a nie wynik, więc wibracja byłaby szum
+          +em. Mapowanie nazw zdarzeń w `theme.haptics`, a na Androidzie 
+          +natywne `performAndroidHapticsAsync` (`Context_Click`, `Clock_
+          +Tick`, `Confirm`, `Reject`).                                  
+      186 +                                                              
+      187 +### D-041 ✅ Kwoty 0 zł bez tyldy i bez „~0 zł” w podsumowaniu
+          + (sesja 08)                                                   
+      188 +- **Dlaczego:** „~0 zł” brzmi jak błąd. Pozycja „zrób sam” pok
+          +azuje „0 zł”, a podsumowanie „Najbliższe 3 mies.” pomija kwotę
+          +, gdy wszystkie pilne pozycje są darmowe.                     
+  ⎿  Updated ClaudeWork\TIPS.md +69 -68
+       1 -# Tipy: mobile / Expo / UX                                     
+       2 -                                                               
+       3 -Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy osta
+         -tnio robiłem mobile, oraz detale, na które patrzą oceniający.  
+       4 -                                                               
+       5 -## Uruchamianie i środowisko                                   
+       6 -                                                               
+       7 -- **Expo Go zamiast builda natywnego.** `npx expo start`, a pot
+         -em w terminalu `a` (otwiera na uruchomionym emulatorze). Najpie
+         -rw włącz emulator z Android Studio (Device Manager → Pixel_10 ▶
+         -).                                                             
+       8 -- **Zawsze `npx expo install <pakiet>`**, nigdy `npm install`. 
+         -Expo dobiera wersję zgodną z SDK 58; zła wersja = crash w Expo 
+         -Go.                                                            
+       9 -- **Java 1.8 na PATH** nie przeszkadza w Expo Go. Gdyby kiedyś 
+         -był potrzebny `npx expo run:android`, ustaw `JAVA_HOME` na JDK 
+         -z Android Studio: `C:\Program Files\Android\Android Studio\jbr`
+         -.                                                              
+      10 -- Szybkie akcje w terminalu Metro: `r` przeładowanie, `m` menu 
+         -deweloperskie, `j` debugger. Po instalacji paczki czasem potrze
+         -bny `npx expo start -c` (czyści cache).                        
+      11 -- Fast Refresh zachowuje stan komponentu. Jeśli coś „dziwnie” d
+         -ziała po edycji, zrób pełny reload (`r`).                      
+      12 -- **Wersja Expo Go musi pasować do SDK.** Sprawdzisz ją przez `
+         -adb shell dumpsys package host.exp.exponent | grep versionName`
+         - (dla nas 58.x). Expo Go obsługuje tylko jedno SDK naraz.      
+      13 -- **`expo-env.d.ts` generuje `npx expo start`** (jest w `.gitig
+         -nore`). Na świeżym klonie `tsc` może krzyczeć o typach (np. imp
+         -orty CSS), dopóki raz nie odpalisz `expo start`.               
+      14 -- „Docs mówią, że jest w Expo Go” to jedno. Pewniak: `node_modu
+         -les/expo/bundledNativeModules.json` + sprawdzenie na emulatorze
+         -.                                                              
+      15 -- **Android haptyka:** `impactAsync`/`notificationAsync` są na 
+         -Androidzie symulowane przez Vibrator. Docs SDK 58 zalecają `per
+         -formAndroidHapticsAsync` (natywne wzorce systemowe). Warto mieć
+         - jeden helper `src/lib/haptics.ts` z rozgałęzieniem per platfor
+         -ma.                                                            
+      16 -- **Udostępnianie tekstu:** `Share.share({ message })` z `react
+         --native`. `expo-sharing` służy do plików, nie do tekstu.       
+      17 -- **Windows + `npx expo install ... -- --dev`:** separator `--`
+         - potrafi zginąć (Git Bash / PowerShell) i pakiet ląduje w `depe
+         -ndencies`. W PowerShellu pisz `"--"` w cudzysłowie i zawsze spr
+         -awdź `package.json` po instalacji.                             
+      18 -- **Haptyka na OnePlus 8 Pro:** Expo Go z Play Store, ta sama s
+         -ieć Wi-Fi co PC, skan QR z terminala `npx expo start`. Jeśli si
+         -eć blokuje, użyj `npx expo start --tunnel`.                    
+      19 -                                                               
+      20 -## Haptyka: ważne!                                             
+      21 -                                                               
+      22 -- **Emulator Androida NIE wibruje.** Haptyki nie poczujesz ani 
+         -nie zobaczysz na nagraniu. Testuj na prawdziwym telefonie: zain
+         -staluj Expo Go i zeskanuj QR z terminala (ta sama sieć Wi-Fi). 
+      23 -- Na nagraniu/w README warto wspomnieć, gdzie jest haptyka (np.
+         - napisy na nagraniu albo lista w README), bo oceniający jej nie
+         - poczuje z wideo.                                              
+      24 -- Haptyka ma *wspierać* akcję, nie spamować: lekka przy otwarci
+         -u, „selection” przy snapie/przełączeniu, „success” przy ukończe
+         -niu czegoś.                                                    
+      25 -                                                               
+      26 -## Animacje (Reanimated 4)                                     
+      27 -                                                               
+      28 -- Animacje działają na wątku UI (`useSharedValue`, `useAnimated
+         -Style`, `withSpring`/`withTiming`). Nie animuj przez `useState`
+         -, bo przycina.                                                 
+      29 -- Sprężyna > timing dla rzeczy „fizycznych” (drawer, karty). Ti
+         -ming dla kolorów/opacity.                                      
+      30 -- Stagger: kolejne elementy z opóźnieniem 40–80 ms. Więcej wygl
+         -ąda ślamazarnie.                                               
+      31 -- Gesty wymagają `GestureHandlerRootView` w root layoucie.     
+      32 -- Szanuj „Reduce motion” (`useReducedMotion` z Reanimated): ład
+         -ny detal dostępności.                                          
+      33 -                                                               
+      34 -## Layout na Androidzie (Pixel 10)                             
+      35 -                                                               
+      36 -- Android 15+ wymusza **edge-to-edge**: treść wchodzi pod statu
+         -s bar i pasek nawigacji. Używaj `useSafeAreaInsets()` / `SafeAr
+         -eaView` z `react-native-safe-area-context` (nie tej z `react-na
+         -tive`!).                                                       
+      37 -- Drawer/przycisk na dole: dodaj `insets.bottom`, inaczej wejdz
+         -ie pod gesture bar.                                            
+      38 -- Minimalny obszar dotyku: **48×48 dp** (Android) / 44 pt (iOS)
+         -. Mały przycisk = `hitSlop`.                                   
+      39 -                                                               
+      40 -## Smak i detale (oceniane!)                                   
+     … +97 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Mój opis D-034 był nieprawdziwy: kolor ikon idzie przez tintColor. Poprawiam.
+
+● Bash(python - <<'EOF'
+      p='ClaudeWork/DECISIONS.md'; s=open(p,encoding='utf8').read()…)
+  ⎿  ok
+  ⎿  Updated ClaudeWork\DECISIONS.md +188 -188
+        1 -# Dziennik decyzji                                            
+        2 -                                                              
+        3 -Format: krótko, co, dlaczego i jaka alternatywa została odrzuc
+          -ona. Status: ✅ przyjęta, 🟡 propozycja (do potwierdzenia), ❌
+          - odrzucona.                                                   
+        4 -                                                              
+        5 ----                                                           
+        6 -                                                              
+        7 -### D-001 ✅ Expo SDK 58 + expo-router + TypeScript (szablon `
+          -create-expo-app`)                                             
+        8 -- **Dlaczego:** wymóg zadania, a do tego stack firmy (React Na
+          -tive / Expo). Szablon ma już Reanimated 4, Gesture Handler i S
+          -afe Area.                                                     
+        9 -- **Konsekwencja:** szablon demo (zakładki, ekran explore) do 
+          -usunięcia. Zostaje jeden ekran główny.                        
+       10 -                                                              
+       11 -### D-002 ✅ Uruchamianie przez **Expo Go**, bez development b
+          -uilda                                                         
+       12 -- **Dlaczego:** zadanie wymaga `npx expo start`. Expo Go nie w
+          -ymaga kompilacji natywnej (Gradle/JDK), więc recenzent uruchom
+          -i projekt najprościej.                                        
+       13 -- **Konsekwencja:** używamy tylko bibliotek dostępnych w Expo 
+          -Go (reanimated, gesture-handler, expo-haptics, react-native-sv
+          -g, expo-image, @gorhom/bottom-sheet (czysty JS)). Przed instal
+          -acją każdej biblioteki weryfikujemy kompatybilność z SDK 58.  
+       14 -- **Odrzucone:** `npx expo run:android` (wymaga JDK 17+; na PA
+          -TH jest Java 1.8, poza tym nic nam to nie daje).              
+       15 -                                                              
+       16 -### D-003 ✅ Platforma docelowa: Android (emulator Pixel_10)  
+       17 -- **Dlaczego:** praca na Windowsie, bez dostępu do symulatora 
+          -iOS. Kod pisany cross-platform, ale testowany i nagrywany na A
+          -ndroidzie.                                                    
+       18 -                                                              
+       19 -### D-004 ✅ Publiczne repo GitHub `AutoFixer_PK`, **cały proc
+          -es w repo** (zmienione w sesji 01)                            
+       20 -- **Dlaczego:** wymóg oddania (link do repo), a rekruter oceni
+          -a pracę z AI. Pierwotnie `ClaudeWork/start/` (mail, oferta) by
+          -ł w `.gitignore`. Autor zdecydował, że trafia do repo: ogłosze
+          -nie jest publiczne, a treść maila i tak jest w eksporcie sesji
+          -. Do repo trafia też snapshot pamięci Claude (`ClaudeWork/clau
+          -de-memory/`).                                                 
+       21 -                                                              
+       22 -### D-005 ✅ Dokumentacja robocza po polsku                   
+       23 -- **Dlaczego:** firma i rekruterzy polscy. README można rozważ
+          -yć dwujęzyczne (wymóg: dobra komunikacja PL/EN).              
+       24 -                                                              
+       25 -### D-008 ✅ Jedna gałąź `master`, bez PR-ów                  
+       26 -- **Dlaczego:** brak środowisk i wersji, bo to prototyp na 2 h
+          -. Gałęzie i PR-y to narzut bez wartości. Historia commitów i t
+          -ak pokazuje proces.                                           
+       27 -                                                              
+       28 -### D-009 ✅ Twardy limit debugowania: ~10 min lub 3 próby na 
+          -problem                                                       
+       29 -- **Dlaczego:** budżet 2 h. Po limicie Claude przerywa i pyta:
+          - dalej / obejście / wycinamy. Szczegóły w `CLAUDE.md`.        
+       30 -                                                              
+       31 -### D-010 ✅ Projektowanie wg WCAG 2.2 AA + zasad z `DESIGN.md
+          -`                                                             
+       32 -- **Dlaczego:** „smak i detale” to kryterium oceny, a dostępno
+          -ść jest jego częścią. Świadome odstępstwo: blokada orientacji 
+          -pionowej (prototyp).                                          
+       33 -                                                              
+       34 -### D-011 ✅ Research przed koncepcją                         
+       35 -- **Dlaczego:** pomysł na ekran ma wynikać z potrzeb kierowcy 
+          -i strategii Autofixera, nie z intuicji. Wyniki w `RESEARCH.md`
+          -.                                                             
+       36 -                                                              
+       37 -### D-012 ✅ Commit i push tylko po ręcznej akceptacji autora 
+       38 -- **Dlaczego:** autor przegląda każdy plik przed wejściem do p
+          -ublicznego repo. Claude proponuje commit (lista plików, skrót,
+          - komunikat) i czeka na „tak”.                                 
+       39 -- Uwaga: decyzje z `plans/01-koncepcja-v2.md` dostaną **kolejn
+          -e wolne numery** przy wykonaniu planu (sesja 02 zajęła D-013…D
+          --016).                                                        
+       40 -                                                              
+     … +336 lines (ctrl+o to expand)
+
+● Teraz etap E, czyli sprawdzenie, które zależności i obrazy szablonu nie są
+  używane.
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Usuwam @expo/ui, expo-symbols, expo-glass-effect, expo-device i
+  expo-web-browser, a także nieużywane obrazy szablonu. Pozostałe pakiety
+  zostają, bo są wymagane przez expo-router lub konfigurację. · summary
+
+● Bash(npm uninstall @expo/ui expo-device expo-glass-effect expo-symbols
+      expo-web-browser 2>&1 | tail -3 && git rm -rq assets/images/react-logo.png
+      assets/images/react…)
+  ⎿  npm warn allow-scripts   @parcel/watcher@2.6.0 (install: node-gyp rebu
+     ild)
+     npm warn allow-scripts
+     … +11 lines (ctrl+o to expand)
+  ⎿  Updated package.json -5
+       4    "main": "expo-router/entry",
+       5    "dependencies": {
+       6      "@expo-google-fonts/host-grotesk": "^0.4.1",
+       7 -    "@expo/ui": "~58.1.1",                                     
+       7      "@react-native-async-storage/async-storage": "2.2.0",
+       8      "expo": "~58.1.2",
+       9      "expo-constants": "~58.0.16",
+      11 -    "expo-device": "~58.0.5",                                  
+      10      "expo-font": "~58.0.12",
+      13 -    "expo-glass-effect": "~58.0.6",                            
+      11      "expo-haptics": "~58.0.8",
+      12      "expo-image": "~58.0.19",
+      13      "expo-linking": "~58.0.17",
+      14      "expo-router": "~58.0.35",
+      15      "expo-splash-screen": "~58.0.15",
+      16      "expo-status-bar": "~58.0.6",
+      20 -    "expo-symbols": "~58.0.5",                                 
+      17      "expo-system-ui": "~58.0.7",
+      22 -    "expo-web-browser": "~58.1.0",                             
+      18      "react": "19.3.0",
+      19      "react-dom": "19.3.0",
+      20      "react-native": "0.88.1",
+  ⎿  … +15 files changed
+     assets\images\expo-badge-white.png (deleted)
+     assets\images\expo-badge.png (deleted)
+     assets\images\expo-logo.png (deleted)
+     +12 more
+  ⎿  (timeout 5m)
+
+● Uruchamiam pełną weryfikację: tsc, lint, testy i expo-doctor.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Doctor reports only a newer react-native patch (0.88.1 → 0.88.2), which came
+  out after session 02, so it's unrelated to removing the packages; I'll ask
+  about it below. I'm reloading the app on the emulator now to confirm it still
+  runs. · summary
+
+  Called mobile-mcp, ran 1 shell command (ctrl+o to expand)
+
+● Expo Go się nie utrzymał na ekranie. Zaczynam liczyć limit debugowania.
+
+  Called mobile-mcp, ran 1 shell command (ctrl+o to expand)
+
+● Aplikacja znów działa po sprzątaniu; zwykły restart Expo Go pomógł, a błędy
+  SIGABRT wynikają z emulatora, nie z aplikacji. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Answered Claude's questions:
+  ⎿  · Po zamknięciu drawera fokus TalkBack nie wraca do elementu, który go 
+     otworzył (chip, pole, wiersz serwisu). Co robimy? → Fokus na wynik 
+     (Recommended)
+     · expo-doctor: react-native 0.88.1, a SDK 58 oczekuje łatki 0.88.2. 
+     Aktualizować przez `npx expo install react-native`? → Tak, zaktualizuj 
+     (Recommended)
+     · Commit etapu D (część) + E: poprawka ramki „Skąd to wiemy” + „0 zł”, test
+     37/37, D-032…D-041, tip edge-to-edge, usunięte 5 zależności i 14 obrazów 
+     szablonu. Komunikat: „Session 08 stages D+E: service assumption reflects 
+     correction, 0 zł formatting, decisions D-032–D-041, remove template deps 
+     and images”. Commitować? → Najpierw obejrzę pliki
+
+● Robię fokus na wynik i łatkę RN. Commit wstrzymany do Twojego przeglądu.
+
+● Bash(npx expo install react-native 2>&1 | tail -2 & cd
+      /c/Autofixer/AutoFixer_PK && cat src/app/index.tsx && cat
+      src/components/home/SymptomMode.tsx | head -80 && gr…)
+  ⎿  import { useState } from 'react';
+     import { StyleSheet, View } from 'react-native';
+     … +126 lines (ctrl+o to expand)
+  ⎿  Updated package.json +56 -56
+       1 -{                                                              
+       2 -  "name": "autofixer_pk",                                      
+       3 -  "version": "1.0.0",                                          
+       4 -  "main": "expo-router/entry",                                 
+       5 -  "dependencies": {                                            
+       6 -    "@expo-google-fonts/host-grotesk": "^0.4.1",               
+       7 -    "@react-native-async-storage/async-storage": "2.2.0",      
+       8 -    "expo": "~58.1.2",                                         
+       9 -    "expo-constants": "~58.0.16",                              
+      10 -    "expo-font": "~58.0.12",                                   
+      11 -    "expo-haptics": "~58.0.8",                                 
+      12 -    "expo-image": "~58.0.19",                                  
+      13 -    "expo-linking": "~58.0.17",                                
+      14 -    "expo-router": "~58.0.35",                                 
+      15 -    "expo-splash-screen": "~58.0.15",                          
+      16 -    "expo-status-bar": "~58.0.6",                              
+      17 -    "expo-system-ui": "~58.0.7",                               
+      18 -    "react": "19.3.0",                                         
+      19 -    "react-dom": "19.3.0",                                     
+      20 -    "react-native": "0.88.1",                                  
+      21 -    "react-native-gesture-handler": "~3.3.0",                  
+      22 -    "react-native-reanimated": "4.7.1",                        
+      23 -    "react-native-safe-area-context": "~5.11.1",               
+      24 -    "react-native-screens": "~4.31.0",                         
+      25 -    "react-native-web": "~0.21.4",                             
+      26 -    "react-native-worklets": "0.13.0"                          
+      27 -  },                                                           
+      28 -  "devDependencies": {                                         
+      29 -    "@types/jest": "30.0.0",                                   
+      30 -    "@types/react": "~19.3.0",                                 
+      31 -    "eslint": "^9.0.0",                                        
+      32 -    "eslint-config-expo": "~58.0.4",                           
+      33 -    "jest": "~30.5.2",                                         
+      34 -    "jest-expo": "~58.0.16",                                   
+      35 -    "typescript": "~6.0.3"                                     
+      36 -  },                                                           
+      37 -  "scripts": {                                                 
+      38 -    "start": "expo start",                                     
+      39 -    "reset-project": "node ./scripts/reset-project.js",        
+      40 -    "android": "expo start --android",                         
+     … +72 lines (ctrl+o to expand)
+  ⎿  … +1 file changed
+     package-lock.json
+  ⎿  (timeout 5m)
+
+  Searched for 1 pattern, ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● RN jest już na 0.88.2. Piszę hook fokusu oparty na sendAccessibilityEvent(…, 
+  'focus'), czyli zalecanym API, bo setAccessibilityFocus jest przestarzałe.
+
+● Write(src\hooks\use-accessibility-focus.ts)
+  ⎿  Wrote 21 lines to src\hooks\use-accessibility-focus.ts
+       1 import { useEffect, useRef } from 'react';
+       2 import { AccessibilityInfo, type HostInstance } from 'react-nati
+         ve';
+       3 
+       4 /** Czytnik potrzebuje chwili, aż ekran pod drawerem znów będzie
+          widoczny (`importantForAccessibility`). */
+       5 const FOCUS_DELAY_MS = 300;
+       6 
+       7 /**
+       8  * Przenosi fokus czytnika ekranu na element, gdy zmieni się `re
+     … +14 lines (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      def ed(p, pairs):…)
+  ⎿  1:import { StyleSheet, View } from 'react-native';
+     3:import { AppText } from '@/components/ui/AppText';
+     4:import { Button } from '@/components/ui/Button';
+     … +22 lines (ctrl+o to expand)
+  ⎿  Updated src\app\index.tsx +70 -67
+       1 -import { useState } from 'react';                              
+       2 -import { StyleSheet, View } from 'react-native';               
+       3 -                                                               
+       4 -import { HomeHeader } from '@/components/home/HomeHeader';     
+       5 -import { PartsMode } from '@/components/home/PartsMode';       
+       6 -import { SymptomMode } from '@/components/home/SymptomMode';   
+       7 -import { VehicleCard } from '@/components/home/VehicleCard';   
+       8 -import { DiagnosisSheet } from '@/components/sheet/DiagnosisShe
+         -et';                                                           
+       9 -import { Screen } from '@/components/ui/Screen';               
+      10 -import { SegmentedControl } from '@/components/ui/SegmentedCont
+         -rol';                                                          
+      11 -import { space } from '@/constants/theme';                     
+      12 -import { driveContext, vehicle } from '@/data';                
+      13 -import { useAppState } from '@/lib/app-state';                 
+      14 -import type { HomeMode } from '@/lib/storage';                 
+      15 -import type { SheetRequest } from '@/types/sheet';             
+      16 -                                                               
+      17 -const MODES: { value: HomeMode; label: string }[] = [          
+      18 -  { value: 'symptom', label: 'Coś się dzieje' },               
+      19 -  { value: 'parts', label: 'Szukam części' },                  
+      20 -];                                                             
+      21 -                                                               
+      22 -/** Ekran główny (CONCEPT §4): pasek auta, przełącznik trybu, t
+         -reść trybu i drawer diagnozy. */                               
+      23 -export default function HomeScreen() {                         
+      24 -  const { state, dispatch } = useAppState();                   
+      25 -  const [sheet, setSheet] = useState<SheetRequest | null>(null)
+         -;                                                              
+      26 -                                                               
+      27 -  // Zamknięcie diagnozy zapisuje „Ostatnią diagnozę” (karta na
+         - górze ekranu, CONCEPT §4.3).                                  
+      28 -  const closeSheet = () => {                                   
+      29 -    if (sheet?.kind === 'diagnosis')                           
+      30 -      dispatch({                                               
+      31 -        type: 'finishDiagnosis',                               
+      32 -        symptomId: sheet.symptomId,                            
+      33 -        at: driveContext.today,                                
+      34 -      });                                                      
+      35 -    setSheet(null);                                            
+      36 -  };                                                           
+      37 -                                                               
+      38 -  return (                                                     
+      39 -    <View style={styles.root}>                                 
+      40 -      {/* Gdy drawer jest otwarty, czytnik ekranu nie widzi ekr
+         -anu pod spodem. */}                                            
+     … +97 lines (ctrl+o to expand)
+  ⎿  Updated src\components\home\LastDiagnosisCard.tsx +90 -89
+       1 -import { StyleSheet, View } from 'react-native';               
+       2 -                                                               
+       3 -import { AppText } from '@/components/ui/AppText';             
+       4 -import { Button } from '@/components/ui/Button';               
+       5 -import { Card } from '@/components/ui/Card';                   
+       6 -import { Illustration } from '@/components/ui/Icon';           
+       7 -import { certainty, colors, fontFamily, radius, space } from '@
+         -/constants/theme';                                             
+       8 -import { findSymptom } from '@/data';                          
+       9 -import type { LastDiagnosis } from '@/lib/app-state';          
+      10 -import { diagnose, topCause } from '@/lib/diagnosis';          
+      11 -import { formatPercent, formatWhen, lowerFirst } from '@/lib/fo
+         -rmat';                                                         
+      12 -                                                               
+      13 -type Props = {                                                 
+      14 -  last: LastDiagnosis;                                         
+      15 -  today: string;                                               
+      16 -  onReopen: () => void;                                        
+      17 -  onOutcome: (outcome: 'confirmed' | 'other') => void;         
+      18 -};                                                             
+      19 -                                                               
+      20 -/**                                                            
+      21 - * Stan zależny od danych (CONCEPT §4.3, mock HomeAfter). „Okaz
+         -ało się, że…?” to korekta,                                     
+      22 - * nie logowanie: jednorazowa etykieta trafności dla przyszłych
+         - ewaluacji (D-027).                                            
+      23 - */                                                            
+      24 -export function LastDiagnosisCard({ last, today, onReopen, onOu
+         -tcome }: Props) {                                              
+      25 -  const symptom = findSymptom(last.symptomId);                 
+      26 -  if (!symptom) return null;                                   
+      27 -  const diagnosis = diagnose(symptom, last.answerId);          
+      28 -  const top = topCause(diagnosis);                             
+      29 -  const stop = diagnosis.urgency === 'stop';                   
+      30 -  const next = stop ? 'nie jedź, wezwij pomoc drogową albo wars
+         -ztat.' : symptom.nextStep;                                     
+      31 -                                                               
+      32 -  return (                                                     
+      33 -    <Card style={styles.card}>                                 
+      34 -      <View style={styles.head}>                               
+      35 -        <Illustration name={stop ? 'denied' : 'flag'} size={44}
+         - />                                                            
+      36 -        <View style={styles.headText}>                         
+      37 -          <AppText variant="caption" tone="secondary" style={st
+         -yles.num}>                                                     
+      38 -            Ostatnia diagnoza · {formatWhen(last.at, today)}   
+      39 -          </AppText>                                           
+      40 -          <AppText variant="heading" accessibilityRole="header"
+         - style={styles.bold}>                                          
+     … +139 lines (ctrl+o to expand)
+  ⎿  Updated src\components\home\ServiceSection.tsx +96 -92
+       1 -import { useState } from 'react';                              
+       2 -import { StyleSheet, View } from 'react-native';               
+       3 -import Animated, { Easing, FadeIn, FadeOut, LinearTransition } 
+         -from 'react-native-reanimated';                                
+       4 -                                                               
+       5 -import { AppText } from '@/components/ui/AppText';             
+       6 -import { Button } from '@/components/ui/Button';               
+       7 -import { Card } from '@/components/ui/Card';                   
+       8 -import { Icon } from '@/components/ui/Icon';                   
+       9 -import { PressableScale } from '@/components/ui/PressableScale'
+         -;                                                              
+      10 -import { STATUS_LABEL, StatusIcon } from '@/components/ui/Statu
+         -sIcon';                                                        
+      11 -import { colors, layout, motion, space } from '@/constants/them
+         -e';                                                            
+      12 -import type { ServiceStatus } from '@/types/diagnosis';        
+      13 -                                                               
+      14 -const VISIBLE = 3;                                             
+      15 -                                                               
+      16 -/** Zmiana kolejności po korekcie przebiegu: pozycje przesuwają
+         - się, nie przeskakują (CONCEPT §11). */                        
+      17 -const reorder = LinearTransition.duration(motion.duration.bars)
+         -.easing(Easing.bezier(...motion.easing));                      
+      18 -                                                               
+      19 -type Props = {                                                 
+      20 -  items: ServiceStatus[];                                      
+      21 -  summary: string;                                             
+      22 -  onOpen: (itemId: string) => void;                            
+      23 -};                                                             
+      24 -                                                               
+      25 -/** „Warto sprawdzić” (CONCEPT §4.4): spokojna, drugorzędna lis
+         -ta wyliczona z danych auta. */                                 
+      26 -export function ServiceSection({ items, summary, onOpen }: Prop
+         -s) {                                                           
+      27 -  const [expanded, setExpanded] = useState(false);             
+      28 -  const visible = expanded ? items : items.slice(0, VISIBLE);  
+      29 -                                                               
+      30 -  return (                                                     
+      31 -    <View>                                                     
+      32 -      <AppText variant="title" accessibilityRole="header" style
+         -={styles.title}>                                               
+      33 -        Warto sprawdzić                                        
+      34 -      </AppText>                                               
+      35 -      <AppText variant="caption" tone="secondary" style={styles
+         -.summary}>                                                     
+      36 -        {summary}. Wyliczone z zamówień i przeglądu. Coś się ni
+         -e zgadza? Stuknij pozycję.                                     
+      37 -      </AppText>                                               
+      38 -      <Card style={styles.list}>                               
+      39 -        {visible.map((item, i) => (                            
+      40 -          <Animated.View key={item.id} layout={reorder} enterin
+         -g={FadeIn.duration(motion.duration.fade)} exiting={FadeOut.dura
+         -tion(motion.duration.fade)}>                                   
+     … +148 lines (ctrl+o to expand)
+  ⎿  Updated src\components\home\SymptomMode.tsx +61 -54
+       1 -import { View } from 'react-native';                           
+       2 -                                                               
+       3 -import { driveContext, serviceRules, symptoms, vehicle } from '
+         -@/data';                                                       
+       4 -import { useAppState } from '@/lib/app-state';                 
+       5 -import { serviceItems, serviceSummary } from '@/lib/service';  
+       6 -import type { SheetRequest } from '@/types/sheet';             
+       7 -                                                               
+       8 -import { LastDiagnosisCard } from './LastDiagnosisCard';       
+       9 -import { MileageCheck } from './MileageCheck';                 
+      10 -import { SeasonalChips } from './SeasonalChips';               
+      11 -import { ServiceSection } from './ServiceSection';             
+      12 -import { SymptomInput } from './SymptomInput';                 
+      13 -                                                               
+      14 -/** Tryb „Coś się dzieje” (mocki Home i HomeAfter). */         
+      15 -export function SymptomMode({ onOpen }: { onOpen: (request: She
+         -etRequest) => void }) {                                        
+      16 -  const { state, dispatch } = useAppState();                   
+      17 -  const { lastDiagnosis } = state;                             
+      18 -                                                               
+      19 -  const items = serviceItems(serviceRules, {                   
+      20 -    vehicle,                                                   
+      21 -    mileageKm: state.mileage.km,                               
+      22 -    today: driveContext.today,                                 
+      23 -    replaced: state.replaced,                                  
+      24 -  });                                                          
+      25 -  const summary = serviceSummary(items, vehicle, driveContext.t
+         -oday);                                                         
+      26 -  const openSymptom = (symptomId: string) => onOpen({ kind: 'di
+         -agnosis', symptomId });                                        
+      27 -                                                               
+      28 -  return (                                                     
+      29 -    <View>                                                     
+      30 -      {lastDiagnosis && (                                      
+      31 -        <LastDiagnosisCard                                     
+      32 -          last={lastDiagnosis}                                 
+      33 -          today={driveContext.today}                           
+      34 -          onReopen={() => openSymptom(lastDiagnosis.symptomId)}
+      35 -          onOutcome={(outcome) => dispatch({ type: 'diagnosisOu
+         -tcome', outcome })}                                            
+      36 -        />                                                     
+      37 -      )}                                                       
+      38 -      <SymptomInput compact={!!lastDiagnosis} onSymptom={openSy
+         -mptom} />                                                      
+      39 -      <SeasonalChips                                           
+      40 -        symptoms={symptoms}                                    
+     … +75 lines (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      def ed(p, pairs):…)
+  ⎿  TSC_OK
+     Tests:       37 passed, 37 total
+  ⎿  Updated src\components\home\LastDiagnosisCard.tsx +4 -1
+       1  import { StyleSheet, View } from 'react-native';
+       2 
+       3 -import { AppText } from '@/components/ui/AppText';             
+       3 +import { AppText, type TextRef } from '@/components/ui/AppText'
+         +;                                                              
+       4  import { Button } from '@/components/ui/Button';
+       5  import { Card } from '@/components/ui/Card';
+       6  import { Illustration } from '@/components/ui/Icon';
+       7  import { certainty, colors, fontFamily, radius, space } from '@
+          /constants/theme';
+       8  import { findSymptom } from '@/data';
+       9 +import { useAccessibilityFocus } from '@/hooks/use-accessibilit
+         +y-focus';                                                      
+      10  import type { LastDiagnosis } from '@/lib/app-state';
+      11  import { diagnose, topCause } from '@/lib/diagnosis';
+      12  import { formatPercent, formatWhen, lowerFirst } from '@/lib/fo
+          rmat';
+     ...
+      14  type Props = {
+      15    last: LastDiagnosis;
+      16    today: string;
+      17 +  /** Zmiana licznika przenosi fokus czytnika na kartę (po zamk
+         +nięciu drawera). */                                            
+      18 +  focusRequest?: number;                                       
+      19    onReopen: () => void;
+      20    onOutcome: (outcome: 'confirmed' | 'other') => void;
+      21  };
+  ⎿  Updated src\types\sheet.ts +5 -2
+      1 -/** Co otwiera drawer: diagnoza objawu albo pozycja z „Warto spr
+        -awdzić” (tryb serwisowy). */                                    
+      2 -export type SheetRequest = { kind: 'diagnosis'; symptomId: strin
+        -g } | { kind: 'service'; itemId: string };                      
+      1 +/** Co otwiera drawer: diagnoza objawu albo pozycja z „Warto spr
+        +awdzić” (tryb serwisowy). */                                    
+      2 +export type SheetRequest = { kind: 'diagnosis'; symptomId: strin
+        +g } | { kind: 'service'; itemId: string };                      
+      3 +                                                                
+      4 +/** Prośba o fokus czytnika po zamknięciu drawera: na wynik dane
+        +go rodzaju; `id` rośnie przy każdym zamknięciu. */              
+      5 +export type FocusRequest = { target: SheetRequest['kind']; id: n
+        +umber };                                                        
+  ⎿  (timeout 5m)
+
+● Testy przechodzą. Teraz sprawdzam na emulatorze z włączonym TalkBackiem (po
+  łatce RN ładuję aplikację od nowa).
+
+  Called mobile-mcp 3 times, ran 2 shell commands (ctrl+o to expand)
+
+● Drawer zamknięty, karta jest na ekranie, ale nie widać ramki fokusu TalkBacka.
+  Sprawdzam, czy TalkBack w ogóle działa.
+  Ran 2 shell commands (ctrl+o to expand)
+
+● TalkBack w emulatorze nie startuje przez adb, bo nowsze Androidy wymagają
+  potwierdzenia na ekranie; po drugiej nieudanej próbie przywracam ustawienia i
+  sprawdzę fokus na Twoim OnePlusie. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Dopisuję jeszcze decyzję o fokusie.
+
+● Bash(cat >> ClaudeWork/DECISIONS.md <<'EOF'…)
+  ⎿  ok
+  ⎿  Updated ClaudeWork\DECISIONS.md +5
+      186 
+      187  ### D-041 ✅ Kwoty 0 zł bez tyldy i bez „~0 zł” w podsumowaniu
+            (sesja 08)
+      188  - **Dlaczego:** „~0 zł” brzmi jak błąd. Pozycja „zrób sam” pok
+           azuje „0 zł”, a podsumowanie „Najbliższe 3 mies.” pomija kwotę
+           , gdy wszystkie pilne pozycje są darmowe.
+      189 +                                                              
+      190 +### D-042 ✅ Fokus czytnika po zamknięciu drawera idzie na wyn
+          +ik, nie na wyzwalacz (sesja 08)                               
+      191 +- **Dlaczego:** po diagnozie najważniejsza jest nowa karta „Os
+          +tatnia diagnoza”, a po korekcie serwisu lista „Warto sprawdzić
+          +”. Powrót do chipa, który mógł już zniknąć z listy (chip ostat
+          +niej diagnozy jest ukrywany), byłby mniej użyteczny. Hook `use
+          +AccessibilityFocus` (`src/hooks/`) używa `sendAccessibilityEve
+          +nt(…, 'focus')` z opóźnieniem 300 ms, aż ekran pod drawerem zn
+          +ów będzie widoczny dla czytnika.                              
+      192 +- **Alternatywa odrzucona:** powrót do wyzwalacza (wymaga prze
+          +kazania refa z każdego miejsca otwarcia, ~2× więcej kodu).    
+      193 +- **Weryfikacja:** TalkBacka na emulatorze nie da się włączyć 
+          +z `adb` (Android wymaga potwierdzenia na ekranie), więc test n
+          +a telefonie.                                                  
+
+● Etap E jest zrobiony, a etap D w większości. Nic jeszcze nie jest
+  zacommitowane: czekam, aż przejrzysz pliki.
+
+  Co się zmieniło:
+  - Ramka „Skąd to wiemy” pokazuje teraz korektę. Po „Tak, < 2 lata” widać
+    „(Twoja korekta) … liczymy od wymiany ok. rok temu”. Sprawdziłem na
+    emulatorze i dodałem test.
+  - „~0 zł”, znalezione przy przeglądzie na emulatorze: podsumowanie „Najbliższe
+    3 mies.” pokazywało „przegląd · ~0 zł”. Teraz darmowe pozycje nie dokładają
+    kwoty, a wiersz filtra pokazuje „0 zł” bez tyldy.
+  - Fokus TalkBack po zamknięciu drawera (wybrany przez Ciebie wariant): po
+    diagnozie idzie na kartę „Ostatnia diagnoza”, po trybie serwisowym na
+    nagłówek „Warto sprawdzić”. Robi to nowy hook w
+    src/hooks/use-accessibility-focus.ts. Na emulatorze nie udało się tego
+    sprawdzić, bo TalkBack nie da się tam włączyć z linii poleceń (Android
+    wymaga potwierdzenia na ekranie). Po dwóch próbach odpuściłem i przywróciłem
+    ustawienia emulatora.
+  - Sprzątanie szablonu (etap E): usunąłem 5 nieużywanych zależności (@expo/ui,
+    expo-device, expo-glass-effect, expo-symbols, expo-web-browser) i 14 obrazów
+    szablonu. react-native podniesione do 0.88.2.
+  - Dokumentacja: w DECISIONS.md dopisałem D-032…D-042, a w TIPS.md tip o
+    edge-to-edge i useWindowDimensions. W D-034 poprawiłem własny błąd: ikony
+    dostają kolor przez tintColor, a nie mają go wpisanego w plik SVG.
+
+  Wyniki: tsc OK, lint OK, testy 37/37, expo-doctor 20/20. Aplikacja startuje na
+  emulatorze po usunięciu zależności.
+
+  Potrzebuję od Ciebie:
+  1. Test na OnePlusie (exp://192.168.0.100:8082):
+     - haptyka: otwarcie, odpowiedź / snap / wariant, koszyk, „Tak, świeci”,
+       zamknięcie bez wibracji;
+     - z włączonym TalkBackiem: zamknij diagnozę i sprawdź, czy fokus ląduje na
+       „Ostatnia diagnoza · dziś…”.
+  2. Przegląd plików (git status). Proponowany komunikat commita: „Session 08
+     stages D+E: service assumption reflects correction, 0 zł formatting,
+     TalkBack focus to result, decisions D-032–D-042, remove template deps and
+     images, RN 0.88.2”. Plik ClaudeWork/sessions/07-drawer-diagnoza.txt
+     (eksport sesji 07) też wejdzie do tego commita.
+
+  Z etapu D zostały jeszcze: porównanie zrzutów z mockami, duża czcionka
+  systemowa i „Ogranicz animacje” na emulatorze. Zrobię to po Twoim teście, a
+  potem README.
+
+✻ Cogitated for 6m 28s · done 6:02 PM
+
+❯ haptyka jest ok, sprawdzone na oneplus 8 pro, ekran focusuje się na 'ostatnia 
+  diagnoza'                                                                     
+
+● Dzięki, to zamyka haptykę i fokus. Odhaczam to w PLAN.md i przechodzę do dużej
+  czcionki oraz „Ogranicz animacje” na emulatorze.
+
+∷ Interrupted · What should Claude do instead?
+
+❯ /effort high                                                                  
+  ⎿  Set effort level to high (saved as your default for new sessions):
+     Comprehensive implementation with extensive testing and documentation ·
+     burns fastest — medium handles most tasks
+
+❯ kontynuuj                                                                     
+
+● Bash(python - <<'EOF'
+      p='ClaudeWork/PLAN.md'; s=open(p,encoding='utf8').read()…)
+  ⎿  1.0
+     null
+  ⎿  Updated ClaudeWork\PLAN.md +4 -2
+      10  - [x] Publiczne repo na GitHubie
+      11  - [x] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 p
+          rzez Expo Go (`npx expo start` → `a`): Expo Go 58.0.6, OK (sesj
+          a 02)
+      12  - [x] Audyt: `expo-doctor` 20/20 (po `expo install --fix`), `ts
+          c` OK, `expo lint` OK → D-013, D-014
+      13 -- [~] Wyczyszczenie szablonu: kod demo usunięty (sesja 04); **z
+         -ostało** odinstalowanie nieużywanych zależności z D-015        
+      13 +- [x] Wyczyszczenie szablonu: kod demo usunięty (sesja 04), nie
+         +używane zależności i obrazy usunięte, `expo-doctor` 20/20 (sesj
+         +a 08)                                                          
+      14  - [x] Narzędzia AI wg decyzji autora (D-016): plugin expo, mobi
+          le-mcp, `.claude/settings.json` + hook typecheck
+      15  - [x] Zależności zainstalowane (D-015): `expo-haptics`, `jest-e
+          xpo` + `jest` 30 (test dymny OK)
+      16 
+     ...
+      37  - [x] Obraz: zdjęcie poglądowe AGM w karcie części
+      38  - [x] Wykres (animowany): przyczyny z przeliczeniem po odpowied
+          zi + „Zużycie” w trybie serwisowym
+      39  - [x] Staggered pojawianie się elementów (wiersze wykresu, 40 m
+          s)
+      40 -- [~] Haptyka: otwarcie, snap, wybór, koszyk, „Nie jedź” (zamkn
+         -ięcie celowo bez haptyki, `theme.haptics`); **test na telefonie
+         -: etap D**                                                     
+      40 +- [x] Haptyka: otwarcie, snap, wybór, koszyk, „Nie jedź” (zamkn
+         +ięcie celowo bez haptyki, `theme.haptics`); sprawdzona na OnePl
+         +us 8 Pro (sesja 08)                                            
+      41 +- [x] TalkBack: fokus po zamknięciu drawera na wynik (D-042), s
+         +prawdzony na telefonie (sesja 08)                              
+      42 
+      43  ## Etap 3b: Ewaluacje i kontrakt LLM (D-027)
+      44  - [x] `evals/`: 17 złotych przypadków + niezmienniki bezpieczeń
+          stwa, `npm test` 36/36 (sesja 05)
+     ...
+      63  | 2026-12-09 | 05 | Plan 03 (ekrany i scenariusze), etap A: typ
+          y, dane JSON, logika `src/lib`, ewaluacje 36/36 | |
+      64  | 2026-12-09 | 06 | Etap B: ekran główny (oba tryby), wyszukiwa
+          rka części, zestaw UI | |
+      65  | 2026-12-09 | 07 | Etap C: drawer (`BottomSheet`) + diagnoza,
+          tryb serwisowy, „Jeśli trzeba wymienić” | |
+      66 +| 2026-12-09 | 08 | Etapy D+E: haptyka na telefonie, poprawki t
+         +rybu serwisowego, fokus TalkBack, decyzje D-032…D-042, sprzątan
+         +ie szablonu | |                                                
+
+● Teraz duża czcionka: ustawiam skalę 1,3 (typowe „duże” ustawienie w
+  Androidzie) i oglądam ekran główny oraz drawer.
+
+  Called mobile-mcp, ran 1 shell command (ctrl+o to expand)
+
+● Ekran główny przy 130% się nie łamie: chipy zawijają się do nowych wierszy,
+  pole i przycisk mają dobre proporcje. Teraz najdłuższy drawer, „Nie zapala się
+  READY”.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Diagnoza przy 130% też się trzyma. Sprawdzam jeszcze etap „Jeśli trzeba
+  wymienić”, bo ma kolumny obok siebie, które najłatwiej łamią się przy większej
+  czcionce.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Przy 130% dwa elementy się sypią: nazwa wariantu „Ekonomiczn‑y” łamie się w
+  środku słowa, a oba przyciski stopki zawijają tekst do dwóch linii. Zmieniam
+  więc przy dużej czcionce układ wariantów i przycisków na kolumnę. · summary
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+● Dodaję hook useLargeText, z progiem w theme.ts; przy dużej czcionce warianty,
+  kafelki i stopka przechodzą w układ kolumnowy. · summary
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Bash(cat > src/hooks/use-large-text.ts <<'EOF'
+      import { StyleSheet, useWindowDimensions } from 'react-native';…)
+  ⎿  41:    <View key="diy" style={styles.tile}>
+     56:    <View key="workshop" style={styles.tile}>
+  ⎿  Updated src\components\sheet\ReplaceStage.tsx +195 -192
+        1 -import { Image } from 'expo-image';                           
+        2 -import { useState } from 'react';                             
+        3 -import { StyleSheet, View } from 'react-native';              
+        4 -                                                              
+        5 -import { AppText } from '@/components/ui/AppText';            
+        6 -import { ChoiceButton } from '@/components/ui/ChoiceButton';  
+        7 -import { Illustration } from '@/components/ui/Icon';          
+        8 -import { VinBadge } from '@/components/ui/VinBadge';          
+        9 -import { certainty, colors, fontFamily, radius, space } from '
+          -@/constants/theme';                                           
+       10 -import { labourRatePln } from '@/data';                       
+       11 -import { formatPln, labourFormula } from '@/lib/format';      
+       12 -import { TIER_LABEL, variantsByPrice } from '@/lib/parts';    
+       13 -import { nextTipIndex } from '@/lib/tips';                    
+       14 -import type { Part, PartVariant, Repair } from '@/types/domain
+          -';                                                            
+       15 -                                                              
+       16 -import { AdamTip, sectionStyles } from './Blocks';            
+       17 -                                                              
+       18 -/** Zdjęcia poglądowe: tylko te, które mamy (decyzja autora: A
+          -GM). Reszta bez zdjęcia. */                                   
+       19 -const PHOTOS: Partial<Record<NonNullable<Part['image']>, numbe
+          -r>> = {                                                       
+       20 -  agm: require('@/assets/images/agm.jpg'),                    
+       21 -};                                                            
+       22 -                                                              
+       23 -type Props = {                                                
+       24 -  repair: Repair;                                             
+       25 -  part: Part;                                                 
+       26 -  variant: PartVariant;                                       
+       27 -  onVariant: (variant: PartVariant) => void;                  
+       28 -};                                                            
+       29 -                                                              
+       30 -/** Snap 2 (mock Drawer2): część pewna po VIN, wybór wariantu,
+          - zrób sam / warsztat, pułapki, wskazówka. */                  
+       31 -export function ReplaceStage({ repair, part, variant, onVarian
+          -t }: Props) {                                                 
+       32 -  // Losowanie raz na otwarcie etapu, bez powtórki pod rząd (D
+          --021).                                                        
+       33 -  const [tipIndex] = useState(() => nextTipIndex(repair.id, re
+          -pair.tips.length));                                           
+       34 -  const photo = part.image ? PHOTOS[part.image] : undefined;  
+       35 -  const labour = labourFormula(repair.labourHours, labourRateP
+          -ln);                                                          
+       36 -  const price = formatPln(variant.pricePln);                  
+       37 -                                                              
+       38 -  const diy = (                                               
+       39 -    <View key="diy" style={styles.tile}>                      
+       40 -      <AppText variant="label" style={styles.bold}>           
+     … +347 lines (ctrl+o to expand)
+  ⎿  Updated src\components\ui\ChoiceButton.tsx +72 -70
+       1 -import { StyleSheet } from 'react-native';                     
+       2 -                                                               
+       3 -import { colors, layout, radius, space } from '@/constants/them
+         -e';                                                            
+       4 -                                                               
+       5 -import { AppText } from './AppText';                           
+       6 -import { PressableScale } from './PressableScale';             
+       7 -                                                               
+       8 -type Props = {                                                 
+       9 -  label: string;                                               
+      10 -  /** Druga linia, np. cena wariantu. */                       
+      11 -  sublabel?: string;                                           
+      12 -  selected: boolean;                                           
+      13 -  onPress: () => void;                                         
+      14 -  /** `strong`: obrys granatowy (odpowiedź na pytanie), `quiet`
+         -: obrys jasny (wybór wariantu). */                             
+      15 -  tone?: 'strong' | 'quiet';                                   
+      16 -  accessibilityLabel?: string;                                 
+      17 -};                                                             
+      18 -                                                               
+      19 -/**                                                            
+      20 - * Pojedynczy wybór z grupy (odpowiedź Adamowi, wariant części)
+         -. Wybrany = granat z białym tekstem                            
+      21 - * i `checked` dla czytnika, więc stan nie zależy od samego kol
+         -oru.                                                           
+      22 - */                                                            
+      23 -export function ChoiceButton({ label, sublabel, selected, onPre
+         -ss, tone = 'strong', accessibilityLabel }: Props) {            
+      24 -  const fg = selected ? colors.selectedLabel : colors.text;    
+      25 -  return (                                                     
+      26 -    <PressableScale                                            
+      27 -      onPress={onPress}                                        
+      28 -      accessibilityRole="radio"                                
+      29 -      accessibilityState={{ checked: selected }}               
+      30 -      accessibilityLabel={accessibilityLabel ?? (sublabel ? `${
+         -label}, ${sublabel}` : label)}                                 
+      31 -      style={[                                                 
+      32 -        styles.base,                                           
+      33 -        sublabel ? styles.tall : null,                         
+      34 -        tone === 'quiet' && !selected ? styles.quiet : styles.s
+         -trong,                                                         
+      35 -        selected && styles.selected,                           
+      36 -      ]}>                                                      
+      37 -      <AppText variant={sublabel ? 'captionStrong' : 'label'} s
+         -tyle={[styles.center, { color: fg }]}>                         
+      38 -        {label}                                                
+      39 -      </AppText>                                               
+      40 -      {sublabel && (                                           
+     … +102 lines (ctrl+o to expand)
+  ⎿  Updated src\constants\theme.ts +2
+      125    fieldHeight: 52,
+      126    buttonHeight: 48,
+      127    buttonHeightLarge: 52,
+      128 +  /** Od tej skali czcionki systemowej wiersze przycisków prze
+          +chodzą w kolumnę (`useLargeText`). */                         
+      129 +  largeTextScale: 1.2,                                        
+      130  } as const;
+      131 
+      132  /**
+  ⎿  Created src\hooks\use-large-text.ts +17
+       1 +import { StyleSheet, useWindowDimensions } from 'react-native';
+       2 +                                                               
+       3 +import { layout } from '@/constants/theme';                    
+       4 +                                                               
+       5 +/**                                                            
+       6 + * Duża czcionka systemowa (DESIGN: tekst do 200%). Powyżej pro
+         +gu wiersze przycisków i kafelków                               
+       7 + * układamy w kolumnie, bo obok siebie słowa łamałyby się w śro
+         +dku („Ekonomiczn-y”).                                          
+       8 + */                                                            
+       9 +export function useLargeText(): boolean {                      
+      10 +  return useWindowDimensions().fontScale >= layout.largeTextSca
+         +le;                                                            
+      11 +}                                                              
+      12 +                                                               
+      13 +/** `stack` na kontener wiersza, `item` na jego dzieci (zdejmuj
+         +e `flex: 1`, które w kolumnie zgniata wysokość). */            
+      14 +export const largeTextStyles = StyleSheet.create({             
+      15 +  stack: { flexDirection: 'column' },                          
+      16 +  item: { flex: 0 },                                           
+      17 +});                                                            
+
+● Bash(python - <<'EOF'
+      def ed(p, pairs):…)
+  ⎿  35:export function DiagnosisSheet({ request, onClosed }: Props) {
+     36-  const { state, dispatch } = useAppState();
+     37-  const [snap, setSnap] = useState<SheetSnap>(0);
+     … +14 lines (ctrl+o to expand)
+  ⎿  Updated src\components\sheet\DiagnosisSheet.tsx +198 -197
+        1 -import { useState } from 'react';                             
+        2 -import { AccessibilityInfo, Linking, Share, StyleSheet, View }
+          - from 'react-native';                                         
+        3 -                                                              
+        4 -import { AddToCartButton } from '@/components/parts/AddToCartB
+          -utton';                                                       
+        5 -import { AppText } from '@/components/ui/AppText';            
+        6 -import { Button } from '@/components/ui/Button';              
+        7 -import { STATUS_LABEL } from '@/components/ui/StatusIcon';    
+        8 -import { space } from '@/constants/theme';                    
+        9 -import { driveContext, findPartForCategory, findRepair, findSy
+          -mptom, serviceRules, vehicle } from '@/data';                 
+       10 -import { useAppState } from '@/lib/app-state';                
+       11 -import { diagnose, topCause } from '@/lib/diagnosis';         
+       12 -import { formatPercent, lowerFirst } from '@/lib/format';     
+       13 -import { haptic } from '@/lib/haptics';                       
+       14 -import { mechanicMessage } from '@/lib/share';                
+       15 -import { serviceStatus } from '@/lib/service';                
+       16 -import type { Diagnosis } from '@/types/diagnosis';           
+       17 -import type { PartVariant, ReplacedAnswer } from '@/types/doma
+          -in';                                                          
+       18 -import type { SheetRequest } from '@/types/sheet';            
+       19 -                                                              
+       20 -import { BottomSheet, type SheetSnap } from './BottomSheet';  
+       21 -import { DiagnosisStage } from './DiagnosisStage';            
+       22 -import { ReplaceStage } from './ReplaceStage';                
+       23 -import { ServiceStage } from './ServiceStage';                
+       24 -                                                              
+       25 -/** Bez backendu: „Znajdź warsztat” otwiera wyszukiwanie w map
+          -ach (prototyp). */                                            
+       26 -const WORKSHOP_SEARCH = 'https://www.google.com/maps/search/?a
+          -pi=1&query=warsztat%20samochodowy%20hybryda';                 
+       27 -                                                              
+       28 -type Props = { request: SheetRequest; onClosed: () => void }; 
+       29 -                                                              
+       30 -/**                                                           
+       31 - * Jeden drawer dla diagnozy objawu i pozycji serwisowej (CONC
+          -EPT §6). Treść liczona z danych                               
+       32 - * i stanu aplikacji: odpowiedź, korekta „Wymieniałeś go już?”
+          - i przebieg przeliczają widok na żywo.                        
+       33 - */                                                           
+       34 -export function DiagnosisSheet({ request, onClosed }: Props) {
+       35 -  const { state, dispatch } = useAppState();                  
+       36 -  const [snap, setSnap] = useState<SheetSnap>(0);             
+       37 -  const [variantId, setVariantId] = useState<string>();       
+       38 -                                                              
+       39 -  // ── Dane etapu 1 ──                                       
+       40 -  let title: string;                                          
+     … +355 lines (ctrl+o to expand)
+  ⎿  Updated src\components\sheet\ReplaceStage.tsx +2 -2
+      38    const price = formatPln(variant.pricePln);
+      39 
+      40    const diy = (
+      41 -    <View key="diy" style={styles.tile}>                       
+      41 +    <View key="diy" style={[styles.tile, large && largeTextStyl
+         +es.item]}>                                                     
+      42        <AppText variant="label" style={styles.bold}>
+      43          Zrób sam
+      44        </AppText>
+     ...
+      53      </View>
+      54    );
+      55    const workshop = (
+      56 -    <View key="workshop" style={styles.tile}>                  
+      56 +    <View key="workshop" style={[styles.tile, large && largeTex
+         +tStyles.item]}>                                                
+      57        <AppText variant="label" style={styles.bold}>
+      58          Warsztat
+      59        </AppText>
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      def ed(p, pairs):…)
+  ⎿  TSC_OK
+  ⎿  Updated src\components\sheet\DiagnosisSheet.tsx +1
+      36    const { state, dispatch } = useAppState();
+      37    const [snap, setSnap] = useState<SheetSnap>(0);
+      38    const [variantId, setVariantId] = useState<string>();
+      39 +  const large = useLargeText();                                
+      40 
+      41    // ── Dane etapu 1 ──
+      42    let title: string;
+  ⎿  Updated src\components\sheet\DiagnosisStage.tsx +93 -87
+       1 -import { useEffect, useState } from 'react';                   
+       2 -import { StyleSheet, View } from 'react-native';               
+       3 -                                                               
+       4 -import { AppText } from '@/components/ui/AppText';             
+       5 -import { ChoiceButton } from '@/components/ui/ChoiceButton';   
+       6 -import { certainty, colors, motion, radius, space } from '@/con
+         -stants/theme';                                                 
+       7 -import type { Diagnosis } from '@/types/diagnosis';            
+       8 -                                                               
+       9 -import { AiBadge, CheckFirstRow, sectionStyles, StopBanner } fr
+         -om './Blocks';                                                 
+      10 -import { CauseChart } from './CauseChart';                     
+      11 -                                                               
+      12 -type Props = {                                                 
+      13 -  diagnosis: Diagnosis;                                        
+      14 -  onAnswer: (answerId: string) => void;                        
+      15 -};                                                             
+      16 -                                                               
+      17 -/** Snap 1 (mock Drawer): przypuszczenie, przyczyny z %, jedno 
+         -pytanie, tani krok. */                                         
+      18 -export function DiagnosisStage({ diagnosis, onAnswer }: Props) 
+         -{                                                              
+      19 -  const [analyzing, setAnalyzing] = useState(true);            
+      20 -  useEffect(() => {                                            
+      21 -    const t = setTimeout(() => setAnalyzing(false), motion.anal
+         -yze);                                                          
+      22 -    return () => clearTimeout(t);                              
+      23 -  }, []);                                                      
+      24 -                                                               
+      25 -  const stop = diagnosis.urgency === 'stop';                   
+      26 -  const q = diagnosis.question;                                
+      27 -                                                               
+      28 -  return (                                                     
+      29 -    <View>                                                     
+      30 -      <AiBadge />                                              
+      31 -      {stop && diagnosis.stopMessage && <StopBanner {...diagnos
+         -is.stopMessage} />}                                            
+      32 -                                                               
+      33 -      <AppText variant="heading" accessibilityRole="header" sty
+         -le={sectionStyles.heading}>                                    
+      34 -        Możliwe przyczyny                                      
+      35 -      </AppText>                                               
+      36 -      <View accessibilityLiveRegion="polite">                  
+      37 -        {analyzing ? (                                         
+      38 -          <View style={styles.skeleton} accessible accessibilit
+         -yLabel="Adam analizuje objaw">                                 
+      39 -            <AppText variant="caption" tone="secondary">       
+      40 -              Adam analizuje objaw…                            
+     … +140 lines (ctrl+o to expand)
+  ⎿  Updated src\components\sheet\ServiceStage.tsx +117 -111
+        1 -import { StyleSheet, View } from 'react-native';              
+        2 -                                                              
+        3 -import { AppText } from '@/components/ui/AppText';            
+        4 -import { ChoiceButton } from '@/components/ui/ChoiceButton';  
+        5 -import { STATUS_LABEL, StatusIcon } from '@/components/ui/Stat
+          -usIcon';                                                      
+        6 -import { certainty, space } from '@/constants/theme';         
+        7 -import { serviceAssumption, wearChart } from '@/lib/service'; 
+        8 -import type { ServiceStatus } from '@/types/diagnosis';       
+        9 -import type { ReplacedAnswer, ServiceRule } from '@/types/doma
+          -in';                                                          
+       10 -                                                              
+       11 -import { CheckFirstRow, sectionStyles } from './Blocks';      
+       12 -import { GuessBar } from './GuessBar';                        
+       13 -                                                              
+       14 -const REPLACED: { id: ReplacedAnswer; label: string }[] = [   
+       15 -  { id: 'recent', label: 'Tak, < 2 lata' },                   
+       16 -  { id: 'older', label: 'Tak, dawniej' },                     
+       17 -  { id: 'unknown', label: 'Nie wiem' },                       
+       18 -];                                                            
+       19 -                                                              
+       20 -type Props = {                                                
+       21 -  rule: ServiceRule;                                          
+       22 -  status: ServiceStatus;                                      
+       23 -  replaced?: ReplacedAnswer;                                  
+       24 -  onReplaced: (answer: ReplacedAnswer) => void;               
+       25 -};                                                            
+       26 -                                                              
+       27 -/**                                                           
+       28 - * Tryb serwisowy (mock Korekta): ten sam drawer, ale zamiast 
+          -przyczyn: założenie z danych,                                 
+       29 - * korekta jednym tapnięciem i zużycie na tle normy. Korekta p
+          -rzelicza status na liście.                                    
+       30 - */                                                           
+       31 -export function ServiceStage({ rule, status, replaced, onRepla
+          -ced }: Props) {                                               
+       32 -  const chart = wearChart(rule, status);                      
+       33 -  const assumption = serviceAssumption(rule, replaced);       
+       34 -  return (                                                    
+       35 -    <View>                                                    
+       36 -      <AppText variant="caption" tone="secondary">            
+       37 -        Serwis planowy · wyliczone z danych auta              
+       38 -      </AppText>                                              
+       39 -                                                              
+       40 -      <View style={[certainty.guess.container, styles.assumpti
+          -on]}>                                                         
+     … +188 lines (ctrl+o to expand)
+  ⎿  (timeout 3m 20s)
+
+● tsc i lint są czyste. Sprawdzam na emulatorze, gdzie drawer jest wciąż otwarty
+  na etapie wymiany i odświeży się sam.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Aplikacja przeładowała się od zera. Przechodzę scenariusz jeszcze raz: chip,
+  pytanie, wymiana.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Odpowiedzi są teraz w kolumnie. Przechodzę do wymiany.
+
+  Called mobile-mcp (ctrl+o to expand)
+● Przy 130% wszystko jest czytelne: warianty, kafelki i stopka są w kolumnie.
+  Sprawdzam jeszcze 200%, czyli maksimum w Androidzie 14+.
+
+  Called mobile-mcp 2 times, ran 1 shell command (ctrl+o to expand)
+
+● Przy 200% ekran główny działa poprawnie, a jedynym problemem są wiersze „Warto
+  sprawdzić”, gdzie status „Wkrótce” łamie tytuł; przy dużej czcionce przeniosę
+  status pod tytuł. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      p='src/components/home/ServiceSection.tsx';
+      s=open(p,encoding='utf8').read()…)
+  ⎿  TSC_OK
+  ⎿  Updated src\components\home\ServiceSection.tsx +11 -3
+      10  import { STATUS_LABEL, StatusIcon } from '@/components/ui/Statu
+          sIcon';
+      11  import { colors, layout, motion, space } from '@/constants/them
+          e';
+      12  import { useAccessibilityFocus } from '@/hooks/use-accessibilit
+          y-focus';
+      13 +import { useLargeText } from '@/hooks/use-large-text';         
+      14  import type { ServiceStatus } from '@/types/diagnosis';
+      15 
+      16  const VISIBLE = 3;
+      17 
+      18 +const status = (item: ServiceStatus) => (                      
+      19 +  <AppText variant="captionStrong" tone={item.urgency}>        
+      20 +    {STATUS_LABEL[item.urgency]}                               
+      21 +  </AppText>                                                   
+      22 +);                                                             
+      23 +                                                               
+      24  /** Zmiana kolejności po korekcie przebiegu: pozycje przesuwają
+           się, nie przeskakują (CONCEPT §11). */
+      25  const reorder = LinearTransition.duration(motion.duration.bars)
+          .easing(Easing.bezier(...motion.easing));
+      26 
+     ...
+      37    const focusRef = useAccessibilityFocus<TextRef>(focusRequest)
+          ;
+      38    const [expanded, setExpanded] = useState(false);
+      39    const visible = expanded ? items : items.slice(0, VISIBLE);
+      40 +  // Duża czcionka: status pod tytułem, żeby tytuł nie łamał si
+         +ę na wąskiej kolumnie.                                         
+      41 +  const large = useLargeText();                                
+      42 
+      43    return (
+      44      <View>
+     ...
+      63                  <AppText variant="caption" tone="secondary" sty
+          le={styles.num}>
+      64                    {item.detail}
+      65                  </AppText>
+      66 +                {large && status(item)}                        
+      67                </View>
+      58 -              <AppText variant="captionStrong" tone={item.urgen
+         -cy}>                                                           
+      59 -                {STATUS_LABEL[item.urgency]}                   
+      60 -              </AppText>                                       
+      68 +              {!large && status(item)}                         
+      69                <Icon name="chevron-right" size={18} color={color
+          s.textSecondary} />
+      70              </PressableScale>
+      71            </Animated.View>
+  ⎿  (timeout 3m 20s)
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Wiersze są teraz czytelne. Sprawdzam drawer serwisowy przy 200%.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Duża czcionka jest sprawdzona do 200%. Teraz „Ogranicz animacje”: na
+  Androidzie to animator_duration_scale = 0, które Reanimated odczytuje jako
+  reduced motion. Wracam też do czcionki 100%.
+
+  Called mobile-mcp, ran 1 shell command (ctrl+o to expand)
+
+● Układ przy 100% jest bez zmian (chipy obok siebie, status po prawej). Otwieram
+  drawer z wyłączonymi animacjami.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Drugi zrzut złapał moment przejścia: pusta treść i przycięta stopka. Sprawdzam
+  stan po ustabilizowaniu.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Znalazłem błąd: przy wyłączonych animacjach treść etapu „Jeśli trzeba
+  wymienić” jest pusta. Zaczynam debugowanie, limit 10 minut.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Hipoteza: FadeIn w Reanimated przy wyłączonej animacji zostawia opacity 0, a
+  treść montuje się od nowa przy każdej zmianie snapu. Poprawię to, wyłączając
+  animację wejścia przy reduced motion w BottomSheet i wierszach CauseChart. 
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      def ed(p, pairs):…)
+  ⎿  TSC_OK
+  ⎿  Updated src\components\sheet\BottomSheet.tsx +2 -1
+      278            </GestureDetector>
+      279 
+      280            <ScrollView key={snap} style={styles.scroll} content
+           ContainerStyle={styles.content}>
+      281 -            <Animated.View entering={FadeIn.duration(motion.du
+          -ration.fade)}>{children}</Animated.View>                      
+      281 +            {/* Przy „Usuń animacje” wejście FadeIn zostawia o
+          +pacity 0 (Android), więc treść bez animacji. */}              
+      282 +            <Animated.View entering={reduced ? undefined : Fad
+          +eIn.duration(motion.duration.fade)}>{children}</Animated.View>
+      283            </ScrollView>
+      284 
+      285            {footer && <View style={[styles.footer, { paddingBot
+           tom: insets.bottom + space[3] }]}>{footer}</View>}
+  ⎿  Updated src\components\sheet\CauseChart.tsx +46 -45
+       1 -import { StyleSheet, View } from 'react-native';               
+       2 -import Animated, { FadeIn } from 'react-native-reanimated';    
+       3 -                                                               
+       4 -import { AppText } from '@/components/ui/AppText';             
+       5 -import { motion, space } from '@/constants/theme';             
+       6 -import { formatPercent } from '@/lib/format';                  
+       7 -import type { DiagnosisCause } from '@/types/diagnosis';       
+       8 -                                                               
+       9 -import { GuessBar } from './GuessBar';                         
+      10 -                                                               
+      11 -/**                                                            
+      12 - * „Możliwe przyczyny”: wykres słupkowy na `View` (D-007). Kole
+         -jność przyczyn stała, więc po                                  
+      13 - * odpowiedzi słupki przeliczają się w miejscu. Dla czytnika: j
+         -eden opis z liczbami (DESIGN A).                               
+      14 - */                                                            
+      15 -export function CauseChart({ causes }: { causes: DiagnosisCause
+         -[] }) {                                                        
+      16 -  const label = `Możliwe przyczyny: ${causes.map((c) => `${c.la
+         -bel} ${formatPercent(c.probability)}, dlaczego: ${c.why}`).join
+         -('; ')}`;                                                      
+      17 -  return (                                                     
+      18 -    <View accessible accessibilityRole="image" accessibilityLab
+         -el={label} style={styles.list}>                                
+      19 -      {causes.map((c, i) => (                                  
+      20 -        <Animated.View                                         
+      21 -          key={c.id}                                           
+      22 -          entering={FadeIn.delay(i * motion.stagger).duration(m
+         -otion.duration.fade)}                                          
+      23 -          style={styles.row}>                                  
+      24 -          <View style={styles.head}>                           
+      25 -            <AppText variant="label" style={styles.flex}>      
+      26 -              {c.label}                                        
+      27 -            </AppText>                                         
+      28 -            <AppText variant="number">{formatPercent(c.probabil
+         -ity)}</AppText>                                                
+      29 -          </View>                                              
+      30 -          <GuessBar percent={c.probability} delay={i * motion.s
+         -tagger} />                                                     
+      31 -          <AppText variant="caption" tone="secondary">         
+      32 -            Dlaczego: {c.why}                                  
+      33 -          </AppText>                                           
+      34 -        </Animated.View>                                       
+      35 -      ))}                                                      
+      36 -    </View>                                                    
+      37 -  );                                                           
+      38 -}                                                              
+      39 -                                                               
+      40 -const styles = StyleSheet.create({                             
+     … +51 lines (ctrl+o to expand)
+  ⎿  (timeout 2m)
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Fast Refresh zostawił drawer w stanie pośrednim, więc to niemiarodajne.
+  Uruchamiam aplikację od nowa i powtarzam scenariusz.
+
+  Called mobile-mcp, ran 1 shell command (ctrl+o to expand)
+
+● Poprawka działa: z wyłączonymi animacjami treść jest od razu widoczna (6
+  minut, 1 próba). Sprawdzam jeszcze powrót do diagnozy, bo wykres przyczyn też
+  miał animację wejścia.
+
+  Called mobile-mcp (ctrl+o to expand)
+
+● Diagnoza jest w porządku. ServiceSection ma ten sam wzorzec (FadeIn przy
+  rozwijaniu listy), więc sprawdzam cały src.
+
+  Searched for 1 pattern, called mobile-mcp 2 times, ran 1 shell command (ctrl+o to expand)
+
+● Potwierdzone, i tu jest gorzej: po „Pokaż wszystkie” znikają wszystkie
+  wiersze, łącznie z animacją zmiany kolejności. Ta sama poprawka.
+
+● Bash(python - <<'EOF'
+      p='src/components/home/ServiceSection.tsx';
+      s=open(p,encoding='utf8').read()…)
+  ⎿  TSC_OK
+  ⎿  Updated src\components\home\ServiceSection.tsx +8 -2
+      1  import { useState } from 'react';
+      2  import { StyleSheet, View } from 'react-native';
+      3 -import Animated, { Easing, FadeIn, FadeOut, LinearTransition } f
+        -rom 'react-native-reanimated';                                  
+      3 +import Animated, { Easing, FadeIn, FadeOut, LinearTransition, us
+        +eReducedMotion } from 'react-native-reanimated';                
+      4 
+      5  import { AppText, type TextRef } from '@/components/ui/AppText';
+      6  import { Button } from '@/components/ui/Button';
+     ...
+      39    const visible = expanded ? items : items.slice(0, VISIBLE);
+      40    // Duża czcionka: status pod tytułem, żeby tytuł nie łamał si
+          ę na wąskiej kolumnie.
+      41    const large = useLargeText();
+      42 +  // „Usuń animacje” (Android): animacje układu zostawiają wier
+         +sze z opacity 0, więc bez nich.                                
+      43 +  const reduced = useReducedMotion();                          
+      44 
+      45    return (
+      46      <View>
+     ...
+      52        </AppText>
+      53        <Card style={styles.list}>
+      54          {visible.map((item, i) => (
+      53 -          <Animated.View key={item.id} layout={reorder} enterin
+         -g={FadeIn.duration(motion.duration.fade)} exiting={FadeOut.dura
+         -tion(motion.duration.fade)}>                                   
+      55 +          <Animated.View                                       
+      56 +            key={item.id}                                      
+      57 +            layout={reduced ? undefined : reorder}             
+      58 +            entering={reduced ? undefined : FadeIn.duration(mot
+         +ion.duration.fade)}                                            
+      59 +            exiting={reduced ? undefined : FadeOut.duration(mot
+         +ion.duration.fade)}>                                           
+      60              <PressableScale
+      61                onPress={() => onOpen(item.id)}
+      62                accessibilityRole="button"
+  ⎿  (timeout 2m)
+
+  Called mobile-mcp 2 times, ran 1 shell command (ctrl+o to expand)
+
+● Lista działa z wyłączonymi animacjami. Przywracam animacje na emulatorze i
+  uruchamiam pełną weryfikację.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Sprawdzam jeszcze, czy przy włączonych animacjach drawer nadal działa jak
+  wcześniej.
+
+  Called mobile-mcp, ran 1 shell command (ctrl+o to expand)
+
+● Wszystko działa też z animacjami. Dopisuję decyzje i tipy.
+
+● Bash(cat >> ClaudeWork/DECISIONS.md <<'EOF'…)
+  ⎿   M ClaudeWork/DECISIONS.md
+      M ClaudeWork/PLAN.md
+      M ClaudeWork/TIPS.md
+     … +34 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\DECISIONS.md +8
+      191  - **Dlaczego:** po diagnozie najważniejsza jest nowa karta „Os
+           tatnia diagnoza”, a po korekcie serwisu lista „Warto sprawdzić
+           ”. Powrót do chipa, który mógł już zniknąć z listy (chip ostat
+           niej diagnozy jest ukrywany), byłby mniej użyteczny. Hook `use
+           AccessibilityFocus` (`src/hooks/`) używa `sendAccessibilityEve
+           nt(…, 'focus')` z opóźnieniem 300 ms, aż ekran pod drawerem zn
+           ów będzie widoczny dla czytnika.
+      192  - **Alternatywa odrzucona:** powrót do wyzwalacza (wymaga prze
+           kazania refa z każdego miejsca otwarcia, ~2× więcej kodu).
+      193  - **Weryfikacja:** TalkBacka na emulatorze nie da się włączyć
+           z `adb` (Android wymaga potwierdzenia na ekranie), więc test n
+           a telefonie.
+      194 +                                                              
+      195 +### D-043 ✅ Duża czcionka: wiersze przycisków przechodzą w ko
+          +lumnę od skali 1,2 (sesja 08)                                 
+      196 +- **Dlaczego:** przy 130% nazwa wariantu łamała się w środku s
+          +łowa („Ekonomiczn-y”), a przyciski stopki zawijały tekst. Przy
+          + 200% tytuły w „Warto sprawdzić” łamały się na wąskiej kolumni
+          +e. Zmniejszanie tekstu (`adjustsFontSizeToFit`) odbiera użytko
+          +wnikowi to, o co prosił w ustawieniach.                       
+      197 +- **Jak:** `useLargeText()` (`fontScale ≥ layout.largeTextScal
+          +e`) + `largeTextStyles` w `src/hooks/use-large-text.ts`. W kol
+          +umnę przechodzą: odpowiedzi, warianty, „Zrób sam / Warsztat” i
+          + stopka. W wierszach serwisu status trafia pod tytuł. Sprawdzo
+          +ne przy 130% i 200%, a przy 100% układ bez zmian.             
+      198 +                                                              
+      199 +### D-044 ✅ Przy „Usuń animacje” bez animacji wejścia i układ
+          +u (sesja 08)                                                  
+      200 +- **Objaw:** z `animator_duration_scale = 0` treść drawera po 
+          +zmianie snapu i wiersze „Warto sprawdzić” po „Pokaż wszystkie”
+          + były niewidoczne: `entering` / `layout` z Reanimated zostawia
+          +ły `opacity: 0`.                                              
+      201 +- **Decyzja:** przy `useReducedMotion()` nie podajemy `enterin
+          +g`/`exiting`/`layout` w ogóle (`BottomSheet`, `CauseChart`, `S
+          +erviceSection`). Spełnia to też DESIGN („Ogranicz animacje”): 
+          +zmiana jest natychmiastowa, a nie skrócona.                   
+  ⎿  Updated ClaudeWork\PLAN.md +2 -1
+      45  - [ ] `src/lib/adam-tools.ts` (sygnatury), `src/lib/analytics.t
+          s` (no-op), przełącznik scenariuszy w `__DEV__`
+      46 
+      47  ## Etap 4: Polish i oddanie (≈25 min)
+      48 -- [ ] Przegląd detali: odstępy, hierarchia, safe area, status b
+         -ar, stany puste                                                
+      48 +- [x] Dostępność: duża czcionka 130% / 200% (D-043), „Usuń anim
+         +acje” (D-044, naprawione znikanie treści), TalkBack (D-042) (se
+         +sja 08)                                                        
+      49 +- [ ] Przegląd detali z mockami: odstępy, hierarchia, safe area
+         +, status bar, stany puste                                      
+      50  - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`
+      51  - [ ] README (teza, GIF, uruchomienie, decyzje, haptyka, dane s
+          ymulowane, **realny czas**, co dalej, workflow z AI)
+      52  - [ ] Nagranie 30–60 s z emulatora
+  ⎿  Updated ClaudeWork\TIPS.md +3
+      54  - **Edge-to-edge (Android 15+) i klawiatura:** okno nie zmniejs
+          za się przy klawiaturze, więc pole na dole ekranu znika pod nią
+          . Pomaga `KeyboardAvoidingView behavior="padding"` wokół `Scrol
+          lView` (u nas: `src/components/ui/Screen.tsx`).
+      55  - **Treść pod paskiem statusu:** przy edge-to-edge przewijany t
+          ekst wjeżdża pod zegar. Daj pod pasek tło ekranu o wysokości `i
+          nsets.top`.
+      56  - **Edge-to-edge a `useWindowDimensions`:** na Androidzie z edg
+          e-to-edge wysokość okna bywa zaniżona o paski systemowe. Do peł
+          noekranowych paneli (drawer) mierz kontener przez `onLayout`, n
+          ie licz z wymiarów okna.
+      57 +- **Duża czcionka:** testuj przy 130% i 200% (`adb shell settin
+         +gs put system font_scale 2.0`). Wiersz 2–3 przycisków obok sieb
+         +ie łamie się pierwszy. Przełącz go w kolumnę według `useWindowD
+         +imensions().fontScale`, zamiast zmniejszać tekst.              
+      58 +- **„Usuń animacje” w Androidzie** (`animator_duration_scale = 
+         +0`) to dla Reanimated reduced motion. Animacje wejścia i układu
+         + (`entering`, `layout`) potrafią wtedy zostawić element z `opac
+         +ity: 0`, więc przy `useReducedMotion()` ich nie podawaj. Testuj
+         +: `adb shell settings put global animator_duration_scale 0`.   
+      59 +- **TalkBack na emulatorze nie włączy się z `adb`** (Android wy
+         +maga potwierdzenia na ekranie): testuj na telefonie albo włącz 
+         +ręcznie w Ustawieniach → Ułatwienia dostępu.                   
+      60  - **Pole otwierane przyciskiem („Popraw”) dostaje `autoFocus`**
+          : jedno stuknięcie mniej i od razu właściwa klawiatura (`number
+          -pad`).
+      61 
+      62  ## Nagranie ekranu
+
+● Etap D jest zrobiony poza porównaniem z mockami, a etap E jest zrobiony. Nic
+  nie jest zacommitowane, czekam na Twój przegląd plików.
+
+  Duża czcionka (sprawdzona przy 130% i 200%):
+  - Przy 130% łamały się nazwy wariantów („Ekonomiczn‑y”) i przyciski stopki.
+    Przy 200% w „Warto sprawdzić” tytuł łamał się na „Akumulator / 12 V”.
+  - Teraz od skali 1,2 odpowiedzi, warianty, „Zrób sam / Warsztat” i stopka
+    układają się w kolumnie, a status serwisu trafia pod tytuł.
+  - Przy 100% wygląd jest bez zmian (D-043).
+
+  Ogranicz animacje: znalazłem i naprawiłem poważny błąd.
+  - Gdy w Androidzie wyłączy się animacje, treść etapu „Jeśli trzeba wymienić”
+    była pusta, a po „Pokaż wszystkie” znikała cała lista serwisowa. Przyczyną
+    były animacje wejścia z Reanimated, które zostawiały elementy przezroczyste.
+  - Teraz przy tym ustawieniu nie ma ich wcale (D-044). Działa też normalnie z
+    włączonymi animacjami.
+  - Naprawa zajęła 6 minut, mieści się w limicie.
+
+  Wcześniej w tej sesji: ramka „Skąd to wiemy”, „0 zł”, fokus TalkBack
+  (sprawdziłeś na telefonie, działa), sprzątanie szablonu, react-native 0.88.2.
+
+  Dokumentacja: w DECISIONS.md jest D-032…D-044. W TIPS.md są tipy o dużej
+  czcionce, o „Usuń animacje” i o TalkBacku na emulatorze. PLAN.md jest
+  odhaczony.
+
+  Wyniki: tsc OK, lint OK, testy 37/37, expo-doctor 20/20. Emulator ma z
+  powrotem czcionkę 100% i włączone animacje.
+
+  Proponowany commit:
+  Session 08 stages D+E: a11y polish, service fixes, template cleanup
+
+  - service drawer: "Skąd to wiemy" reflects the "< 2 lata" correction (+ eval)
+  - 0 zł shown without tilde, summary skips free items
+  - TalkBack focus moves to the result after closing the drawer
+  - large text (>=120%): button rows stack, service status under title
+  - reduced motion: no entering/layout animations (content was invisible)
+  - remove unused template deps and images, react-native 0.88.2
+  - DECISIONS D-032–D-044, TIPS, PLAN, session 07 export
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+  Daj znać, gdy przejrzysz pliki. Jeśli wszystko gra, zrobię commit i push, a
+  zatwierdzisz je w oknie uprawnień. Potem: porównanie zrzutów z mockami z
+  canvasu (ostatni punkt etapu D), a dalej README i nagranie.
+✻ Baked for 6m 16s · done 6:10 PM
+
+❯ robimy commit push, eksport i prompt do następnej kownersacji. ta jest już    
+  długa i zabiera miejsce                                                       
+
+● Kończę sesję: wpis w AI_WORKFLOW.md, snapshot pamięci i prompt startowy na
+  sesję 09, potem commit i push.
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Bash(cat >> ClaudeWork/AI_WORKFLOW.md <<'EOF'…)
+  ⎿  copied
+  ⎿  Updated ClaudeWork\AI_WORKFLOW.md +7
+      70  - **Scenariusz §12 przeklikany na emulatorze, nie „na słowo”:**
+           chip → przeliczenie → snap 2 gestem → Share → koszyk → „Nie je
+          dź” → tryb serwisowy z korektą. Zrzut wyłapał błąd niewidoczny
+          w `tsc`: przy edge-to-edge `useWindowDimensions` zaniża wysokoś
+          ć, więc stopka wisiała nad krawędzią. Poprawione pomiarem konte
+          nera (`onLayout`).
+      71  - **Higiena diffu:** formatter bez konfiguracji w repo przestaw
+          ił styl plików; agent to zauważył i przywrócił oryginalne forma
+          towanie, żeby w commicie były tylko realne zmiany.
+      72  - **Bezpieczniki działają:** niechlujna komenda z `rm` została
+          zablokowana przez kontrolę bezpieczeństwa; agent przepisał krok
+           bez kasowania zamiast obchodzić blokadę.
+      73 +                                                               
+      74 +## Sesja 08: szlif, dostępność i sprzątanie (2026-12-09)       
+      75 +- **Test na prawdziwym telefonie tam, gdzie emulator nie wystar
+         +cza:** haptykę i fokus TalkBack sprawdziłem na OnePlus 8 Pro. T
+         +alkBacka na emulatorze nie da się włączyć z `adb`, więc agent p
+         +o 2 próbach przerwał (limit debugowania) i oddał test mnie, zam
+         +iast obchodzić blokadę.                                        
+      76 +- **Decyzja UX zamiast „poprawki z listy”:** zamiast przywracać
+         + fokus do wyzwalacza wybrałem fokus na wynik („Ostatnia diagnoz
+         +a”), bo chip wyzwalacza po diagnozie znika z listy. Agent przed
+         +stawił 3 opcje z kosztem, a ja wybrałem.                       
+      77 +- **Dostępność sprawdzona w ustawieniach systemu, nie w teorii:
+         +** czcionka 130% i 200% (przyciski w kolumnie, bez łamania słów
+         +) oraz „Usuń animacje”. Ten drugi test wyłapał poważny błąd nie
+         +widoczny w `tsc` i testach: przy wyłączonych animacjach treść d
+         +rawera i lista serwisowa były puste. Naprawione w 6 min.       
+      78 +- **Agent łapie własne błędy:** w opisie decyzji o SVG napisał,
+         + że kolor jest „wpisany w plik”. Sprawdził kod (`tintColor`) i 
+         +poprawił, zanim to trafiło do repo. Przy przeglądzie znalazł te
+         +ż „~0 zł” w podsumowaniu.                                      
+      79 +- **Sprzątanie z dowodem:** zależności szablonu usunięte dopier
+         +o po `grep` i sprawdzeniu `peerDependencies` expo-router (część
+         + z nich jest wymagana, więc zostały). `expo-doctor` 20/20.     
+
+● Teraz prompt startowy na sesję 09.
+
+● Write(ClaudeWork\sessions\09-prompt-startowy.md)
+  ⎿  Wrote 37 lines to ClaudeWork\sessions\09-prompt-startowy.md
+      1 # Prompt startowy: sesja 09
+      2 
+      3 Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla k
+        ierowców). Etapy A–E planu 03 są zrobione: typy, dane i logika (0
+        5), ekran główny (06), drawer z diagnozą (07), szlif, dostępność
+        i sprzątanie (08). Teraz **ostatni punkt etapu D (porównanie z mo
+        ckami)** i **etap 4 w `PLAN.md`: README, nagranie, oddanie**.
+      4 
+      5 **Najpierw kontekst (krótko, 2–3 zdania potwierdzenia):**
+      6 - `CLAUDE.md`, `ClaudeWork/PLAN.md` (etap 4), `ClaudeWork/SUBMISS
+     … +32 lines (~3 KB) (ctrl+o to expand)
+
+  Read 1 file (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      p='ClaudeWork/sessions/README.md'; s=open(p,encoding='utf8').read()…)
+  ⎿  warning: in the working copy of 'ClaudeWork/AI_WORKFLOW.md', LF will b
+     e replaced by CRLF the next time Git touches it
+     warning: in the working copy of 'ClaudeWork/DECISIONS.md', LF will be
+     … +27 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\sessions\README.md +4 -1
+      21  | 03 | 2026-12-09 | Wykonanie planu 01 (koncepcja v2) | prompt:
+           `03-prompt-startowy.md`, eksport: `03-koncepcja-v2.txt` |
+      22  | 04 | 2026-12-09 | Kierunek wizualny: styl AF, mocki na canvas
+          ie, `theme.ts` | prompt: `04-prompt-startowy.md`, eksport: `04-
+          kierunek-wizualny.txt` |
+      23  | 05 | 2026-12-09 | Plan 03 (ekrany i scenariusze), etap A: typ
+          y, dane, logika, ewaluacje | prompt: `05-prompt-startowy.md`, e
+          ksport: `05-dane-i-logika.txt` |
+      24 -| 06 | — | Plan 03, etapy B–E: ekran główny, wyszukiwarka, draw
+         -er, haptyka | prompt: `06-prompt-startowy.md` |                
+      24 +| 06 | 2026-12-09 | Etap B: ekran główny (oba tryby), wyszukiwa
+         +rka części, zestaw UI | prompt: `06-prompt-startowy.md`, ekspor
+         +t: `06-ekran-glowny.txt` |                                     
+      25 +| 07 | 2026-12-09 | Etap C: drawer z diagnozą, tryb serwisowy, 
+         +„Jeśli trzeba wymienić” | prompt: `07-prompt-startowy.md`, eksp
+         +ort: `07-drawer-diagnoza.txt` |                                
+      26 +| 08 | 2026-12-09 | Etapy D+E: haptyka na telefonie, TalkBack, 
+         +duża czcionka, „Usuń animacje”, decyzje D-032…D-044, sprzątanie
+         + szablonu | prompt: `08-prompt-startowy.md`, eksport: `08-szlif
+         +-dostepnosc.txt` |                                             
+      27 +| 09 | — | Przegląd z mockami, README, nagranie, oddanie | prom
+         +pt: `09-prompt-startowy.md` |                                  
+
+  Pushed to master (ctrl+o to expand)
+
+● Sesja 08 jest zacommitowana i wypchnięta na GitHuba: 3fc2c10 na master.
+
+  W commicie są wszystkie zmiany kodu z tej sesji oraz dokumentacja: decyzje
+  D-032…D-044, wpis w AI_WORKFLOW.md, snapshot pamięci, eksport sesji 07, indeks
+  sesji i prompt na sesję 09.
+
+  Teraz po Twojej stronie:
+  1. Zrób eksport tej sesji przed /clear:
+  /export ClaudeWork/sessions/08-szlif-dostepnosc.txt
+     Pod tą nazwą plik jest już wpisany w indeksie sesji. Wejdzie do repo w
+     pierwszym commicie sesji 09, tak jak eksport 07 wszedł teraz.
+  2. /clear
+  3. W nowej rozmowie wklej zawartość ClaudeWork/sessions/09-prompt-startowy.md.
+
+  Sesja 09 ma: porównanie z mockami (ostatni punkt etapu D), README, nagranie
+  30–60 s i SUBMISSION.md.
+
+✻ Baked for 49s · done 6:14 PM

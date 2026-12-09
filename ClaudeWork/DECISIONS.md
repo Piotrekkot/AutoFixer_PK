@@ -199,3 +199,9 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 ### D-044 ✅ Przy „Usuń animacje” bez animacji wejścia i układu (sesja 08)
 - **Objaw:** z `animator_duration_scale = 0` treść drawera po zmianie snapu i wiersze „Warto sprawdzić” po „Pokaż wszystkie” były niewidoczne: `entering` / `layout` z Reanimated zostawiały `opacity: 0`.
 - **Decyzja:** przy `useReducedMotion()` nie podajemy `entering`/`exiting`/`layout` w ogóle (`BottomSheet`, `CauseChart`, `ServiceSection`). Spełnia to też DESIGN („Ogranicz animacje”): zmiana jest natychmiastowa, a nie skrócona.
+
+### D-045 ✅ Przegląd z mockami: żarówka przy „Sprawdź najpierw”, baner VIN tylko przy wynikach (sesja 09)
+- **Żarówka zamiast ✓:** w „Sprawdź najpierw (0 zł)” była ilustracja `check`, a ✓ wg D-023 oznacza wyłącznie pewność katalogową (dopasowanie części). Teraz jest `brightness` (żarówka z mocka), więc krok diagnozy nie udaje pewności.
+- **Baner „Wszystkie pasują” tylko przy wynikach:** przy pustej kategorii (np. „Oleje”) baner przeczył treści. Teraz go nie ma, a zostaje stan pusty z „Opisz objaw →”.
+- **Link „Opisz objaw” ze strzałką:** jak pozostałe linki („Wróć do diagnozy →”), żeby kolor nie był jedynym wyróżnikiem (DESIGN).
+- **Bez zmian:** kwota w „Najbliższe 3 mies.” różni się od mocka, bo jest liczona z danych, a mock był szkicem.

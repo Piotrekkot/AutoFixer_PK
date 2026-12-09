@@ -59,6 +59,11 @@ Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy ostatnio robiłem 
 - **TalkBack na emulatorze nie włączy się z `adb`** (Android wymaga potwierdzenia na ekranie): testuj na telefonie albo włącz ręcznie w Ustawieniach → Ułatwienia dostępu.
 - **Pole otwierane przyciskiem („Popraw”) dostaje `autoFocus`**: jedno stuknięcie mniej i od razu właściwa klawiatura (`number-pad`).
 
+## Licencje assetów (sesja 09)
+
+- **Sprawdzaj licencję ikon i zdjęć przed użyciem, nie po.** SVG Repo ma różne licencje w różnych kolekcjach: CC0 i MIT są bezpieczne, CC BY wymaga podania autora, a **GPL** jest „zaraźliwa”. Zmodyfikowany plik zostaje na GPL, a w aplikacji komercyjnej (sklep, App Store) to realne ryzyko prawne. W demo wystarczy uczciwy opis w README. W produkcie wybierz CC0/MIT albo własny zestaw.
+- **`LICENSE` z szablonu `create-expo-app`** ma copyright Expo (650 Industries). W swoim repo podmień go na własny albo usuń.
+
 ## Nagranie ekranu
 
 - Emulator: `…` (Extended controls) → **Record and playback** → nagraj i zapisz (webm/gif).

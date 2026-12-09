@@ -46,7 +46,7 @@
 
 ## Etap 4: Polish i oddanie (≈25 min)
 - [x] Dostępność: duża czcionka 130% / 200% (D-043), „Usuń animacje” (D-044, naprawione znikanie treści), TalkBack (D-042) (sesja 08)
-- [ ] Przegląd detali z mockami: odstępy, hierarchia, safe area, status bar, stany puste
+- [x] Przegląd detali z mockami: 7 artboardów + stan pusty; poprawki D-045 (sesja 09)
 - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`
 - [ ] README (teza, GIF, uruchomienie, decyzje, haptyka, dane symulowane, **realny czas**, co dalej, workflow z AI)
 - [ ] Nagranie 30–60 s z emulatora
