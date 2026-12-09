@@ -28,8 +28,8 @@
 ## Etap 2: Ekran główny (≈40 min)
 - [x] Design tokens w `src/constants/theme.ts` (kolory, typografia, spacing, cień, ruch, dwie pewności) + Host Grotesk; podgląd sprawdzony na Pixel_10 (sesja 04)
 - [x] Logika w `src/lib` (dopasowanie tekstu, `applyFollowUp`, pilność, serwis zależny od przebiegu, wskazówki bez powtórzeń), bez JSX (sesja 05)
-- [ ] Sekcje ekranu generowane z danych (karty/lista)
-- [ ] Interakcja, która zmienia stan ekranu (+ haptyka)
+- [x] Sekcje ekranu generowane z danych (karty/lista): oba tryby, „Warto sprawdzić”, „Ostatnia diagnoza”, wyniki części (sesja 06, etap B)
+- [x] Interakcja, która zmienia stan ekranu: korekta przebiegu przelicza listę; „Do koszyka” + haptyka success (sesja 06)
 
 ## Etap 3: Drawer (≈30 min)
 - [ ] Przycisk → drawer z dołu, sprężyste otwieranie, zamykanie gestem

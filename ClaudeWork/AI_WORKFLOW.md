@@ -56,3 +56,10 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
 - **Plan przed kodem, a w planie weryfikacja API w `node_modules`, nie z pamięci modelu:** wyszło, że `Gesture.Pan()` w Gesture Handler 3.3 jest przestarzały (→ hooki `usePanGesture`), a `expo-image` renderuje SVG, więc nie potrzebujemy `react-native-svg`. Jedna nowa zależność (AsyncStorage), sprawdzona w `bundledNativeModules.json`.
 - **Logika przetestowana, zanim powstał ekran:** typy jako kontrakt wyjścia LLM, a ewaluacje (17 złotych przypadków + niezmienniki bezpieczeństwa) od razu w `npm test`: 36/36 w 3 s, bez emulatora.
 - **Małe commity po etapach:** etap A zamknięty commitem; UI w następnej sesji z gotowym promptem startowym.
+
+## Sesja 06: ekran główny i wyszukiwarka (2026-12-09)
+- **Prompt startowy z gotowymi ustaleniami:** wynik weryfikacji API z poprzedniej sesji („nie sprawdzaj drugi raz”), więc sesja od razu weszła w kod.
+- **Mocki jako źródło prawdy:** agent czytał artboardy z canvasu (teksty, odstępy, ścieżki ikon) i porównywał zrzuty z emulatora z mockami, zamiast „projektować od nowa”.
+- **Weryfikacja na emulatorze wyłapała to, czego nie złapie `tsc`:** klawiatura zasłaniała pole przebiegu (edge-to-edge na Androidzie 15+), a treść wjeżdżała pod pasek statusu. Obie rzeczy poprawione i sprawdzone drugim zrzutem.
+- **Limit debugowania w praktyce:** zawieszone Expo Go zdiagnozowane w ~6 min (Metro działał, telefon go nie widział) i obejście przez `adb reverse`, bez kręcenia się w kółko.
+- **Moja decyzja o zasobach:** agent zgłosił niezgodność zdjęcia akumulatora z danymi (marka, pojemność); zostawiłem zdjęcie jako poglądowe, ale w lżejszym JPG (97 KB zamiast 2,3 MB).

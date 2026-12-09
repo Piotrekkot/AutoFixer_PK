@@ -1,6 +1,6 @@
 # Plan 03: Ekrany i scenariusze (dane → ekran główny → drawer → haptyka)
 
-> Status: **W REALIZACJI**: etap A wykonany w sesji 05 (2026-12-09), etapy B–E w sesji 06. Plik powstał w plan mode z losową nazwą i dostał nazwę wg konwencji.
+> Status: **W REALIZACJI**: etap A wykonany w sesji 05, etap B w sesji 06 (2026-12-09), etapy C–E w sesji 07. Plik powstał w plan mode z losową nazwą i dostał nazwę wg konwencji.
 
 ## Context
 Styl i tokeny są gotowe (sesja 04: `theme.ts`, Host Grotesk, canvas z mockami). W `src/app/index.tsx` jest tylko tymczasowy podgląd tokenów. Teraz budujemy działającą aplikację, która przechodzi scenariusz demo z `CONCEPT.md` §12 (READY → pytanie o trójkąt → przeliczenie → 0 zł → AGM → Pokaż mechanikowi → Ostatnia diagnoza → czerwona kontrolka = „Nie jedź”). Wzór wizualny: 7 artboardów z canvasu (przeczytane: Home, HomeParts, PartsResults, Drawer, Drawer2, Korekta, HomeAfter). Odstępy, teksty i hierarchię biorę 1:1 z mocków, wartości tylko z `theme.ts`.

@@ -46,6 +46,15 @@ Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy ostatnio robiłem 
 - Stany: ładowanie / puste / błąd też są designem (np. „Wszystko zrobione 🎉”).
 - Feedback na dotyk: `Pressable` + lekkie zmniejszenie (scale 0.97) na press-in.
 
+## Expo Go i emulator (sesja 06)
+
+- **Expo Go wisi na kółku ładowania?** Najczęściej nie widzi Metro pod adresem z sieci LAN. Przekieruj port i otwórz przez localhost: `adb reverse tcp:8082 tcp:8082`, potem `adb shell am start -a android.intent.action.VIEW -d "exp://127.0.0.1:8082"`.
+- **„Port 8081 is being used”** = stary Metro z poprzedniej sesji wciąż działa. Zamknij go albo pracuj na 8082, ale wtedy pilnuj, z którym serwerem łączy się telefon.
+- **Litery wpisane bez fokusu w polu** trafiają w skróty menu deweloperskiego (np. Performance Monitor, Inspector). Najpierw stuknij pole.
+- **Edge-to-edge (Android 15+) i klawiatura:** okno nie zmniejsza się przy klawiaturze, więc pole na dole ekranu znika pod nią. Pomaga `KeyboardAvoidingView behavior="padding"` wokół `ScrollView` (u nas: `src/components/ui/Screen.tsx`).
+- **Treść pod paskiem statusu:** przy edge-to-edge przewijany tekst wjeżdża pod zegar. Daj pod pasek tło ekranu o wysokości `insets.top`.
+- **Pole otwierane przyciskiem („Popraw”) dostaje `autoFocus`**: jedno stuknięcie mniej i od razu właściwa klawiatura (`number-pad`).
+
 ## Nagranie ekranu
 
 - Emulator: `…` (Extended controls) → **Record and playback** → nagraj i zapisz (webm/gif).

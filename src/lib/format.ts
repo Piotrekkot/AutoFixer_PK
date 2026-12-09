@@ -34,3 +34,14 @@ export function labourFormula(hours: number, [rateMin, rateMax]: [number, number
     range: [hours * rateMin, hours * rateMax] as [number, number],
   };
 }
+
+/** Polska liczba mnoga: 1 wynik, 2–4 wyniki, 5+ wyników (12–14 też „wyników”). */
+export function pluralPl(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  const tens = n % 100;
+  const units = n % 10;
+  return units >= 2 && units <= 4 && (tens < 12 || tens > 14) ? few : many;
+}
+
+/** Pierwsza litera mała: „Akumulator 12 V” → „akumulator 12 V” w środku zdania. */
+export const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);

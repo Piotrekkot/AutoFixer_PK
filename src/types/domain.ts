@@ -88,6 +88,8 @@ export type Symptom = {
   causes: Cause[];
   followUp?: FollowUp;
   checkFirst?: CheckFirst;
+  /** Krótki „Następny krok” do karty „Ostatnia diagnoza”, np. „naładuj i zmierz napięcie rano (0 zł).” */
+  nextStep?: string;
   /** Naprawa dla najbardziej prawdopodobnej przyczyny (snap 2 drawera). */
   repairId?: string;
   /** Komunikat dla `stop`. */

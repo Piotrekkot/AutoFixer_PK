@@ -36,6 +36,7 @@
       "body": "Naładuj prostownikiem albo odpal z kabli przez punkt rozruchowy pod maską. Rano poniżej 12,2 V? Akumulator do wymiany.",
       "costPln": 0
     },
+    "nextStep": "naładuj i zmierz napięcie rano (0 zł).",
     "repairId": "battery-agm",
     "stopMessage": {
       "title": "Nie jedź i nie naprawiaj sam",
@@ -65,6 +66,7 @@
       "body": "Wyłącz recyrkulację, włącz klimatyzację i nawiew na szybę. Klimatyzacja osusza powietrze także zimą.",
       "costPln": 0
     },
+    "nextStep": "wyłącz recyrkulację i włącz klimatyzację (0 zł).",
     "repairId": "cabin-filter"
   },
   {
@@ -90,6 +92,7 @@
       "body": "Na pustej drodze kilka razy zahamuj mocniej, żeby zetrzeć nalot rdzy. Zgrzyt zostaje? Pokaż hamulce mechanikowi.",
       "costPln": 0
     },
+    "nextStep": "kilka mocniejszych hamowań na pustej drodze (0 zł).",
     "repairId": "rear-discs"
   },
   {
@@ -115,6 +118,7 @@
       "body": "Zmierz ciśnienie w oponach na stacji paliw. Kontrolka silnika: dojedź spokojnie i odczytaj błąd w warsztacie.",
       "costPln": 0
     },
+    "nextStep": "zmierz ciśnienie w oponach na stacji (0 zł).",
     "repairId": "hv-workshop",
     "stopMessage": {
       "title": "Nie jedź i nie naprawiaj sam",
