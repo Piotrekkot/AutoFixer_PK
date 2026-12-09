@@ -4,7 +4,8 @@ import { AppText } from '@/components/ui/AppText';
 import { ChoiceButton } from '@/components/ui/ChoiceButton';
 import { STATUS_LABEL, StatusIcon } from '@/components/ui/StatusIcon';
 import { certainty, space } from '@/constants/theme';
-import { wearChart } from '@/lib/service';
+import { largeTextStyles, useLargeText } from '@/hooks/use-large-text';
+import { serviceAssumption, wearChart } from '@/lib/service';
 import type { ServiceStatus } from '@/types/diagnosis';
 import type { ReplacedAnswer, ServiceRule } from '@/types/domain';
 
@@ -30,6 +31,8 @@ type Props = {
  */
 export function ServiceStage({ rule, status, replaced, onReplaced }: Props) {
   const chart = wearChart(rule, status);
+  const assumption = serviceAssumption(rule, replaced);
+  const large = useLargeText();
   return (
     <View>
       <AppText variant="caption" tone="secondary">
@@ -38,11 +41,16 @@ export function ServiceStage({ rule, status, replaced, onReplaced }: Props) {
 
       <View style={[certainty.guess.container, styles.assumption]}>
         <AppText variant="captionStrong" tone="secondary">
-          Skąd to wiemy (założenie)
+          {assumption.title}
         </AppText>
-        <AppText variant="bodySmall">{rule.assumption}</AppText>
+        <AppText variant="bodySmall" accessibilityLiveRegion="polite">
+          {assumption.text}
+        </AppText>
         <AppText variant="label">Wymieniałeś go już?</AppText>
-        <View style={styles.answers} accessibilityRole="radiogroup" accessibilityLabel="Wymieniałeś go już?">
+        <View
+          style={[styles.answers, large && largeTextStyles.stack]}
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Wymieniałeś go już?">
           {REPLACED.map((a) => (
             <ChoiceButton
               key={a.id}
@@ -50,6 +58,7 @@ export function ServiceStage({ rule, status, replaced, onReplaced }: Props) {
               accessibilityLabel={a.id === 'recent' ? 'Tak, mniej niż 2 lata temu' : undefined}
               selected={replaced === a.id}
               onPress={() => replaced !== a.id && onReplaced(a.id)}
+              style={large && largeTextStyles.item}
             />
           ))}
         </View>

@@ -1,17 +1,25 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
+import Animated, { Easing, FadeIn, FadeOut, LinearTransition, useReducedMotion } from 'react-native-reanimated';
 
-import { AppText } from '@/components/ui/AppText';
+import { AppText, type TextRef } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Icon } from '@/components/ui/Icon';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { STATUS_LABEL, StatusIcon } from '@/components/ui/StatusIcon';
 import { colors, layout, motion, space } from '@/constants/theme';
+import { useAccessibilityFocus } from '@/hooks/use-accessibility-focus';
+import { useLargeText } from '@/hooks/use-large-text';
 import type { ServiceStatus } from '@/types/diagnosis';
 
 const VISIBLE = 3;
+
+const status = (item: ServiceStatus) => (
+  <AppText variant="captionStrong" tone={item.urgency}>
+    {STATUS_LABEL[item.urgency]}
+  </AppText>
+);
 
 /** Zmiana kolejności po korekcie przebiegu: pozycje przesuwają się, nie przeskakują (CONCEPT §11). */
 const reorder = LinearTransition.duration(motion.duration.bars).easing(Easing.bezier(...motion.easing));
@@ -19,17 +27,24 @@ const reorder = LinearTransition.duration(motion.duration.bars).easing(Easing.be
 type Props = {
   items: ServiceStatus[];
   summary: string;
+  /** Zmiana licznika przenosi fokus czytnika na nagłówek (po zamknięciu drawera). */
+  focusRequest?: number;
   onOpen: (itemId: string) => void;
 };
 
 /** „Warto sprawdzić” (CONCEPT §4.4): spokojna, drugorzędna lista wyliczona z danych auta. */
-export function ServiceSection({ items, summary, onOpen }: Props) {
+export function ServiceSection({ items, summary, focusRequest, onOpen }: Props) {
+  const focusRef = useAccessibilityFocus<TextRef>(focusRequest);
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? items : items.slice(0, VISIBLE);
+  // Duża czcionka: status pod tytułem, żeby tytuł nie łamał się na wąskiej kolumnie.
+  const large = useLargeText();
+  // „Usuń animacje” (Android): animacje układu zostawiają wiersze z opacity 0, więc bez nich.
+  const reduced = useReducedMotion();
 
   return (
     <View>
-      <AppText variant="title" accessibilityRole="header" style={styles.title}>
+      <AppText ref={focusRef} variant="title" accessibilityRole="header" style={styles.title}>
         Warto sprawdzić
       </AppText>
       <AppText variant="caption" tone="secondary" style={styles.summary}>
@@ -37,7 +52,11 @@ export function ServiceSection({ items, summary, onOpen }: Props) {
       </AppText>
       <Card style={styles.list}>
         {visible.map((item, i) => (
-          <Animated.View key={item.id} layout={reorder} entering={FadeIn.duration(motion.duration.fade)} exiting={FadeOut.duration(motion.duration.fade)}>
+          <Animated.View
+            key={item.id}
+            layout={reduced ? undefined : reorder}
+            entering={reduced ? undefined : FadeIn.duration(motion.duration.fade)}
+            exiting={reduced ? undefined : FadeOut.duration(motion.duration.fade)}>
             <PressableScale
               onPress={() => onOpen(item.id)}
               accessibilityRole="button"
@@ -50,10 +69,9 @@ export function ServiceSection({ items, summary, onOpen }: Props) {
                 <AppText variant="caption" tone="secondary" style={styles.num}>
                   {item.detail}
                 </AppText>
+                {large && status(item)}
               </View>
-              <AppText variant="captionStrong" tone={item.urgency}>
-                {STATUS_LABEL[item.urgency]}
-              </AppText>
+              {!large && status(item)}
               <Icon name="chevron-right" size={18} color={colors.textSecondary} />
             </PressableScale>
           </Animated.View>

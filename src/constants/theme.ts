@@ -125,6 +125,8 @@ export const layout = {
   fieldHeight: 52,
   buttonHeight: 48,
   buttonHeightLarge: 52,
+  /** Od tej skali czcionki systemowej wiersze przycisków przechodzą w kolumnę (`useLargeText`). */
+  largeTextScale: 1.2,
 } as const;
 
 /**

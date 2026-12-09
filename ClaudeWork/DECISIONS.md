@@ -154,3 +154,48 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 - **Tryb części:** pole „nazwa albo numer OE”, „Kup ponownie” z historii zamówień, kategorie, wyniki z paskiem „Wszystkie pasują… po VIN”.
 - **Koszt przełącznika:** dwie główne akcje (po jednej na tryb). Łagodzimy: domyślnie tryb „Coś się dzieje” (wyróżnik w demo), pamiętanie ostatniego trybu, karta Adama „Nie wiesz, jaka część? → Opisz objaw”.
 - **„Warto sprawdzić”:** wiersz = tytuł + jedno „dlaczego/kwota” + stan; szczegóły po stuknięciu. Stuknięcie otwiera **ten sam drawer** w trybie serwisowym z blokiem „Skąd to wiemy / Wymieniałeś go już?” (zastępuje niejasne „To się nie zgadza”).
+
+### D-032 ✅ Drawer: gest tylko na uchwycie i nagłówku, rzut palcem zamiast progu
+- **Dlaczego:** treść drawera przewija się (`ScrollView`). Gest na całym panelu walczy ze scrollem i wymaga koordynacji dwóch gestów. Uchwyt + nagłówek to duży, przewidywalny obszar (≥ 48 dp).
+- **Decyzja o snapie:** liczy się miejsce, w którym palec „wylądowałby” po rzucie (`project`: pozycja + prędkość × współczynnik), a nie przekroczenie progu 50%. Krótki, szybki ruch w dół zamyka, a powolne przeciągnięcie wraca. Tylko sąsiednie snapy: z pełnej wysokości w dół → diagnoza, dopiero potem zamknięcie.
+- **Alternatywa odrzucona:** `@gorhom/bottom-sheet` (D-006) i gest na całym panelu.
+
+### D-033 ✅ Gesture Handler 3: hooki (`usePanGesture`) zamiast `Gesture.Pan()`
+- **Dlaczego:** SDK 58 ma GH 3.3. API hookowe jest docelowe w v3 i zamyka konfigurację gestu w cyklu życia komponentu. `GestureDetector` importowany z korzenia pakietu, wywołania z wątku UI do JS przez `scheduleOnRN` (`react-native-worklets`).
+
+### D-034 ✅ Ikony i logo SVG przez `expo-image`
+- **Dlaczego:** `expo-image` jest już w projekcie i w Expo Go wyświetla SVG z `require()`. Bez `react-native-svg` i bez transformera Metro (`react-native-svg-transformer` wymaga konfiguracji bundlera). Ikony są jednobarwne, więc kolor z tokenów nadaje `tintColor` (komponent `Icon`).
+
+### D-035 ✅ AsyncStorage tylko dla ostatniego trybu ekranu
+- **Dlaczego:** pamiętanie trybu łagodzi koszt przełącznika (D-031). Reszta stanu (koszyk, korekty, ostatnia diagnoza) startuje czysto, żeby każdy przebieg demo u rekrutera wyglądał tak samo.
+
+### D-036 ✅ `Screen`: wspólny kontener ekranu (sesja 06)
+- **Dlaczego:** edge-to-edge na Androidzie 15+ nie zmniejsza okna przy klawiaturze, a przewijana treść wjeżdża pod pasek statusu. Jeden komponent rozwiązuje oba problemy: `KeyboardAvoidingView` + tło pod paskiem o wysokości `insets.top`.
+
+### D-037 ✅ „Następny krok” w danych objawu, nie w kodzie (sesja 06)
+- **Dlaczego:** karta „Ostatnia diagnoza” podaje jedno konkretne działanie (`symptom.nextStep`, np. „zmierz napięcie rano (0 zł)”). To treść ekspercka, więc należy do danych (później do odpowiedzi modelu), a widok tylko ją pokazuje. Wyjątek w kodzie: czerwona pilność zawsze daje „nie jedź…”, bez względu na dane (niezmiennik bezpieczeństwa).
+
+### D-038 ✅ Koszyk jako wskaźnik w nagłówku (sesja 06)
+- **Dlaczego:** sam koszyk i płatność są poza zakresem (bez backendu). Licznik w nagłówku z `accessibilityLiveRegion` + haptyka `success` daje widoczną i odczuwalną zmianę stanu po „Do koszyka”.
+
+### D-039 ✅ Wysokość drawera z `onLayout` kontenera (sesja 07)
+- **Dlaczego:** przy edge-to-edge `useWindowDimensions().height` na Androidzie bywa zaniżone o paski systemowe, więc snap „pełny” nie dochodził do góry. Mierzymy rzeczywisty kontener (`onLayout`) i z niego liczymy snapy.
+
+### D-040 ✅ Haptyka semantyczna; zamknięcie drawera bez haptyki (sesja 07)
+- **Dlaczego:** haptyka niesie znaczenie: otwarcie (light), wybór / snap (selection), koszyk (success), „Nie jedź” (warning). Zamknięcie to powrót, a nie wynik, więc wibracja byłaby szumem. Mapowanie nazw zdarzeń w `theme.haptics`, a na Androidzie natywne `performAndroidHapticsAsync` (`Context_Click`, `Clock_Tick`, `Confirm`, `Reject`).
+
+### D-041 ✅ Kwoty 0 zł bez tyldy i bez „~0 zł” w podsumowaniu (sesja 08)
+- **Dlaczego:** „~0 zł” brzmi jak błąd. Pozycja „zrób sam” pokazuje „0 zł”, a podsumowanie „Najbliższe 3 mies.” pomija kwotę, gdy wszystkie pilne pozycje są darmowe.
+
+### D-042 ✅ Fokus czytnika po zamknięciu drawera idzie na wynik, nie na wyzwalacz (sesja 08)
+- **Dlaczego:** po diagnozie najważniejsza jest nowa karta „Ostatnia diagnoza”, a po korekcie serwisu lista „Warto sprawdzić”. Powrót do chipa, który mógł już zniknąć z listy (chip ostatniej diagnozy jest ukrywany), byłby mniej użyteczny. Hook `useAccessibilityFocus` (`src/hooks/`) używa `sendAccessibilityEvent(…, 'focus')` z opóźnieniem 300 ms, aż ekran pod drawerem znów będzie widoczny dla czytnika.
+- **Alternatywa odrzucona:** powrót do wyzwalacza (wymaga przekazania refa z każdego miejsca otwarcia, ~2× więcej kodu).
+- **Weryfikacja:** TalkBacka na emulatorze nie da się włączyć z `adb` (Android wymaga potwierdzenia na ekranie), więc test na telefonie.
+
+### D-043 ✅ Duża czcionka: wiersze przycisków przechodzą w kolumnę od skali 1,2 (sesja 08)
+- **Dlaczego:** przy 130% nazwa wariantu łamała się w środku słowa („Ekonomiczn-y”), a przyciski stopki zawijały tekst. Przy 200% tytuły w „Warto sprawdzić” łamały się na wąskiej kolumnie. Zmniejszanie tekstu (`adjustsFontSizeToFit`) odbiera użytkownikowi to, o co prosił w ustawieniach.
+- **Jak:** `useLargeText()` (`fontScale ≥ layout.largeTextScale`) + `largeTextStyles` w `src/hooks/use-large-text.ts`. W kolumnę przechodzą: odpowiedzi, warianty, „Zrób sam / Warsztat” i stopka. W wierszach serwisu status trafia pod tytuł. Sprawdzone przy 130% i 200%, a przy 100% układ bez zmian.
+
+### D-044 ✅ Przy „Usuń animacje” bez animacji wejścia i układu (sesja 08)
+- **Objaw:** z `animator_duration_scale = 0` treść drawera po zmianie snapu i wiersze „Warto sprawdzić” po „Pokaż wszystkie” były niewidoczne: `entering` / `layout` z Reanimated zostawiały `opacity: 0`.
+- **Decyzja:** przy `useReducedMotion()` nie podajemy `entering`/`exiting`/`layout` w ogóle (`BottomSheet`, `CauseChart`, `ServiceSection`). Spełnia to też DESIGN („Ogranicz animacje”): zmiana jest natychmiastowa, a nie skrócona.

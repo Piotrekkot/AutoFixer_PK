@@ -5,7 +5,7 @@
 import { findRepair, findSymptom, repairs, serviceRules, symptoms, vehicle, driveContext } from '@/data';
 import { applyFollowUp, diagnose, normalizeTo100, topCause } from '@/lib/diagnosis';
 import { matchInput } from '@/lib/match';
-import { serviceItems } from '@/lib/service';
+import { serviceAssumption, serviceItems } from '@/lib/service';
 import { pickTipIndex } from '@/lib/tips';
 
 /* ───────── Złote przypadki: tekst → objaw → główna przyczyna i pilność ───────── */
@@ -153,5 +153,13 @@ describe('Warto sprawdzić zależy od przebiegu', () => {
       replaced: { battery: 'recent' },
     });
     expect(items.find((i) => i.id === 'battery')?.urgency).toBe('ok');
+  });
+
+  test('po korekcie „< 2 lata” ramka nie mówi już o pierwotnym założeniu', () => {
+    const battery = serviceRules.find((r) => r.id === 'battery')!;
+    expect(serviceAssumption(battery).text).toBe(battery.assumption);
+    const corrected = serviceAssumption(battery, 'recent');
+    expect(corrected.text).not.toBe(battery.assumption);
+    expect(corrected.title).toContain('korekta');
   });
 });

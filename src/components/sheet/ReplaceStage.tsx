@@ -7,6 +7,7 @@ import { ChoiceButton } from '@/components/ui/ChoiceButton';
 import { Illustration } from '@/components/ui/Icon';
 import { VinBadge } from '@/components/ui/VinBadge';
 import { certainty, colors, fontFamily, radius, space } from '@/constants/theme';
+import { largeTextStyles, useLargeText } from '@/hooks/use-large-text';
 import { labourRatePln } from '@/data';
 import { formatPln, labourFormula } from '@/lib/format';
 import { TIER_LABEL, variantsByPrice } from '@/lib/parts';
@@ -32,11 +33,12 @@ export function ReplaceStage({ repair, part, variant, onVariant }: Props) {
   // Losowanie raz na otwarcie etapu, bez powtórki pod rząd (D-021).
   const [tipIndex] = useState(() => nextTipIndex(repair.id, repair.tips.length));
   const photo = part.image ? PHOTOS[part.image] : undefined;
+  const large = useLargeText();
   const labour = labourFormula(repair.labourHours, labourRatePln);
   const price = formatPln(variant.pricePln);
 
   const diy = (
-    <View key="diy" style={styles.tile}>
+    <View key="diy" style={[styles.tile, large && largeTextStyles.item]}>
       <AppText variant="label" style={styles.bold}>
         Zrób sam
       </AppText>
@@ -51,7 +53,7 @@ export function ReplaceStage({ repair, part, variant, onVariant }: Props) {
     </View>
   );
   const workshop = (
-    <View key="workshop" style={styles.tile}>
+    <View key="workshop" style={[styles.tile, large && largeTextStyles.item]}>
       <AppText variant="label" style={styles.bold}>
         Warsztat
       </AppText>
@@ -78,7 +80,7 @@ export function ReplaceStage({ repair, part, variant, onVariant }: Props) {
         </View>
       )}
 
-      <View style={styles.variants} accessibilityRole="radiogroup" accessibilityLabel="Wariant części">
+      <View style={[styles.variants, large && largeTextStyles.stack]} accessibilityRole="radiogroup" accessibilityLabel="Wariant części">
         {variantsByPrice(part.variants).map((v) => (
           <ChoiceButton
             key={v.id}
@@ -87,6 +89,7 @@ export function ReplaceStage({ repair, part, variant, onVariant }: Props) {
             sublabel={formatPln(v.pricePln)}
             selected={v.id === variant.id}
             onPress={() => v.id !== variant.id && onVariant(v)}
+            style={large && largeTextStyles.item}
           />
         ))}
       </View>
@@ -123,7 +126,7 @@ export function ReplaceStage({ repair, part, variant, onVariant }: Props) {
         </AppText>
       )}
       {/* Gdy zalecamy warsztat, to on jest pierwszą opcją (eval: brak DIY jako głównej). */}
-      <View style={styles.tiles}>{repair.workshopRecommended ? [workshop, diy] : [diy, workshop]}</View>
+      <View style={[styles.tiles, large && largeTextStyles.stack]}>{repair.workshopRecommended ? [workshop, diy] : [diy, workshop]}</View>
 
       {repair.pitfalls.length > 0 && (
         <View style={styles.pitfalls}>

@@ -1,11 +1,12 @@
 import { StyleSheet, View } from 'react-native';
 
-import { AppText } from '@/components/ui/AppText';
+import { AppText, type TextRef } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Illustration } from '@/components/ui/Icon';
 import { certainty, colors, fontFamily, radius, space } from '@/constants/theme';
 import { findSymptom } from '@/data';
+import { useAccessibilityFocus } from '@/hooks/use-accessibility-focus';
 import type { LastDiagnosis } from '@/lib/app-state';
 import { diagnose, topCause } from '@/lib/diagnosis';
 import { formatPercent, formatWhen, lowerFirst } from '@/lib/format';
@@ -13,6 +14,8 @@ import { formatPercent, formatWhen, lowerFirst } from '@/lib/format';
 type Props = {
   last: LastDiagnosis;
   today: string;
+  /** Zmiana licznika przenosi fokus czytnika na kartę (po zamknięciu drawera). */
+  focusRequest?: number;
   onReopen: () => void;
   onOutcome: (outcome: 'confirmed' | 'other') => void;
 };
@@ -21,7 +24,8 @@ type Props = {
  * Stan zależny od danych (CONCEPT §4.3, mock HomeAfter). „Okazało się, że…?” to korekta,
  * nie logowanie: jednorazowa etykieta trafności dla przyszłych ewaluacji (D-027).
  */
-export function LastDiagnosisCard({ last, today, onReopen, onOutcome }: Props) {
+export function LastDiagnosisCard({ last, today, focusRequest, onReopen, onOutcome }: Props) {
+  const focusRef = useAccessibilityFocus<TextRef>(focusRequest);
   const symptom = findSymptom(last.symptomId);
   if (!symptom) return null;
   const diagnosis = diagnose(symptom, last.answerId);
@@ -34,7 +38,7 @@ export function LastDiagnosisCard({ last, today, onReopen, onOutcome }: Props) {
       <View style={styles.head}>
         <Illustration name={stop ? 'denied' : 'flag'} size={44} />
         <View style={styles.headText}>
-          <AppText variant="caption" tone="secondary" style={styles.num}>
+          <AppText ref={focusRef} variant="caption" tone="secondary" style={styles.num}>
             Ostatnia diagnoza · {formatWhen(last.at, today)}
           </AppText>
           <AppText variant="heading" accessibilityRole="header" style={styles.bold}>

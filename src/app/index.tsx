@@ -12,7 +12,7 @@ import { space } from '@/constants/theme';
 import { driveContext, vehicle } from '@/data';
 import { useAppState } from '@/lib/app-state';
 import type { HomeMode } from '@/lib/storage';
-import type { SheetRequest } from '@/types/sheet';
+import type { FocusRequest, SheetRequest } from '@/types/sheet';
 
 const MODES: { value: HomeMode; label: string }[] = [
   { value: 'symptom', label: 'Coś się dzieje' },
@@ -23,6 +23,8 @@ const MODES: { value: HomeMode; label: string }[] = [
 export default function HomeScreen() {
   const { state, dispatch } = useAppState();
   const [sheet, setSheet] = useState<SheetRequest | null>(null);
+  // Po zamknięciu fokus czytnika idzie na wynik: kartę diagnozy albo listę serwisową.
+  const [focus, setFocus] = useState<FocusRequest>();
 
   // Zamknięcie diagnozy zapisuje „Ostatnią diagnozę” (karta na górze ekranu, CONCEPT §4.3).
   const closeSheet = () => {
@@ -32,6 +34,7 @@ export default function HomeScreen() {
         symptomId: sheet.symptomId,
         at: driveContext.today,
       });
+    if (sheet) setFocus((prev) => ({ target: sheet.kind, id: (prev?.id ?? 0) + 1 }));
     setSheet(null);
   };
 
@@ -52,7 +55,7 @@ export default function HomeScreen() {
               accessibilityLabel="Tryb ekranu"
             />
           </View>
-          {state.mode === 'symptom' ? <SymptomMode onOpen={setSheet} /> : <PartsMode />}
+          {state.mode === 'symptom' ? <SymptomMode onOpen={setSheet} focus={focus} /> : <PartsMode />}
         </Screen>
       </View>
       {sheet && <DiagnosisSheet request={sheet} onClosed={closeSheet} />}

@@ -53,6 +53,10 @@ Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy ostatnio robiłem 
 - **Litery wpisane bez fokusu w polu** trafiają w skróty menu deweloperskiego (np. Performance Monitor, Inspector). Najpierw stuknij pole.
 - **Edge-to-edge (Android 15+) i klawiatura:** okno nie zmniejsza się przy klawiaturze, więc pole na dole ekranu znika pod nią. Pomaga `KeyboardAvoidingView behavior="padding"` wokół `ScrollView` (u nas: `src/components/ui/Screen.tsx`).
 - **Treść pod paskiem statusu:** przy edge-to-edge przewijany tekst wjeżdża pod zegar. Daj pod pasek tło ekranu o wysokości `insets.top`.
+- **Edge-to-edge a `useWindowDimensions`:** na Androidzie z edge-to-edge wysokość okna bywa zaniżona o paski systemowe. Do pełnoekranowych paneli (drawer) mierz kontener przez `onLayout`, nie licz z wymiarów okna.
+- **Duża czcionka:** testuj przy 130% i 200% (`adb shell settings put system font_scale 2.0`). Wiersz 2–3 przycisków obok siebie łamie się pierwszy. Przełącz go w kolumnę według `useWindowDimensions().fontScale`, zamiast zmniejszać tekst.
+- **„Usuń animacje” w Androidzie** (`animator_duration_scale = 0`) to dla Reanimated reduced motion. Animacje wejścia i układu (`entering`, `layout`) potrafią wtedy zostawić element z `opacity: 0`, więc przy `useReducedMotion()` ich nie podawaj. Testuj: `adb shell settings put global animator_duration_scale 0`.
+- **TalkBack na emulatorze nie włączy się z `adb`** (Android wymaga potwierdzenia na ekranie): testuj na telefonie albo włącz ręcznie w Ustawieniach → Ułatwienia dostępu.
 - **Pole otwierane przyciskiem („Popraw”) dostaje `autoFocus`**: jedno stuknięcie mniej i od razu właściwa klawiatura (`number-pad`).
 
 ## Nagranie ekranu

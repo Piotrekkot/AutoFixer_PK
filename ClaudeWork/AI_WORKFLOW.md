@@ -70,3 +70,10 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
 - **Scenariusz §12 przeklikany na emulatorze, nie „na słowo”:** chip → przeliczenie → snap 2 gestem → Share → koszyk → „Nie jedź” → tryb serwisowy z korektą. Zrzut wyłapał błąd niewidoczny w `tsc`: przy edge-to-edge `useWindowDimensions` zaniża wysokość, więc stopka wisiała nad krawędzią. Poprawione pomiarem kontenera (`onLayout`).
 - **Higiena diffu:** formatter bez konfiguracji w repo przestawił styl plików; agent to zauważył i przywrócił oryginalne formatowanie, żeby w commicie były tylko realne zmiany.
 - **Bezpieczniki działają:** niechlujna komenda z `rm` została zablokowana przez kontrolę bezpieczeństwa; agent przepisał krok bez kasowania zamiast obchodzić blokadę.
+
+## Sesja 08: szlif, dostępność i sprzątanie (2026-12-09)
+- **Test na prawdziwym telefonie tam, gdzie emulator nie wystarcza:** haptykę i fokus TalkBack sprawdziłem na OnePlus 8 Pro. TalkBacka na emulatorze nie da się włączyć z `adb`, więc agent po 2 próbach przerwał (limit debugowania) i oddał test mnie, zamiast obchodzić blokadę.
+- **Decyzja UX zamiast „poprawki z listy”:** zamiast przywracać fokus do wyzwalacza wybrałem fokus na wynik („Ostatnia diagnoza”), bo chip wyzwalacza po diagnozie znika z listy. Agent przedstawił 3 opcje z kosztem, a ja wybrałem.
+- **Dostępność sprawdzona w ustawieniach systemu, nie w teorii:** czcionka 130% i 200% (przyciski w kolumnie, bez łamania słów) oraz „Usuń animacje”. Ten drugi test wyłapał poważny błąd niewidoczny w `tsc` i testach: przy wyłączonych animacjach treść drawera i lista serwisowa były puste. Naprawione w 6 min.
+- **Agent łapie własne błędy:** w opisie decyzji o SVG napisał, że kolor jest „wpisany w plik”. Sprawdził kod (`tintColor`) i poprawił, zanim to trafiło do repo. Przy przeglądzie znalazł też „~0 zł” w podsumowaniu.
+- **Sprzątanie z dowodem:** zależności szablonu usunięte dopiero po `grep` i sprawdzeniu `peerDependencies` expo-router (część z nich jest wymagana, więc zostały). `expo-doctor` 20/20.

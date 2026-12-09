@@ -6,6 +6,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { STATUS_LABEL } from '@/components/ui/StatusIcon';
 import { space } from '@/constants/theme';
+import { largeTextStyles, useLargeText } from '@/hooks/use-large-text';
 import { driveContext, findPartForCategory, findRepair, findSymptom, serviceRules, vehicle } from '@/data';
 import { useAppState } from '@/lib/app-state';
 import { diagnose, topCause } from '@/lib/diagnosis';
@@ -35,6 +36,7 @@ export function DiagnosisSheet({ request, onClosed }: Props) {
   const { state, dispatch } = useAppState();
   const [snap, setSnap] = useState<SheetSnap>(0);
   const [variantId, setVariantId] = useState<string>();
+  const large = useLargeText();
 
   // ── Dane etapu 1 ──
   let title: string;
@@ -132,16 +134,16 @@ export function DiagnosisSheet({ request, onClosed }: Props) {
   if (snap === 1 && variant) {
     footer = (
       <>
-        <View style={styles.row}>
+        <View style={[styles.row, large && largeTextStyles.stack]}>
           <Button
             label="Pokaż mechanikowi"
             icon="share"
             iconPosition="start"
             size="large"
             onPress={share}
-            style={styles.flex}
+            style={large ? undefined : styles.flex}
           />
-          <View style={styles.flex}>
+          <View style={large ? undefined : styles.flex}>
             <AddToCartButton name={variant.name} primary label="Dodaj do koszyka" />
           </View>
         </View>

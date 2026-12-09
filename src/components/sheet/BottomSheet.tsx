@@ -278,7 +278,8 @@ function Sheet({
           </GestureDetector>
 
           <ScrollView key={snap} style={styles.scroll} contentContainerStyle={styles.content}>
-            <Animated.View entering={FadeIn.duration(motion.duration.fade)}>{children}</Animated.View>
+            {/* Przy „Usuń animacje” wejście FadeIn zostawia opacity 0 (Android), więc treść bez animacji. */}
+            <Animated.View entering={reduced ? undefined : FadeIn.duration(motion.duration.fade)}>{children}</Animated.View>
           </ScrollView>
 
           {footer && <View style={[styles.footer, { paddingBottom: insets.bottom + space[3] }]}>{footer}</View>}

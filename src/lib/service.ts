@@ -62,6 +62,18 @@ export function serviceStatus(rule: ServiceRule, { vehicle, mileageKm, today, re
   };
 }
 
+/**
+ * Ramka „Skąd to wiemy” w trybie serwisowym. Po korekcie „< 2 lata” pokazuje, od czego teraz liczymy,
+ * zamiast pierwotnego założenia z danych (które przestało obowiązywać).
+ */
+export function serviceAssumption(rule: ServiceRule, replaced?: ReplacedAnswer): { title: string; text: string } {
+  if (replaced === 'recent') {
+    const from = rule.basis === 'km' ? 'od przebiegu sprzed ok. roku' : 'od wymiany ok. rok temu';
+    return { title: 'Skąd to wiemy (Twoja korekta)', text: `Wymieniony niecałe 2 lata temu, więc liczymy ${from}.` };
+  }
+  return { title: 'Skąd to wiemy (założenie)', text: rule.assumption };
+}
+
 /** Pozycje posortowane: najpierw „Wkrótce”, potem wg zużycia. Kolejność zależy od przebiegu. */
 export function serviceItems(rules: ServiceRule[], input: Input): ServiceStatus[] {
   return rules
@@ -77,7 +89,8 @@ export function serviceSummary(items: ServiceStatus[], vehicle: Vehicle, today: 
   if (yearsBetween(today, nextInspection.toISOString()) * 12 <= HORIZON_MONTHS) parts.push('przegląd (obowiązkowy)');
 
   const due = items.filter((i) => i.dueSoon);
-  if (due.length > 0) {
+  // Pozycje za 0 zł (zrób sam) nie dokładają kwoty, żeby nie pokazywać „~0 zł” obok przeglądu.
+  if (due.some((i) => i.costPln[1] > 0)) {
     const min = due.reduce((s, i) => s + i.costPln[0], 0);
     const max = due.reduce((s, i) => s + i.costPln[1], 0);
     parts.push(formatPlnRange([min, max]));

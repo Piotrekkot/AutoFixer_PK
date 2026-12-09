@@ -6,7 +6,7 @@ export const formatNumber = (n: number) => int.format(n);
 export const formatKm = (km: number, estimated = false) => `${estimated ? '~' : ''}${formatNumber(km)} km`;
 export const formatPln = (pln: number) => `${formatNumber(pln)} zł`;
 export const formatPlnRange = ([min, max]: [number, number]) =>
-  min === max ? `~${formatPln(min)}` : `~${formatNumber(min)}–${formatPln(max)}`;
+  max === 0 ? formatPln(0) : min === max ? `~${formatPln(min)}` : `~${formatNumber(min)}–${formatPln(max)}`;
 export const formatPercent = (p: number) => `${p}%`;
 export const formatTemperature = (c: number) => `${c < 0 ? '−' : ''}${Math.abs(c)}°C`;
 

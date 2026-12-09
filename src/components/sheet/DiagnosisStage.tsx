@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { ChoiceButton } from '@/components/ui/ChoiceButton';
 import { certainty, colors, motion, radius, space } from '@/constants/theme';
+import { largeTextStyles, useLargeText } from '@/hooks/use-large-text';
 import type { Diagnosis } from '@/types/diagnosis';
 
 import { AiBadge, CheckFirstRow, sectionStyles, StopBanner } from './Blocks';
@@ -17,6 +18,7 @@ type Props = {
 /** Snap 1 (mock Drawer): przypuszczenie, przyczyny z %, jedno pytanie, tani krok. */
 export function DiagnosisStage({ diagnosis, onAnswer }: Props) {
   const [analyzing, setAnalyzing] = useState(true);
+  const large = useLargeText();
   useEffect(() => {
     const t = setTimeout(() => setAnalyzing(false), motion.analyze);
     return () => clearTimeout(t);
@@ -51,13 +53,17 @@ export function DiagnosisStage({ diagnosis, onAnswer }: Props) {
       {q && (
         <View style={styles.question}>
           <AppText variant="label">{q.text}</AppText>
-          <View style={styles.answers} accessibilityRole="radiogroup" accessibilityLabel={q.text}>
+          <View
+            style={[styles.answers, large && largeTextStyles.stack]}
+            accessibilityRole="radiogroup"
+            accessibilityLabel={q.text}>
             {q.answers.map((a) => (
               <ChoiceButton
                 key={a.id}
                 label={a.label}
                 selected={diagnosis.answerId === a.id}
                 onPress={() => diagnosis.answerId !== a.id && onAnswer(a.id)}
+                style={large && largeTextStyles.item}
               />
             ))}
           </View>

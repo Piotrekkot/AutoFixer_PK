@@ -10,7 +10,7 @@
 - [x] Publiczne repo na GitHubie
 - [x] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 przez Expo Go (`npx expo start` → `a`): Expo Go 58.0.6, OK (sesja 02)
 - [x] Audyt: `expo-doctor` 20/20 (po `expo install --fix`), `tsc` OK, `expo lint` OK → D-013, D-014
-- [~] Wyczyszczenie szablonu: kod demo usunięty (sesja 04); **zostało** odinstalowanie nieużywanych zależności z D-015
+- [x] Wyczyszczenie szablonu: kod demo usunięty (sesja 04), nieużywane zależności i obrazy usunięte, `expo-doctor` 20/20 (sesja 08)
 - [x] Narzędzia AI wg decyzji autora (D-016): plugin expo, mobile-mcp, `.claude/settings.json` + hook typecheck
 - [x] Zależności zainstalowane (D-015): `expo-haptics`, `jest-expo` + `jest` 30 (test dymny OK)
 
@@ -37,14 +37,16 @@
 - [x] Obraz: zdjęcie poglądowe AGM w karcie części
 - [x] Wykres (animowany): przyczyny z przeliczeniem po odpowiedzi + „Zużycie” w trybie serwisowym
 - [x] Staggered pojawianie się elementów (wiersze wykresu, 40 ms)
-- [~] Haptyka: otwarcie, snap, wybór, koszyk, „Nie jedź” (zamknięcie celowo bez haptyki, `theme.haptics`); **test na telefonie: etap D**
+- [x] Haptyka: otwarcie, snap, wybór, koszyk, „Nie jedź” (zamknięcie celowo bez haptyki, `theme.haptics`); sprawdzona na OnePlus 8 Pro (sesja 08)
+- [x] TalkBack: fokus po zamknięciu drawera na wynik (D-042), sprawdzony na telefonie (sesja 08)
 
 ## Etap 3b: Ewaluacje i kontrakt LLM (D-027)
 - [x] `evals/`: 17 złotych przypadków + niezmienniki bezpieczeństwa, `npm test` 36/36 (sesja 05)
 - [ ] `src/lib/adam-tools.ts` (sygnatury), `src/lib/analytics.ts` (no-op), przełącznik scenariuszy w `__DEV__`
 
 ## Etap 4: Polish i oddanie (≈25 min)
-- [ ] Przegląd detali: odstępy, hierarchia, safe area, status bar, stany puste
+- [x] Dostępność: duża czcionka 130% / 200% (D-043), „Usuń animacje” (D-044, naprawione znikanie treści), TalkBack (D-042) (sesja 08)
+- [ ] Przegląd detali z mockami: odstępy, hierarchia, safe area, status bar, stany puste
 - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`
 - [ ] README (teza, GIF, uruchomienie, decyzje, haptyka, dane symulowane, **realny czas**, co dalej, workflow z AI)
 - [ ] Nagranie 30–60 s z emulatora
@@ -62,3 +64,4 @@
 | 2026-12-09 | 05 | Plan 03 (ekrany i scenariusze), etap A: typy, dane JSON, logika `src/lib`, ewaluacje 36/36 | |
 | 2026-12-09 | 06 | Etap B: ekran główny (oba tryby), wyszukiwarka części, zestaw UI | |
 | 2026-12-09 | 07 | Etap C: drawer (`BottomSheet`) + diagnoza, tryb serwisowy, „Jeśli trzeba wymienić” | |
+| 2026-12-09 | 08 | Etapy D+E: haptyka na telefonie, poprawki trybu serwisowego, fokus TalkBack, decyzje D-032…D-042, sprzątanie szablonu | |

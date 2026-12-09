@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { motion, space } from '@/constants/theme';
@@ -13,13 +13,14 @@ import { GuessBar } from './GuessBar';
  * odpowiedzi słupki przeliczają się w miejscu. Dla czytnika: jeden opis z liczbami (DESIGN A).
  */
 export function CauseChart({ causes }: { causes: DiagnosisCause[] }) {
+  const reduced = useReducedMotion();
   const label = `Możliwe przyczyny: ${causes.map((c) => `${c.label} ${formatPercent(c.probability)}, dlaczego: ${c.why}`).join('; ')}`;
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={label} style={styles.list}>
       {causes.map((c, i) => (
         <Animated.View
           key={c.id}
-          entering={FadeIn.delay(i * motion.stagger).duration(motion.duration.fade)}
+          entering={reduced ? undefined : FadeIn.delay(i * motion.stagger).duration(motion.duration.fade)}
           style={styles.row}>
           <View style={styles.head}>
             <AppText variant="label" style={styles.flex}>

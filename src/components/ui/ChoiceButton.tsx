@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, layout, radius, space } from '@/constants/theme';
 
@@ -14,13 +14,14 @@ type Props = {
   /** `strong`: obrys granatowy (odpowiedź na pytanie), `quiet`: obrys jasny (wybór wariantu). */
   tone?: 'strong' | 'quiet';
   accessibilityLabel?: string;
+  style?: StyleProp<ViewStyle>;
 };
 
 /**
  * Pojedynczy wybór z grupy (odpowiedź Adamowi, wariant części). Wybrany = granat z białym tekstem
  * i `checked` dla czytnika, więc stan nie zależy od samego koloru.
  */
-export function ChoiceButton({ label, sublabel, selected, onPress, tone = 'strong', accessibilityLabel }: Props) {
+export function ChoiceButton({ label, sublabel, selected, onPress, tone = 'strong', accessibilityLabel, style }: Props) {
   const fg = selected ? colors.selectedLabel : colors.text;
   return (
     <PressableScale
@@ -33,6 +34,7 @@ export function ChoiceButton({ label, sublabel, selected, onPress, tone = 'stron
         sublabel ? styles.tall : null,
         tone === 'quiet' && !selected ? styles.quiet : styles.strong,
         selected && styles.selected,
+        style,
       ]}>
       <AppText variant={sublabel ? 'captionStrong' : 'label'} style={[styles.center, { color: fg }]}>
         {label}
