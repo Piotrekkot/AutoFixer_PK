@@ -84,3 +84,10 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
 - **Licencje sprawdzone, zanim trafiły do publicznego README:** podałem, że ikony z SVG Repo są na GPL. Agent opisał skutki (zmodyfikowane pliki zostają na GPL, ryzyko w produkcie komercyjnym) i wyłapał, że `LICENSE` z szablonu ma copyright Expo.
 - **README weryfikowane z kodem:** każde twierdzenie (niezmienniki w `evals/`, alternatywa tekstowa wykresu, komunikat przy braku dopasowania) agent sprawdził w plikach i poprawił 2 nieścisłości, zanim pokazał mi tekst.
 - **Jakość przed nagraniem:** zanim nagram demo, zarządziłem osobną sesję na testy i code review, żeby nie nagrywać czegoś, co potem trzeba poprawiać.
+
+## Sesja 10: testy i code review (2026-12-09)
+- **Zakwestionowałem „wystarczające testy”:** zapytałem wprost, co było testowane. Agent pokazał luki (pokrycie `src/lib` 51%, brak testu spójności danych, nigdy nie sprawdzona ścieżka rekrutera ze świeżego klonu) i plan, który zaakceptowałem. Testy z 37 do 140, pokrycie ~90%.
+- **Test ścieżki rekrutera:** klon z GitHuba → `npm ci` → `npx expo start` → Expo Go. Działa dokładnie wg README.
+- **E2E na emulatorze znalazły błąd produktu, którego nie wyłapały testy:** przy „Świeci kontrolka” (pomarańczowa) drawer nie miał żadnej akcji. Zdecydowałem o poprawce (D-046), a dwie drobne rzeczy UX świadomie odłożyłem do „Co dalej”.
+- **Agent odróżniał błędy aplikacji od własnych i od artefaktów narzędzi:** 2 testy padły przez jego złe założenia (nie przez kod), a 3 „błędy” na emulatorze okazały się skutkiem `adb` (gest, klawiatura fizyczna, „wstecz” na ekranie głównym). Każdy wyjaśniony w limicie debugowania i opisany w `TESTS.md`.
+- **Code review jako osobny krok, a decyzje moje:** `/code-review medium` dał 9 zgłoszeń. Agent zweryfikował najważniejsze w kodzie i ocenił pewność (R2 zależy od React Compilera). Wybrałem 4 do poprawy, reszta trafiła do README, a poprawki R1 i R8 mają testy regresyjne.

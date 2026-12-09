@@ -69,3 +69,4 @@
 | 2026-12-09 | 07 | Etap C: drawer (`BottomSheet`) + diagnoza, tryb serwisowy, „Jeśli trzeba wymienić” | |
 | 2026-12-09 | 08 | Etapy D+E: haptyka na telefonie, poprawki trybu serwisowego, fokus TalkBack, decyzje D-032…D-042, sprzątanie szablonu | |
 | 2026-12-09 | 09 | Przegląd z mockami (D-045: żarówka, baner VIN, link), licencja ikon (GPL), README | |
+| 2026-12-09 | 10 | Testy (37 → 140, świeży klon, 18 E2E), code review medium, poprawki D-046, D-047, R1/R2/R9, Z3/Z4 | |
