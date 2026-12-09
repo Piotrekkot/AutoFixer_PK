@@ -16,7 +16,11 @@ Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/start/oferta.m
 | `ClaudeWork/DECISIONS.md` | Dziennik decyzji (ADR-light). Każda nietrywialna decyzja trafia tutaj |
 | `ClaudeWork/SUBMISSION.md` | Checklista rzeczy do odesłania + szkice tekstów |
 | `ClaudeWork/TIPS.md` | Tipy mobile/UX dla autora (dopisuj nowe, gdy się pojawią) |
-| `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export`): **obowiązkowe do oddania** |
+| `ClaudeWork/plans/` | **Wszystkie plany** (z plan mode i większe), numerowane `NN-nazwa.md`, ze statusem na górze |
+| `ClaudeWork/AI_WORKFLOW.md` | Mocne strony pracy autora z AI: krótki wpis po każdej sesji |
+| `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export`): **obowiązkowe do oddania** + prompty startowe kolejnych sesji |
+
+**Wyjątek dla tego projektu:** plany, analizy, review i pliki robocze trafiają do repo (publicznie), bo rekruter ocenia proces pracy z AI. Plan zapisany w `~/.claude/plans/` kopiujemy do `ClaudeWork/plans/`.
 
 ## Twarde ograniczenia zadania
 
@@ -66,4 +70,10 @@ Autor dawno nie pracował z aplikacjami mobilnymi. **Koryguj go wprost**, gdy pr
 
 ## Koniec sesji
 
-Przypomnij o: odhaczeniu `PLAN.md`, commicie i **`/export` do `ClaudeWork/sessions/`** (nazwa: `NN-krotki-opis.txt`).
+Kolejność na koniec sesji:
+1. odhacz `PLAN.md`,
+2. skopiuj plany do `ClaudeWork/plans/`,
+3. dopisz wpis do `ClaudeWork/AI_WORKFLOW.md` (3–6 punktów: co autor zrobił dobrze, gdzie poprawił lub zweryfikował AI),
+4. commit + push,
+5. przygotuj nazwę eksportu i prompt startowy następnej sesji (`ClaudeWork/sessions/NN-prompt-startowy.md`),
+6. przypomnij o **`/export ClaudeWork/sessions/NN-krotki-opis.txt`** przed `/clear`.

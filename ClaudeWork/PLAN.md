@@ -14,7 +14,10 @@
 - [x] Research: Autofixer, konkurencja, potrzeby kierowcy → `RESEARCH.md`
 - [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy → części + trudność naprawy)
 - [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debugowania → `CLAUDE.md`
-- [ ] Przepisać `CONCEPT.md` na podstawie researchu: ekran główny, przycisk, zawartość drawera, kierunek wizualny
+- [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepcja-v2.md` (zapisany, **niewykonany**)
+- [ ] Sesja 02: audyt setupu (środowisko, zależności, skille/MCP) → `sessions/02-prompt-startowy.md`
+- [ ] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md`, `RESEARCH.md`, `DESIGN.md`
+- [ ] Sesja stylów (wymagania autora) → kierunek wizualny
 - [ ] Wybrać biblioteki (drawer, wykres, haptyka) → `DECISIONS.md`
 - [ ] Model danych: typy w `src/types`, przykładowe dane w `src/data/*.json`
 
@@ -44,4 +47,4 @@
 
 | Data | Sesja | Co | Czas |
 |---|---|---|---|
-| 2026-12-09 | 01 | Analiza zadania, init projektu, pliki robocze, repo | |
+| 2026-12-09 | 01 | Analiza zadania, init, repo, research, zasady WCAG/UX, plan koncepcji + 2 review | |

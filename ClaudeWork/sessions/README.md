@@ -16,4 +16,5 @@ Konwencja nazw: `01-setup-i-koncepcja.txt`, `02-ekran-glowny.txt`, `03-drawer.tx
 
 | Nr | Data | Zakres | Plik |
 |---|---|---|---|
-| 01 | 2026-12-09 | Analiza zadania, init projektu, pliki robocze, repo GitHub | `01-setup.txt` |
+| 01 | 2026-12-09 | Analiza zadania, init, repo, research rynku, zasady WCAG/UX, koncepcja v2 + 2 review agentów | `01-setup-research-koncepcja.txt` |
+| 02 | — | Audyt setupu: środowisko, zależności, skille/MCP | prompt: `02-prompt-startowy.md` |
