@@ -1,0 +1,2383 @@
+ ▐▛███▛█   Claude Code v2.1.339
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   C:\Autofixer\AutoFixer_PK
+
+
+❯ Chciałbym w tej sesji przejśc przez zadanie rekrutacyjne które otrzymałem od  
+  firym Autofixer oraz stworzyć produkt, który będę musial pokazać na rozmowie. 
+  Przeanalizuj @ClaudeWork\start\oferta.md oraz @ClaudeWorkf\start\email.md i   
+  na podstawie tego będziemy musieli zbudować aplikację używając expo do        
+  pokazania mojej wizji produktu. Chciałbym zacząć od podstawowych zasad oraz   
+  init w projekcie. Załóż potrzebne foldery do pracy z claude i stwórz          
+  podstawowe pliki z których potem będziemy korzystać: plan, decyzje, koncepcja 
+  oraz zaproponuj coś jeszcze. Bardzo dawno nie pracowałem z aplikacjami        
+  mobilnymi więc mogę mieć z tym problem - koryguj mnie i podawaj tipy które    
+  mogą poprawić jakośc aplikacji lub jej użytkownia. Połączyłem też konto       
+  github na którym trzeba będzie założyć nowe repozytorium publiczne pod tą     
+  pracę - jeśli mam to zrobić samemu daj znać. Zainstalowałem też android       
+  studio rabbit 3 oraz zrobiłem emulator pixel 10, ustawiłem tam ram. Każdą     
+  sesję trzeba będzie też eksportować co będziesz wiedział z analizy żeby       
+  rekrutujący mógł ocenić moje prompty oraz pracę z AI.                         
+
+● Zaczynam od przejrzenia struktury katalogu i obu plików.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Projekt Expo już istnieje w AutoFixer_PK. Czytam ofertę, email i konfigurację.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Mam pełny obraz. Sprawdzam jeszcze środowisko Androida, czy są zainstalowane
+  zależności i czy repo o tej nazwie już nie istnieje na GitHubie.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Środowisko jest w porządku: projekt Expo SDK 58 już istnieje, emulator
+  Pixel_10 jest widoczny, a gh jest zalogowane jako Piotrekkot. Na PATH jest
+  jednak Java 1.8, która wywali npx expo run:android, więc opiszę to w tipach, a
+  teraz tworzę pliki robocze. · summary
+
+● Write(CLAUDE.md)
+  ⎿  Wrote 48 lines to CLAUDE.md
+       1 @AGENTS.md
+       2 
+       3 # AutoFixer_PK: zadanie rekrutacyjne (Fullstack Software Enginee
+         r, AI-native)
+       4 
+       5 Aplikacja Expo pokazująca wizję **ekranu głównego** produktu AI
+         dla kierowców (Autofixer).
+       6 Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork/
+         start/oferta.md`.
+       7 
+     … +41 lines (ctrl+o to expand)
+
+● Write(ClaudeWork\PLAN.md)
+  ⎿  Wrote 44 lines to ClaudeWork\PLAN.md
+       1 # Plan
+       2 
+       3 > Budżet: **max 2 h** pracy nad aplikacją. Deadline: 7 dni od ma
+         ila (uzupełnij datę: `____`).
+       4 > Zasada: najpierw coś działającego end-to-end, potem polish. Za
+         kres tnij bez litości.
+       5 
+       6 ## Etap 0: Setup (≈10 min) ✅ w trakcie
+       7 - [x] Projekt Expo (SDK 58, expo-router, TypeScript)
+       8 - [x] Struktura `ClaudeWork/`, `CLAUDE.md`, pliki robocze
+     … +36 lines (ctrl+o to expand)
+
+● Write(ClaudeWork\DECISIONS.md)
+  ⎿  Wrote 31 lines to ClaudeWork\DECISIONS.md
+      1 # Dziennik decyzji
+      2 
+      3 Format: krótko, co, dlaczego i jaka alternatywa została odrzucona
+        . Status: ✅ przyjęta, 🟡 propozycja (do potwierdzenia), ❌ odrzu
+        cona.
+      4 
+      5 ---
+      6 
+      7 ### D-001 ✅ Expo SDK 58 + expo-router + TypeScript (szablon `cre
+        ate-expo-app`)
+     … +24 lines (ctrl+o to expand)
+
+● Write(ClaudeWork\CONCEPT.md)
+  ⎿  Wrote 61 lines to ClaudeWork\CONCEPT.md
+      1 # Koncepcja
+      2 
+      3 > Status: **SZKIC / propozycja Claude**. To ma być Twoja wizja, w
+        ięc zmieniaj, wykreślaj i dopisuj. Otwarte pytania na dole.
+      4 
+      5 ## 1. Kontekst produktu (z oferty)
+      6 
+      7 - Misja: **„dać kierowcy niezależność”**. Nowy produkt AI dla kie
+        rowców, budowany przy marketplace części Autofixer (~1 mln zamówi
+        eń/rok, rynki europejskie).
+     … +54 lines (ctrl+o to expand)
+
+● Write(ClaudeWork\SUBMISSION.md)
+  ⎿  Wrote 24 lines to ClaudeWork\SUBMISSION.md
+       1 # Oddanie zadania: checklista
+       2 
+       3 Odpowiedź na maila rekrutacyjnego. **Bez eksportu sesji zadanie
+         nie jest oceniane.**
+       4 
+       5 - [ ] Link do publicznego repo: https://github.com/Piotrekkot/Au
+         toFixer_PK
+       6 - [ ] README: jak uruchomić w emulatorze (Expo Go, `npx expo sta
+         rt` → `a`)
+       7 - [ ] Opis decyzji (3–5 zdań): co na ekranie głównym i dlaczego
+     … +18 lines (ctrl+o to expand)
+
+● Write(ClaudeWork\TIPS.md)
+  ⎿  Wrote 52 lines to ClaudeWork\TIPS.md
+      1 # Tipy: mobile / Expo / UX
+      2 
+      3 Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy ostatn
+        io robiłem mobile, oraz detale, na które patrzą oceniający.
+      4 
+      5 ## Uruchamianie i środowisko
+      6 
+      7 - **Expo Go zamiast builda natywnego.** `npx expo start`, a potem
+         w terminalu `a` (otwiera na uruchomionym emulatorze). Najpierw w
+        łącz emulator z Android Studio (Device Manager → Pixel_10 ▶).
+     … +45 lines (ctrl+o to expand)
+
+● Write(ClaudeWork\sessions\README.md)
+  ⎿  Wrote 19 lines to ClaudeWork\sessions\README.md
+       1 # Eksporty sesji Claude Code
+       2 
+       3 Wymóg oddania: zrzut sesji z promptami i odpowiedziami. Bez tego
+          zadanie nie jest oceniane.
+       4 
+       5 ## Jak eksportować
+       6 
+       7 Na koniec każdej sesji (oraz **przed `/clear` i `/compact`**) wp
+         isz w Claude Code:
+       8 
+     … +11 lines (ctrl+o to expand)
+  ⎿  Loaded AGENTS.md
+
+● Teraz wyłączam z repo materiały rekrutacyjne, robię commit, zakładam publiczne
+  repo i wypycham kod.
+
+● Bash(printf '\n# recruitment correspondence (private, not part of the
+      deliverable)\nClaudeWork/start/\n' >> .gitignore && git add -A && git
+      status --short && git com…)
+  ⎿  warning: in the working copy of '.gitignore', LF will be replaced by C
+     RLF the next time Git touches it
+     warning: in the working copy of 'CLAUDE.md', LF will be replaced by CR
+     … +24 lines (ctrl+o to expand)
+  ⎿  Updated .gitignore +3
+      41  # generated native folders
+      42  /ios
+      43  /android
+      44 +                                                               
+      45 +# recruitment correspondence (private, not part of the delivera
+         +ble)                                                           
+      46 +ClaudeWork/start/                                              
+
+● Repo działa. Zapisuję do pamięci kontekst, który przyda się w kolejnych
+  sesjach.
+
+  Ran 1 shell command, wrote 2 memories (ctrl+o to expand)
+
+● Wszystko gotowe: pliki robocze są w projekcie, publiczne repo stoi na
+  GitHubie, kod jest wypchnięty.
+
+  Repo: https://github.com/Piotrekkot/AutoFixer_PK (publiczne, gałąź master).
+  Nie musisz nic zakładać sam.
+
+  Co z analizy jest najważniejsze
+
+  - Zadanie to jeden ekran główny plus przycisk otwierający panel wysuwany od 
+    dołu (drawer). Na pracę jest maksymalnie 2 godziny, a całość trzeba odesłać
+    w ciągu 7 dni.
+  - Oceniają smak, ruch i wibracje (haptykę), sens ekranu dla kierowcy, kod,
+    workflow z AI i komunikację.
+  - Bez eksportu sesji w ogóle nie oceniają zadania.
+  - Misja z oferty to „dać kierowcy niezależność”. Na tym oparłem koncepcję.
+
+  Co założyłem w AutoFixer_PK/
+
+  ┌─────────────────────────┬───────────────────────────────────────────────┐
+  │          Plik           │                     Rola                      │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │                         │ Zasady projektu dla Claude: ograniczenia      │
+  │ CLAUDE.md               │ zadania, struktura kodu, sprawdzanie po       │
+  │                         │ każdym etapie, tryb mentora, przypomnienie o  │
+  │                         │ eksporcie                                     │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ ClaudeWork/PLAN.md      │ 5 etapów z podziałem czasu, lista zadań do    │
+  │                         │ odhaczania i dziennik czasu                   │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ ClaudeWork/CONCEPT.md   │ Szkic wizji ekranu „Moje auto” i 5 otwartych  │
+  │                         │ pytań do Ciebie                               │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │                         │ 5 przyjętych decyzji i 2 propozycje           │
+  │ ClaudeWork/DECISIONS.md │ (bibliotekę do drawera i do wykresu           │
+  │                         │ wybierzemy razem)                             │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ Dodatkowo:              │ Lista rzeczy do odesłania w mailu i szkice    │
+  │ SUBMISSION.md           │ tekstów                                       │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ Dodatkowo: TIPS.md      │ Tipy z mobile, Expo i UX dla Ciebie           │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ Dodatkowo: sessions/    │ Folder na eksporty sesji, z opisem konwencji  │
+  │                         │ nazw                                          │
+  └─────────────────────────┴───────────────────────────────────────────────┘
+
+  Pliki email.md i oferta.md dodałem do .gitignore, bo to korespondencja z firmą
+  i nie powinna leżeć w publicznym repo. Jeśli wolisz je tam mieć, wystarczy
+  usunąć tę linię.
+
+  Korekty i tipy na start
+
+  1. Uruchamiaj Claude z folderu C:\Autofixer\AutoFixer_PK, a nie z 
+     C:\Autofixer. Dziś sesja ruszyła piętro wyżej, a CLAUDE.md ładuje się
+     automatycznie tylko z folderu projektu.
+  2. Emulator nie wibruje. Haptyki nie poczujesz na Pixel_10 ani nie zobaczysz
+     na nagraniu. Do testów zainstaluj Expo Go na swoim telefonie i zeskanuj kod
+     QR z terminala. Miejsca z haptyką warto opisać w README.
+  3. Uruchamiamy przez Expo Go, bez kompilacji aplikacji. Recenzent odpali
+     projekt samym npx expo start. Masz na PATH Javę 1.8, która przy kompilacji
+     by przeszkadzała, ale przy Expo Go nie ma znaczenia.
+  4. Paczki instaluj tylko przez npx expo install, nie przez npm install. Expo
+     dobiera wtedy wersje zgodne z projektem.
+  5. Limit 2 godzin: w eksporcie sesji widać, ile trwała praca. Setup mamy za
+     sobą, więc teraz warto przejść sprawnie do konkretów.
+
+  Eksport tej sesji
+
+  Na koniec wpisz:
+  /export ClaudeWork/sessions/01-setup.txt
+
+  Następny krok
+
+  Przeczytaj ClaudeWork/CONCEPT.md i odpowiedz na 5 pytań na dole, choćby jednym
+  słowem każde. Najważniejsze z nich to: czy kierunek „stan auta + co mnie
+  czeka + koszt: zrób sam czy warsztat” jest Twoją wizją? To ma być Twój pomysł,
+  a mój szkic jest tylko punktem wyjścia. Potem odpalamy szablon na emulatorze,
+  czyścimy go i bierzemy się za ekran.
+
+  Jedno pytanie organizacyjne: commitujemy prosto na master, czy chcesz pracować
+  na gałęziach z pull requestami? Gałęzie lepiej pokazują proces, ale zabierają
+  trochę z 2-godzinnego limitu.
+
+✻ Sautéed for 3m 18s · done 12:58 PM
+
+❯ Chciałbym miec tylko jedną główną gałąź, nie mamy tutaj środowisk ani wersji  
+  wiec nie potrzeba tworzyć kilku gałęzi i pull requestów - jest to             
+  uproszczenie. Założyłeś Concept ale według mnie przed tym powinniśmy zrobić   
+  reaserch - sprawdź Autofixer.com oraz podobne serwisy ze sprzedażą części i   
+  przygotuj analizę do czego jest aplikacja, jaki jest jej cel oraz co          
+  użytkownik chciałby zobaczyć w aplikacji/ czego najbardziej potrzebuje.       
+  Chciałbym żeby aplikacja była łatwa w użytkowaniu oraz miała coś z pazurem co 
+  wyróżni mnie na tle innych kandydatów, moim pomysłem jest ekran z             
+  podstawowym info o własnym samochodzie i na podstawie przebiegu, czasu od     
+  ostatniego przeglądu albo wpisania objawów w chat AI znajdziemy/polecimy mu   
+  części oraz nakreślimy jak skomplikowana jest naprawa, możesz przeanalizowac  
+  też ten pomysł na końcu. Na podstawie tego opracujemy koncept w którą stronę  
+  idziemy. Do inita chciałbym dodać jeszcze zasady odnośnie projektowania       
+  aplikacji WCAG oraz współczesne UX/UI. Kolejna zasada to limit czasu          
+  debugowania - w trakcie tworzenia będziemy robić testy/debugi, nie chciałbym  
+  żeby pracować nad jedną rzeczą np 15-20 min rozwiązując jeden mały problem -  
+  w takim wypadku powinienes przerwac i zapytac czy dalej próbować rozwiązywać  
+  czy może idziemy w innym kierunku - mamy na zadanie tylko 2h.                 
+
+● Przyjąłem: zostaje jedna gałąź master, bez PR-ów. Zaczynam od researchu, a w
+  międzyczasie dopiszę zasady do init.
+
+● web-fetch(Read autofixer.com)
+  ⎿  Received 148 bytes
+
+● Web Search("Autofixer marketplace części samochodowych AI dla kierowców 2026")
+  ⎿  Did 1 search in 6s
+
+● Web Search("AUTODOC app features "My car" maintenance reminders parts by VIN
+            repair tutorials")  ⎿  Did 1 search in 5s
+
+● Web Search("AI car mechanic app symptoms diagnosis repair cost estimate DIY
+            difficulty 2026")
+  ⎿  Did 1 search in 5s
+
+● Web Search("survey drivers pain points car repair trust mechanic overcharging
+            cost transparency DIY maintenance statistics")
+  ⎿  Did 1 search in 5s
+
+› Message from web-fetch
+  Autofixer report (sources: https://pl.autofixer.com/ read; autofixer.com
+  returned 308 to https://pl.autofixer.com/, which I followed as the same
+  brand's subdomain).
+
+  Not read: https://www.autofixer.pl failed with a permanent certificate error
+  ("Hostname/IP does not match certificate's altnames: DNS:autofixer.pl").
+  Resending the same URL will fail the same way, so I did not try variants. Also
+  not fetched: the about page ("O Autofixer", /informacje-o-sklepie), /blog,
+  /katalog-vin and /sprzedaz-hurtowa. No app page was linked on the homepage.
+
+  Business and model: Polish online car-parts store, sp. z o.o., based in Łuków.
+  Testimonials mention "nasz magazyn" and fast shipping, which suggests its own
+  stock. That is an inference, not stated. The site says "Sprzedajemy wyłącznie
+  nowe i fabrycznie zapakowane produkty" (we sell only new, factory-sealed
+  products). Wholesale sales are a separate section.
+
+  Finding parts:
+  - Car selector at the top: "Zacznij od wyboru auta! Pokażemy Ci pasujące
+  części" (start by choosing a car).
+  - Search bar.
+  - Category grid (brakes, suspension, filters, clutches, timing, cooling, oils,
+  A/C, exhausts, electrics, engines, bodywork).
+  - VIN catalogue with diagrams, marked "NOWOŚĆ · DOSTĘP PREMIUM": enter a VIN,
+  click a part on the schematic. Aimed at workshops and mechanics.
+  - No registration-plate search seen.
+
+  Value propositions (my translations from Polish):
+  - "Renomowani dostawcy" (reputable suppliers), with brands such as TRW, ATE,
+  Bosch, Brembo, SKF, Mann filter.
+  - "2 lata gwarancji" (2-year warranty).
+  - "Łatwe i szybkie zwroty": 14 days to return.
+  - "Weryfikacja po VIN": free fit check by VIN.
+  - "Ponad 2 mln zamówień" (over 2 million orders).
+  - Rating 4,8/5.
+  - "Tania dostawa od 16,00 zł" (cheap delivery from 16 zł), with DPD and
+  InPost.
+  - No delivery-speed promise or part count was found.
+
+  Markets: Poland is the main site. Country links also cover DE, ES, FR, IT, SE,
+  PT, RO and CZ, which I did not read.
+
+  AI: "Adam" is a chat advisor: "Nie masz pewności, jaką część wybrać?" (not
+  sure which part to choose?) followed by "Zacznij rozmowę" (start a
+  conversation). It is described as helping match parts to your car.
+
+  Mobile app, garage/"my car", and service/workshop booking: none seen. The page
+  has favourites and a cart only.
+
+  Content: a blog link exists, but no DIY or repair guides were visible on the
+  homepage.
+
+  Visual style: light header with a logo, plus dark and light logo variants. Hex
+  colours can't be read from the text, so I can't name the brand colours. Tone
+  is friendly and informal, with customer reviews such as "Polecam" (I recommend
+  it).
+
+● Raport o Autofixer jest. Doczytuję jeszcze artykuł o planach firmy, czyli o
+  aplikacji wykraczającej poza e-commerce, i dane o rynku polskim.
+
+● web-fetch(Read Autofixer funding article)
+  ⎿  Received 148 bytes
+
+● Web Search("średni wiek samochodu w Polsce 2026 przebieg samodzielne naprawy
+            kierowcy badanie")
+  ⎿  Did 1 search in 7s
+
+● Web Search("Allegro "Mój garaż" OR Inter Cars aplikacja OR Motointegrator
+            kierowca przypomnienia serwis części")
+  ⎿  Did 1 search in 6s
+
+› Message from web-fetch
+  Source: https://xyz.pl/autofixer-ma-3-mln-euro-na-rozwoj-chcemy-byc-na-wszystk
+  ich-najwazniejszych-rynkach-w-europie/ (HTTP 200, article dated 28.10.2026,
+  read in full; non-preapproved source, so quotes are kept short)
+
+  Planned app / AI product: The article says Autofixer plans an app "której
+  funkcjonalności będą wykraczać poza e-commerce" (its functions will go beyond
+  e-commerce). Later it says the app will support drivers in using their car and
+  help build customer relations between purchases, and the conclusions mention
+  a customer assistant. No features are specified.
+
+  Part fitment: The founders say that choosing a part for a specific car "nadal
+  wymaga wiedzy" (still requires knowledge), which traditionally came from the
+  seller or mechanic. Information is scattered across manufacturers and
+  distributors using different codes. Autofixer uses AI to link vehicle data
+  (customer VIN), parts catalogues, supplier offers and past matches, and to
+  clean up part numbers and descriptions.
+
+  Founders' view of the customer: The customer wants "dobrej ceny, szybkiej
+  wysyłki i pewności" (a good price, fast shipping and certainty of fit). Unlike
+  fashion, brand and photos matter little for car parts.
+
+  Business model: Asset-light. Autofixer does not stock parts. It aggregates
+  distributors' offers and buys a product only after a customer orders it. Sales
+  run through Allegro, Amazon and its own webstore.
+
+  Markets: It already operates in nine countries. Sales in Czechia are due
+  within a month, and a tenth European market is planned for November 2026. Its
+  stated goal is to be in all major European markets by end-2027. The money also
+  funds range expansion and team growth.
+
+  Numbers:
+  - Financing: 3 mln EUR venture debt from Orbit Capital (Polish-Czech fund).
+  Earlier equity came from Montis Capital (2023 and 2025).
+  - Orders: target of 1 million by end-2026; 840k in the first ten months.
+  - Revenue: 180 mln PLN in the first ten months; year-end plan 230 mln PLN.
+  - Profitability: positive monthly EBITDA since July 2026.
+  - Growth: "kilkudziesięciu procent rocznie" (tens of percent per year).
+  - Next equity round considered in 2027.
+  - Orbit Capital: second fund closed at 107 mln EUR in July 2026 (maximum 120
+  mln EUR). Over 250 mln PLN committed.
+  - US venture debt market: 53 bn USD (2024), 69 bn USD (2025).
+
+  Key quotes:
+  - "Planuje także stworzenie aplikacji, której funkcjonalności będą wykraczać
+  poza e-commerce." (It also plans an app whose functions go beyond e-commerce.)
+  - "Autofixer nie magazynuje części, zamiast tego agreguje oferty
+  dystrybutorów." (Autofixer does not stock parts; instead it aggregates
+  distributors' offers.)
+  - "Do końca 2027 r. chcemy być obecni na wszystkich najważniejszych rynkach
+  europejskich." (By end-2027 we want to be present in all major European
+  markets.)
+
+● Danych wystarczy do analizy. Spisuję research, a potem zasady projektowania i
+  debugowania.
+
+● Write(ClaudeWork\RESEARCH.md)
+  ⎿  Wrote 93 lines to ClaudeWork\RESEARCH.md
+       1 # Research: po co ta aplikacja i czego potrzebuje kierowca
+       2 
+       3 > Sesja 01, 2026-12-09. Źródła na dole. Dane z USA/UK oznaczone,
+          bo to nie jest rynek PL.
+       4 
+       5 ## 1. Autofixer: kim są i czego szukają
+       6 
+       7 **Dziś:** sklep i marketplace części ([pl.autofixer.com](https:/
+         /pl.autofixer.com/)). Ścieżka zakupu: *„Zacznij od wyboru auta!
+         Pokażemy Ci pasujące części”*, potem kategorie albo wyszukiwarka
+     … +87 lines (~9 KB) (ctrl+o to expand)
+
+● Write(ClaudeWork\DESIGN.md)
+  ⎿  Wrote 55 lines to ClaudeWork\DESIGN.md
+       1 # Zasady projektowania: WCAG 2.2 AA + współczesny UX/UI
+       2 
+       3 Obowiązują przy każdym komponencie. Przy review sprawdzamy tę li
+         stę.
+       4 
+       5 ## A. Dostępność (WCAG 2.2, poziom AA, w realiach React Native)
+       6 
+       7 ### Percepcja
+       8 - **Kontrast tekstu ≥ 4.5:1**, dużego tekstu (≥ 18 pt lub 14 pt
+         bold) ≥ 3:1 (1.4.3).
+     … +47 lines (ctrl+o to expand)
+
+● Teraz aktualizuję CLAUDE.md (zasady projektowania, limit debugowania, jedna
+  gałąź), decyzje i plan.
+
+● Update(CLAUDE.md)
+  ⎿  Added 2 lines
+      10  | Plik | Po co |
+      11  |---|---|
+      12  | `ClaudeWork/PLAN.md` | Etapy, budżet czasu, checklista: **źró
+          dło prawdy o tym, co dalej** |
+      13 +| `ClaudeWork/RESEARCH.md` | Research rynku i potrzeb kierowcy,
+         + analiza pomysłu: **uzasadnienie wszystkich decyzji produktowyc
+         +h** |                                                          
+      14  | `ClaudeWork/CONCEPT.md` | Wizja produktu i ekranu głównego |
+      15 +| `ClaudeWork/DESIGN.md` | Zasady WCAG 2.2 AA + współczesny UX/
+         +UI: **obowiązkowe przy każdym komponencie** |                  
+      16  | `ClaudeWork/DECISIONS.md` | Dziennik decyzji (ADR-light). Każ
+          da nietrywialna decyzja trafia tutaj |
+      17  | `ClaudeWork/SUBMISSION.md` | Checklista rzeczy do odesłania +
+           szkice tekstów |
+      18  | `ClaudeWork/TIPS.md` | Tipy mobile/UX dla autora (dopisuj now
+          e, gdy się pojawią) |
+
+● Update(CLAUDE.md)
+  ⎿  Added 20 lines, removed 1 line
+      38     - `src/types/`: typy domenowe
+      39     - `src/lib/` lub `src/hooks/`: logika (np. wyliczanie stanu
+          auta z danych), bez JSX
+      40     - `src/constants/theme.ts`: kolory, typografia, odstępy (des
+          ign tokens). Żadnych „magicznych” kolorów w komponentach.
+      41 -5. **Commity małe i opisowe** (po polsku lub angielsku, konsekw
+         -entnie), po każdym działającym etapie.                         
+      41 +5. **Git: jedna gałąź `master`**, bez feature branchy i PR-ów. 
+         +Commity małe i opisowe, po każdym działającym etapie, a potem p
+         +ush.                                                           
+      42  6. **Decyzje → `DECISIONS.md`, postęp → `PLAN.md`** (odhaczaj z
+          adania, wpisuj czas).
+      43 +7. **Projektowanie wg `ClaudeWork/DESIGN.md`.** W skrócie:     
+      44 +   - kontrast tekstu 4.5:1, a UI i wykresów 3:1;               
+      45 +   - kolor nigdy nie jest jedynym nośnikiem informacji;        
+      46 +   - cele dotyku ≥ 48 dp;                                      
+      47 +   - każdy gest ma alternatywę (przycisk), na przykład drawer z
+         +amykany też przyciskiem, tapnięciem w tło i „wstecz”;          
+      48 +   - `accessibilityRole`/`Label`/`State` na elementach interakt
+         +ywnych, tekstowa alternatywa dla wykresu;                      
+      49 +   - respektowanie „Ogranicz animacje”;                        
+      50 +   - tokeny z `theme.ts`, jedna główna akcja na ekran, ruch i h
+         +aptyka tylko z celem.                                          
+      51 
+      52 +## ⏱️ Limit debugowania (twardy)                               
+      53 +                                                               
+      54 +Mamy tylko 2 h. **Jeden problem (błąd, nieposłuszna animacja, k
+         +onflikt wersji) może zająć maks. ~10 minut lub 3 nieudane próby
+         +, cokolwiek nastąpi pierwsze.**                                
+      55 +                                                               
+      56 +- Na starcie debugowania zanotuj czas (`date`), żeby limit był 
+         +mierzalny.                                                     
+      57 +- Po przekroczeniu limitu **przerwij i zapytaj autora**. Pokaż:
+      58 +  1. co już wiadomo (objaw, sprawdzone hipotezy),              
+      59 +  2. 2–3 opcje: kolejna konkretna hipoteza / obejście / uproszc
+         +zenie albo wycięcie funkcji (→ README „Co dalej”),             
+      60 +  3. swoją rekomendację.                                       
+      61 +- Nie kręć się w kółko tą samą poprawką. Druga identyczna poraż
+         +ka oznacza zmianę podejścia albo pytanie.                      
+      62 +                                                               
+      63  ## Tryb „mentor”
+      64 
+      65  Autor dawno nie pracował z aplikacjami mobilnymi. **Koryguj go
+          wprost**, gdy proponuje coś nieoptymalnego dla mobile/UX/Expo,
+          i dodawaj krótkie tipy (zapisuj trwałe w `TIPS.md`). Komunikacj
+          a po polsku.
+
+● Update(ClaudeWork\DECISIONS.md)
+  ⎿  Added 12 lines
+      22  ### D-005 ✅ Dokumentacja robocza po polsku
+      23  - **Dlaczego:** firma i rekruterzy polscy. README można rozważy
+          ć dwujęzyczne (wymóg: dobra komunikacja PL/EN).
+      24 
+      25 +### D-008 ✅ Jedna gałąź `master`, bez PR-ów                   
+      26 +- **Dlaczego:** brak środowisk i wersji, bo to prototyp na 2 h.
+         + Gałęzie i PR-y to narzut bez wartości. Historia commitów i tak
+         + pokazuje proces.                                              
+      27 +                                                               
+      28 +### D-009 ✅ Twardy limit debugowania: ~10 min lub 3 próby na p
+         +roblem                                                         
+      29 +- **Dlaczego:** budżet 2 h. Po limicie Claude przerywa i pyta: 
+         +dalej / obejście / wycinamy. Szczegóły w `CLAUDE.md`.          
+      30 +                                                               
+      31 +### D-010 ✅ Projektowanie wg WCAG 2.2 AA + zasad z `DESIGN.md`
+      32 +- **Dlaczego:** „smak i detale” to kryterium oceny, a dostępnoś
+         +ć jest jego częścią. Świadome odstępstwo: blokada orientacji pi
+         +onowej (prototyp).                                             
+      33 +                                                               
+      34 +### D-011 ✅ Research przed koncepcją                          
+      35 +- **Dlaczego:** pomysł na ekran ma wynikać z potrzeb kierowcy i
+         + strategii Autofixera, nie z intuicji. Wyniki w `RESEARCH.md`. 
+      36 +                                                               
+      37  ### D-006 🟡 Drawer: `@gorhom/bottom-sheet` vs własny na Reanim
+          ated + Gesture Handler
+      38  - **Za gorhom:** gotowe gesty, snap points, backdrop, dobrze pr
+          zetestowane; szybciej.
+      39  - **Za własnym:** pełna kontrola nad „feelingiem” sprężyny, a w
+           kodzie widać umiejętności.
+
+● Update(ClaudeWork\PLAN.md)
+  ⎿  Added 5 lines, removed 2 lines
+      10  - [ ] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 p
+          rzez Expo Go (`npx expo start` → `a`)
+      11  - [ ] Wyczyszczenie szablonu (usunięcie zakładek/ekranów demo)
+      12 
+      13 -## Etap 1: Koncepcja (≈15 min)                                 
+      14 -- [ ] Domknąć `CONCEPT.md`: ekran główny, przycisk, zawartość d
+         -rawera, kierunek wizualny                                      
+      13 +## Etap 1: Research i koncepcja (≈15 min)                      
+      14 +- [x] Research: Autofixer, konkurencja, potrzeby kierowcy → `RE
+         +SEARCH.md`                                                     
+      15 +- [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy 
+         +→ części + trudność naprawy)                                   
+      16 +- [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debug
+         +owania → `CLAUDE.md`                                           
+      17 +- [ ] Przepisać `CONCEPT.md` na podstawie researchu: ekran głów
+         +ny, przycisk, zawartość drawera, kierunek wizualny             
+      18  - [ ] Wybrać biblioteki (drawer, wykres, haptyka) → `DECISIONS.
+          md`
+      19  - [ ] Model danych: typy w `src/types`, przykładowe dane w `src
+          /data/*.json`
+      20 
+
+● Update(ClaudeWork\CONCEPT.md)
+  ⎿  Added 1 line, removed 1 line
+      1  # Koncepcja
+      2 
+      3 -> Status: **SZKIC / propozycja Claude**. To ma być Twoja wizja, 
+        -więc zmieniaj, wykreślaj i dopisuj. Otwarte pytania na dole.    
+      3 +> ⚠️ Status: **NIEAKTUALNE, do przepisania** na podstawie `RESEA
+        +RCH.md` (sekcja 5: analiza pomysłu autora i rekomendacja). Poniż
+        +ej pierwszy szkic, zostawiony dla historii.                     
+      4 
+      5  ## 1. Kontekst produktu (z oferty)
+      6 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Research jest gotowy, zasady dopisane do CLAUDE.md, wszystko wypchnięte na
+  master. Pełna analiza ze źródłami jest w ClaudeWork/RESEARCH.md, a tu
+  najważniejsze wnioski.
+
+  Do czego ma służyć ta aplikacja
+
+  Autofixer ma relację z klientem tylko w momencie zakupu. Sami założyciele
+  zapowiadają aplikację, „której funkcjonalności będą wykraczać poza e-commerce”
+  i która ma budować relację między zakupami. Ich główny problem to dopasowanie
+  części. Klient chce „dobrej ceny, szybkiej wysyłki i pewności”. Na stronie
+  mają czat AI „Adam” i weryfikację po VIN, ale nie mają aplikacji, garażu, 
+  przypomnień ani poradników.
+
+  Czego potrzebuje kierowca
+
+  - Kontekst w Polsce: średni wiek auta to 16 lat, czyli auta po gwarancji,
+    częste naprawy i duża wrażliwość na koszty.
+  - Potrzeby, od najważniejszej:
+    a. pewność, że część pasuje,
+    b. przejrzysty koszt (2/3 kierowców nie ufa warsztatom, choć to dane z USA),
+    c. zrozumienie, co się dzieje z autem,
+    d. pamiętanie o terminach,
+    e. decyzja: zrobić samemu czy jechać do warsztatu.
+  - Luka na rynku: AUTODOC CLUB ma przypomnienia, ale nie jest oparty na AI.
+    Aplikacje typu „AI mechanic” diagnozują, ale nie sprzedają części. Nikt nie 
+    łączy diagnozy AI, oceny trudności naprawy i konkretnej, pasującej części.
+
+  Twój pomysł
+
+  Jest bardzo dobry, bo trafia w strategię firmy. Ocena trudności naprawy to
+  Twój wyróżnik. Mam trzy korekty:
+  1. Zamiast pełnego czatu AI: pole „Opisz objaw” z gotowymi przyciskami 
+     objawów. Czat (klawiatura na Androidzie, przewijanie, bez backendu i tak
+     udawany) zjadłby 40 minut z 2 godzin. Przyciski są szybsze, bardziej
+     dostępne i nie mają bugów. Pełny czat trafi do README w sekcję „Co dalej”.
+  2. Jasna hierarchia ekranu: na górze odpowiedź „Czy auto jest OK?”, pod nią
+     lista rzeczy do zrobienia i jedna główna akcja.
+  3. Bezpieczeństwo przed sprzedażą. Przy hamulcach czy układzie kierowniczym
+     pokazujemy flagę „zalecamy warsztat” i pewność diagnozy AI. Oferta mówi
+     wprost: „gdzie liczy się trafność”.
+
+  Tanie dodatki z pazurem:
+  - karta decyzji „Zrób sam / Warsztat” (koszt, czas, trudność 1–5),
+  - odznaka „Pasuje do Twojego auta ✓”,
+  - prognoza kosztów („W ciągu 3 mies. czeka Cię ~850 zł”),
+  - kontekst sezonowy („Mróz, a akumulator ma 6 lat”).
+
+  Dodane zasady
+
+  - ClaudeWork/DESIGN.md: WCAG 2.2 AA przełożone na React Native (kontrast,
+    przyciski ≥ 48 dp, alternatywa dla każdego gestu, czytnik ekranu, „ogranicz
+    animacje”) oraz współczesny UX/UI (siatka 8 pt, kolory oznaczające stan,
+    haptyka, zasady dla AI).
+    - Jeden wniosek wpływa bezpośrednio na zadanie: drawer zamykany gestem musi 
+      mieć też przycisk „Zamknij”, zamykać się tapnięciem w tło i systemowym
+      „wstecz”. Bez tego łamie WCAG 2.5.7.
+  - Limit debugowania w CLAUDE.md: jeden problem może zająć maksymalnie około 10
+    minut albo 3 nieudane próby. Potem przerywam i pytam, pokazując, co już
+    wiem, 2–3 opcje i moją rekomendację. Dałem 10 minut zamiast 15–20, bo przy 2
+    godzinach 20 minut to 1/6 budżetu.
+  - DECISIONS.md: dopisane D-008 (jedna gałąź master), D-009 (limit
+    debugowania), D-010 (WCAG) i D-011 (research przed koncepcją).
+
+  Do decyzji przed napisaniem koncepcji
+
+  1. Czy przyjmujesz rekomendację z korektami: przyciski objawów zamiast czatu,
+     drawer z diagnozą i odznaka dopasowania?
+  2. Które dodatki bierzemy? Proponuję kartę decyzji, odznakę i prognozę
+     kosztów.
+  3. Interakcja zmieniająca stan ekranu: „Zrobione” na pozycji czy aktualizacja
+     przebiegu?
+  4. Styl: ciemny „kokpit” czy jasny i spokojny?
+
+  Po Twoich odpowiedziach przepiszę CONCEPT.md i ruszamy z kodem.
+
+  Źródła:
+  - Autofixer PL (https://pl.autofixer.com/)
+  - XYZ.pl: Autofixer ma 3 mln euro (https://xyz.pl/autofixer-ma-3-mln-euro-na-r
+    ozwoj-chcemy-byc-na-wszystkich-najwazniejszych-rynkach-w-europie/)
+  - Trustpilot Autofixer (https://ca.trustpilot.com/review/autofixer.com)
+  - Chip.pl: Allegro VIN
+    (https://www.chip.pl/2026/02/allegro-wyszukiwanie-czesci-po-numerze-vin)
+  - PAP: AUTODOC Marketplace
+    (https://www.pap.pl/mediaroom/debiut-autodoc-marketplace-w-polsce)
+  - AUTODOC CLUB (https://apps.apple.com/US/app/id1462874968)
+  - MechanicIQ (https://apps.apple.com/us/app/-/id6758075507)
+  - RepairValueAI (https://apps.apple.com/app/id6780002718)
+  - AAA 2016
+    (https://newsroom.aaa.com/2016/12/u-s-drivers-leery-auto-repair-shops/)
+  - Jerry (https://getjerry.com/studies/americans-united-in-confusion-distrust-o
+    ver-car-repair-costs)
+  - ConsumerAffairs (https://www.consumeraffairs.com/automotive/auto-mechanics-t
+    rust-issues.html)
+  - Otomoto: wiek aut
+    (https://www.otomoto.pl/news/carvertical-otomoto-raport-dane-wiek)
+  - Mubi: przebieg
+    (https://mubi.pl/poradniki/sredni-roczny-przebieg-w-polsce-w-europie/)
+  - Auto Świat: Motointegrator (https://www.auto-swiat.pl/porady/eksploatacja/mo
+    tointegratorpl-do-warsztatu-przez-internet/8q98swn)
+
+✻ Baked for 3m 26s · done 1:08 PM
+
+❯ nie patrz na czas i trudność - robimy to co trzeba i co będzie najlepsze.     
+  Przyjmuje rekomendację przycisku z objawami i rekomendacją części, tylko jak  
+  mamy decydować kiedy cos jest bezpieczne a kiedy nie - myślę że zawsze        
+  powinno być ostrzeżenie że jest to rekomendacja AI i nie jest wiążąca lub coś 
+  w tym stylu. 2. zgodnie z rekomendacjami. 3.Wątpie żeby komuś chciało się po  
+  wymianie części znowu wchodzić specjalnie do aplikacji i klikać że coś        
+  zrobił/skończył/wymienił - musisz myśleć jak użytkownik aplikacji a nie jak   
+  idealny świat tworzącego app. Tanie dodatki z pazurem akceptuje ale z         
+  poprzednim zastrzezeniem. Na Autofixerze jest już chat AI - Adam, czy chcemy  
+  go wplatać w tą funkcjonalność czy robimy coś swojego? Przypominam też, że w  
+  mailu jest zaznaczone aby były animacje 'ze smakiem' - nie robimy skaczących  
+  piłek na ekranie bo nasi klienci nie wchodzą tam dla rozrywki i dopaminy      
+  tylko po konkretną poradę / kupno częsci a rekomendacje odnośnie tego co      
+  można zrobić przy aucie - np ostatnia wymiana oleju ponad 10k km temu lub     
+  klocki hamulcowe, powinny być na drugim miejscu - focus na to co klient chce  
+  i jak mu to szybko dostarczyc bez przesytu. Jeśli chodzi o style to chciałbym 
+  uniknąc typowego dla claude stylu - mamy zrobić coś oryginalnego. Skupmy się  
+  obecnie na porządnym koncepcie a potem przejdziemy do myślenia nad stylami    
+  bo też mam tu dużo do określenia                                              
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Answered Claude's questions:
+  ⎿  · Asystent AI w aplikacji: Autofixer ma już na stronie czat „Adam” do 
+     doboru części. Czy aplikacja ma go użyć, czy budujemy coś swojego? → 
+     Wplatamy Adama (Recommended)
+     · Wejście „Co się dzieje z autem?”: chipy z najczęstszymi objawami są 
+     pewne. Czy dodajemy też działające pole tekstowe? → Pole tekstowe + chipy 
+     (Recommended)
+     · Interakcja zmieniająca stan ekranu zamiast „Zrobione”: przebieg jest 
+     szacowany z ostatniego odczytu i średniej, a aplikacja rzadko pyta „~184 
+     200 km, zgadza się? [Tak] [Popraw]”. Korekta przelicza listę i prognozę. 
+     Pasuje? → Tak, szacunek + rzadkie potwierdzenie (Recommended)
+
+● Updated plan
+  ⎿  /plan to preview  ⎿  Rejected Claude's plan:
+     ╭─────────────────────────────────────────────────────────────────────────╮
+     │ Plan: koncepcja produktu (CONCEPT.md v2)                                │
+     │                                                                         │
+     │ Context                                                                 │
+     │                                                                         │
+     │ Po researchu (ClaudeWork/RESEARCH.md) autor przyjął kierunek: objaw →   │
+     │ rekomendacja części + ocena naprawy, z poprawkami:                      │
+     │ - zawsze widoczne zastrzeżenie, że to niewiążąca rekomendacja AI,       │
+     │ - żadnego ręcznego odhaczania („nikt nie wróci do aplikacji, żeby       │
+     │   kliknąć, że wymienił”),                                               │
+     │ - na pierwszym planie to, po co klient przychodzi (porada / część), a   │
+     │   przypomnienia serwisowe dopiero na drugim, bez przesytu,              │
+     │ - animacje stonowane, funkcjonalne, bez „dopaminy”,                     │
+     │ - czas i trudność nie ograniczają zakresu (robimy to, co najlepsze),    │
+     │ - styl wizualny w osobnym kroku (autor ma własne wymagania, ma uniknąć  │
+     │   „typowego stylu Claude”).                                             │
+     │                                                                         │
+     │ Cel tego kroku: porządny, kompletny koncept zapisany w repo. Bez stylów │
+     │ i bez kodu.                                                             │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Koncept v2 (treść do ClaudeWork/CONCEPT.md)                             │
+     │                                                                         │
+     │ 1. Obietnica produktu                                                   │
+     │                                                                         │
+     │ „Powiedz, co się dzieje z autem. Powiemy, co to może być, ile kosztuje, │
+     │ czy dasz radę sam i jaka część pasuje.”                                 │
+     │ Niezależność = kierowca rozumie problem i sam decyduje: zrobić samemu   │
+     │ czy jechać do warsztatu, i z jaką częścią.                              │
+     │                                                                         │
+     │ 2. Zasady (wynikają z researchu i uwag autora)                          │
+     │                                                                         │
+     │ 1. Klient przychodzi z intencją. Ekran zaczyna się od pytania, nie od   │
+     │    dashboardu.                                                          │
+     │ 2. Zero obowiązków dla użytkownika. Stan auta aplikacja wnioskuje z     │
+     │    danych, które firma już ma, a nie z klikania.                        │
+     │ 3. AI pomaga, nie decyduje o bezpieczeństwie. Bezpieczeństwo wynika z   │
+     │    danych, nie z modelu (patrz pkt 6).                                  │
+     │ 4. Mniej, ale trafnie. Maks. 3 pozycje w sekcji drugorzędnej, reszta za │
+     │    „Pokaż wszystkie”.                                                   │
+     │ 5. Ruch tylko z funkcją: pokazuje, skąd coś przyszło i co się zmieniło. │
+     │    Bez odbić i efektów.                                                 │
+     │                                                                         │
+     │ 3. Ekran główny: hierarchia od góry                                     │
+     │                                                                         │
+     │ 1. Pasek auta (kompaktowy): Skoda Octavia III · 2.0 TDI · ~184 200 km,  │
+     │    a pod spodem „Części dopasowane po VIN ✓”. Informacja, nie akcja.    │
+     │ 2. GŁÓWNE: „Co się dzieje z autem?”                                     │
+     │    - Pole tekstowe: „Opisz objaw albo wpisz część” (np. „piszczy przy   │
+     │      hamowaniu”, „klocki”).                                             │
+     │    - Pod nim 4–5 chipów najczęstszych objawów, ułożonych sezonowo       │
+     │      (grudzień: „Trudno odpala na mrozie” jako pierwszy).               │
+     │    - Tap na chip lub wysłanie tekstu otwiera drawer z diagnozą.         │
+     │ 3. Stan zależny od danych: „Ostatnia diagnoza” pojawia się po           │
+     │    zamknięciu drawera („Piszczenie przy hamowaniu · klocki ATE · 189    │
+     │    zł”, „Wróć”). Odpowiada na realne zachowanie: diagnoza dziś, zakup   │
+     │    za 2 dni.                                                            │
+     │ 4. DRUGORZĘDNE: „Warto sprawdzić” z nagłówkiem prognozy „~850 zł w      │
+     │    ciągu 3 mies.”                                                       │
+     │    - Maks. 3 pozycje posortowane wg pilności, np. akumulator (6 lat +   │
+     │      mróz), olej (10 400 km od wymiany, zalecane co 15 000), przegląd   │
+     │      (za 34 dni).                                                       │
+     │    - Każda pozycja ma źródło wiedzy: „na podstawie zakupu filtra oleju  │
+     │      12.10.2026”, „odczyt z przeglądu (CEPiK)”. To uczciwość AI i       │
+     │      dowód, że aplikacja używa danych firmy.                            │
+     │    - Tap otwiera ten sam drawer w trybie „serwis planowy”.              │
+     │ 5. Interakcja zmieniająca stan, realistyczna: gdy szacowany przebieg    │
+     │    jest „stary”, pokazuje się dyskretny wiersz „Przebieg ~184 200 km.   │
+     │    Zgadza się?” z przyciskami [Tak] [Popraw]. Korekta przelicza         │
+     │    pilność, kolejność listy i prognozę (animowane przejście). Aplikacja │
+     │    pyta rzadko, a użytkownik niczego nie loguje.                        │
+     │                                                                         │
+     │ 4. Skąd aplikacja zna stan auta (bez odhaczania)                        │
+     │                                                                         │
+     │ ┌──────────────┬─────────────────────────────────────────────────┐      │
+     │ │     Dane     │           Źródło (w prototypie: JSON)           │      │
+     │ ├──────────────┼─────────────────────────────────────────────────┤      │
+     │ │ Auto,        │ Konto Autofixer / ostatnie zamówienie z         │      │
+     │ │ silnik, VIN  │ weryfikacją VIN                                 │      │
+     │ ├──────────────┼─────────────────────────────────────────────────┤      │
+     │ │ Ostatnie     │ Historia zamówień: kupiony filtr oleju 12.10    │      │
+     │ │ wymiany      │ oznacza założenie wymiany ~2 tyg. później       │      │
+     │ ├──────────────┼─────────────────────────────────────────────────┤      │
+     │ │              │ Ostatni odczyt (przegląd / CEPiK) + średni      │      │
+     │ │ Przebieg     │ miesięczny przebieg, czyli szacunek oznaczony   │      │
+     │ │              │ „~”                                             │      │
+     │ ├──────────────┼─────────────────────────────────────────────────┤      │
+     │ │ Terminy      │ Data przeglądu, OC (z danych auta)              │      │
+     │ ├──────────────┼─────────────────────────────────────────────────┤      │
+     │ │ Korekta      │ Jedno „Popraw”, tylko gdy aplikacja się myli    │      │
+     │ └──────────────┴─────────────────────────────────────────────────┘      │
+     │                                                                         │
+     │ 5. Drawer „Diagnoza” (spełnia wymogi zadania)                           │
+     │                                                                         │
+     │ Otwierany przyciskiem (chip / wyślij / pozycja listy), dwa snap pointy, │
+     │ zamykany gestem, przyciskiem „Zamknij”, tapnięciem w tło i „wstecz”.    │
+     │ Kolejność treści:                                                       │
+     │ 1. Nagłówek: objaw + stały znacznik „Rekomendacja AI · niewiążąca”.     │
+     │ 2. WYKRES: „Najbardziej prawdopodobne przyczyny”: poziome słupki z %    │
+     │    (np. klocki 70%, tarcze 20%, zacisk 10%). Słupki rosną przy wejściu. │
+     │    Tap na przyczynę zmienia sekcję części poniżej (haptyka selection).  │
+     │    To jest wizualizacja pewności AI, więc wykres ma znaczenie, a nie    │
+     │    służy za ozdobę.                                                     │
+     │ 3. OBRAZ: rekomendowana część: zdjęcie, marka, cena, „Pasuje do Twojego │
+     │    auta ✓”, CTA „Dodaj do koszyka” (w prototypie potwierdzenie bez      │
+     │    backendu).                                                           │
+     │ 4. Karta decyzji „Zrób sam vs Warsztat”: koszt części vs szacunek       │
+     │    warsztatu, czas, trudność 1–5 (kropki), potrzebne narzędzia.         │
+     │ 5. LOSOWY TEKST: „Wskazówka Adama”: inna przy każdym otwarciu (pula per │
+     │    kategoria, bez powtórki pod rząd). Losowość celowo tylko w           │
+     │    elemencie pomocniczym, bo losowa diagnoza zabiłaby zaufanie. Ten     │
+     │    argument warto pokazać w opisie decyzji.                             │
+     │ 6. Stopka: „Adam to asystent AI. Rekomendacje nie zastępują oceny       │
+     │    mechanika.”                                                          │
+     │                                                                         │
+     │ Tryb „serwis planowy” (z listy „Warto sprawdzić”) ma ten sam układ, ale │
+     │ zamiast przyczyn wykres zużycia (km od wymiany / interwał).             │
+     │                                                                         │
+     │ 6. Bezpieczeństwo: kto decyduje, co jest groźne?                        │
+     │                                                                         │
+     │ Nie AI. Model nie ocenia bezpieczeństwa w locie. Decydują trzy warstwy: │
+     │ 1. Zawsze: znacznik „Rekomendacja AI · niewiążąca” + stopka (prośba     │
+     │    autora).                                                             │
+     │ 2. Z danych katalogu (deterministycznie): kategoria części ma flagę     │
+     │    safetyCritical (hamulce, układ kierowniczy, zawieszenie, opony,      │
+     │    poduszki). Wtedy karta decyzji pokazuje „Element bezpieczeństwa:     │
+     │    jeśli nie masz doświadczenia, zleć montaż warsztatowi” i nie promuje │
+     │    „Zrób sam”.                                                          │
+     │ 3. Z definicji objawu (kuratorowane): pilność ok / wkrótce / nie jedź.  │
+     │    Np. „pedał hamulca wpada w podłogę” oznacza „Nie kontynuuj jazdy” na │
+     │    górze drawera, przed jakąkolwiek sprzedażą.                          │
+     │                                                                         │
+     │ W produkcji: flagi i pilności utrzymywane przez ludzi (katalog TecDoc + │
+     │ mechanik), a LLM tylko dobiera i tłumaczy. To odpowiedź na „gdzie       │
+     │ liczy się trafność” z oferty.                                           │
+     │                                                                         │
+     │ ▎ ✅ Potwierdzone przez autora: Adam (pkt 7), pole tekstowe + chipy     │
+     │ ▎ (pkt 8), szacunek przebiegu + rzadkie „Zgadza się?” (pkt 3.5).        │
+     │                                                                         │
+     │ 7. Adam: integracja zamiast własnej persony                             │
+     │                                                                         │
+     │ Rekomendacja: wplatamy Adama. To istniejący asystent AI Autofixera      │
+     │ („Nie masz pewności, jaką część wybrać?”). Aplikacja rozszerza jego     │
+     │ rolę z doradcy doboru części na doradcę kierowcy. Za tym przemawia:     │
+     │ - spójna marka i rozpoznawalność dla obecnych klientów,                 │
+     │ - pokazujemy, że budujemy na zasobach firmy, a nie obok nich.           │
+     │                                                                         │
+     │ Adam nie ma awatara-maskotki, tylko głos i podpis (bez infantylizacji). │
+     │                                                                         │
+     │ 8. Wejście tekstowe w prototypie                                        │
+     │                                                                         │
+     │ Pole tekstowe działa: lokalny dopasowywacz słów kluczowych              │
+     │ (symptoms.json → keywords). Wpisanie nazwy części trafia od razu do     │
+     │ części. Brak dopasowania daje uczciwą odpowiedź: „Nie jestem pewien.    │
+     │ Wybierz najbliższy objaw:” + chipy. Krótki stan „Adam analizuje…”       │
+     │ (skeleton ~600 ms) przygotowuje UI pod prawdziwe LLM. W README wprost:  │
+     │ odpowiedzi symulowane z JSON.                                           │
+     │                                                                         │
+     │ 9. Model danych (szkic, src/data + src/types)                           │
+     │                                                                         │
+     │ - vehicle.json: marka, model, silnik, rok, VIN (maskowany),             │
+     │   lastMileageReading {km, date, source}, avgMonthlyKm                   │
+     │ - maintenance.json: {id, name, intervalKm?, intervalMonths?, lastDone   │
+     │   {km?, date, source: 'order'|'inspection'|'user', ref}, partId}        │
+     │ - symptoms.json: {id, label, keywords[], urgency, season?, causes:      │
+     │   [{categoryId, probability, why}]}                                     │
+     │ - parts.json: {id, categoryId, name, brand, price, image, fitsVehicle,  │
+     │   diy {difficulty, minutes, tools[]}, workshopPrice}                    │
+     │ - categories.json: {id, name, plainName, safetyCritical}                │
+     │ - tips.json: {categoryId: string[]}                                     │
+     │                                                                         │
+     │ Logika w src/lib (czyste funkcje, bez JSX): estimateMileage,            │
+     │ maintenanceStatus, sortByUrgency, forecastCost, matchQuery,             │
+     │ pickTip(pool, lastId).                                                  │
+     │                                                                         │
+     │ 10. Haptyka i ruch (zasady, szczegóły w kroku stylów)                   │
+     │                                                                         │
+     │ - Haptyka: otwarcie drawera (light), snap / wybór przyczyny / chip      │
+     │   (selection), „Dodaj do koszyka” (success), „Nie jedź” (warning).      │
+     │ - Ruch:                                                                 │
+     │   - sprężyny mocno tłumione (bez przestrzelenia albo z minimalnym),     │
+     │     200–300 ms;                                                         │
+     │   - słupki i elementy drawera wchodzą z krótkim staggerem;              │
+     │   - zmiana kolejności listy płynna (layout animation);                  │
+     │   - nic nie odbija ani nie pulsuje w pętli.                             │
+     │                                                                         │
+     │ 11. Poza zakresem (README → „Co dalej”)                                 │
+     │                                                                         │
+     │ Prawdziwe LLM i tool use (Adam z dostępem do katalogu), czat            │
+     │ wieloturowy, zdjęcie lub dźwięk objawu, OBD2, wiele aut, prawdziwy      │
+     │ koszyk, push przed terminami, onboarding po VIN / tablicy               │
+     │ rejestracyjnej, telemetria (PostHog: czy diagnoza prowadzi do zakupu).  │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Pliki do zmiany po akceptacji                                           │
+     │                                                                         │
+     │ 1. ClaudeWork/CONCEPT.md: pełne przepisanie na treść powyżej (v2, stary │
+     │    szkic usunięty; historia jest w git).                                │
+     │ 2. ClaudeWork/DECISIONS.md:                                             │
+     │    - D-012: intencja na górze, serwis drugorzędny,                      │
+     │    - D-013: brak ręcznego logowania (wnioskowanie z zamówień i          │
+     │      przebiegu),                                                        │
+     │    - D-014: bezpieczeństwo z danych, nie z AI, plus stałe zastrzeżenie, │
+     │    - D-015: Adam,                                                       │
+     │    - D-016: losowość tylko w „Wskazówce”,                               │
+     │    - D-017: wejście tekstowe z symulowanym dopasowaniem.                │
+     │ 3. ClaudeWork/DESIGN.md: doprecyzować ruch (bez przestrzeleń i pętli,   │
+     │    „produkt użytkowy, nie rozrywka”).                                   │
+     │ 4. CLAUDE.md + PLAN.md: zdjąć cięcie zakresu „pod 2 h” (zostaje limit   │
+     │    debugowania 10 min / 3 próby). Zakres = najlepszy produkt.           │
+     │ 5. ClaudeWork/RESEARCH.md, sekcja 5: dopisać rezygnację z „Zrobione”.   │
+     │ 6. Pamięć: feedback „myśl jak realny użytkownik (żadnych obowiązków w   │
+     │    aplikacji)” i „animacje stonowane, styl ma nie być typowy dla        │
+     │    Claude”.                                                             │
+     │ 7. Commit + push na master.                                             │
+     │                                                                         │
+     │ Następny krok (osobno)                                                  │
+     │                                                                         │
+     │ Sesja o stylu wizualnym. Autor przychodzi z wymaganiami, a dopiero      │
+     │ potem theme.ts i kod.                                                   │
+     │                                                                         │
+     │ Weryfikacja                                                             │
+     │                                                                         │
+     │ - Koncept przeczytany przez autora. Każdy wymóg z maila zmapowany:      │
+     │   - ekran z logiką i stanem zależnym od danych → sekcje 3.3, 3.4, 3.5,  │
+     │   - przycisk + drawer → sekcja 5,                                       │
+     │   - losowy tekst / obraz / wykres → 5.5 / 5.3 / 5.2,                    │
+     │   - animacja i haptyka → sekcja 10.                                     │
+     │ - Każda decyzja produktowa ma uzasadnienie w RESEARCH.md lub w uwagach  │
+     │   autora.                                                               │
+     ╰─────────────────────────────────────────────────────────────────────────╯
+
+● Uruchamiam osobnego agenta do review z dwiema rolami: kierowca i właściciel
+  warsztatu.
+
+● Agent(Review concept as driver and mechanic)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Agent do review działa w tle i ocenia plan z dwóch perspektyw:
+  - typowego kierowcy, czyli auto ~14 lat i ~190 tys. km, bez zajawki
+    motoryzacyjnej, z obawą przed naciągnięciem;
+  - właściciela niezależnego warsztatu z 20-letnim doświadczeniem: jak klienci
+    naprawdę opisują objawy, gdzie mylą diagnozę i dobór części, jakie są
+    pułapki „zrób to sam” i czego warsztat by się bał po takiej aplikacji.
+
+  Dostał plan, research i treść zadania. Ma zwrócić uwagi pogrupowane na Musi /
+  Warto / Opcjonalnie. Nie podważa tego, co już ustaliłeś (Adam, pole tekstowe z
+  przyciskami objawów, szacowany przebieg, brak odhaczania napraw, stonowane
+  animacje), chyba że zobaczy poważny problem.
+
+  Kiedy skończy, wprowadzę uwagi do planu i pokażę Ci go do akceptacji.
+
+✻ Brewed for 2m 24s · done 1:24 PM
+
+● Agent "Review concept as driver and mechanic" finished · 1m 1s
+
+● Review dał konkretne, trafne uwagi. Wprowadzam je do planu.
+
+● Updated plan
+  ⎿  /plan to preview
+  ⎿  Rejected Claude's plan:
+     ╭─────────────────────────────────────────────────────────────────────────╮
+     │ Plan: koncepcja produktu (CONCEPT.md v2, po review)                     │
+     │                                                                         │
+     │ Context                                                                 │
+     │                                                                         │
+     │ Po researchu (ClaudeWork/RESEARCH.md) autor przyjął kierunek: objaw →   │
+     │ rekomendacja części + ocena naprawy, z poprawkami:                      │
+     │ - zawsze widoczne zastrzeżenie AI,                                      │
+     │ - żadnego ręcznego odhaczania,                                          │
+     │ - intencja klienta (porada / część) na pierwszym planie, a serwis       │
+     │   drugorzędny, bez przesytu,                                            │
+     │ - animacje stonowane,                                                   │
+     │ - czas i trudność nie ograniczają zakresu,                              │
+     │ - styl wizualny w osobnym kroku (ma nie być „typowy dla Claude”).       │
+     │                                                                         │
+     │ Potwierdzone w pytaniach: Adam, pole tekstowe + chipy, szacowany        │
+     │ przebieg + rzadkie „Zgadza się?”.                                       │
+     │                                                                         │
+     │ Koncept przeszedł review agenta w rolach kierowcy (auto ~14 lat) i      │
+     │ właściciela niezależnego warsztatu. Uwagi z kategorii „Musi” i „Warto”  │
+     │ są wpięte poniżej (oznaczone ⟵R).                                       │
+     │                                                                         │
+     │ Cel kroku: kompletny koncept zapisany w repo. Bez stylów i bez kodu.    │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Koncept v2 (treść do ClaudeWork/CONCEPT.md)                             │
+     │                                                                         │
+     │ 1. Obietnica                                                            │
+     │                                                                         │
+     │ „Powiedz, co się dzieje z autem. Pomożemy ustalić, co to może być, jak  │
+     │ to sprawdzić, ile kosztuje, czy dasz radę sam i jaka część na pewno     │
+     │ pasuje.”                                                                │
+     │ Niezależność = kierowca przychodzi do warsztatu przygotowany albo       │
+     │ naprawia sam, świadomie.                                                │
+     │                                                                         │
+     │ 2. Zasady                                                               │
+     │                                                                         │
+     │ 1. Klient przychodzi z intencją. Ekran zaczyna się od pytania, nie od   │
+     │    dashboardu.                                                          │
+     │ 2. Zero obowiązków. Stan auta jest wnioskowany z danych firmy.          │
+     │    Użytkownik tylko koryguje, gdy aplikacja się myli.                   │
+     │ 3. Dwie różne pewności, wyraźnie rozdzielone ⟵R: dopasowanie części =   │
+     │    pewne (VIN + katalog), diagnoza = przypuszczenie AI.                 │
+     │ 4. Sprzedawca, który diagnozuje, musi umieć powiedzieć „nic nie kupuj”  │
+     │    ⟵R. Najpierw sprawdzenie za 0 zł, a przy „nie jedź” brak koszyka.    │
+     │ 5. Mniej, ale trafnie. Maks. 3 pozycje w sekcji drugorzędnej.           │
+     │ 6. Ruch tylko z funkcją. Bez odbić, pulsowania i pętli.                 │
+     │                                                                         │
+     │ 3. Ekran główny: hierarchia od góry                                     │
+     │                                                                         │
+     │ 1. Pasek auta (kompaktowy): Skoda Octavia III · 2.0 TDI · ~184 200 km · │
+     │    „Dopasowanie po VIN ✓”.                                              │
+     │ 2. GŁÓWNE: „Co się dzieje z autem?”                                     │
+     │    - Pole „Opisz objaw albo wpisz część” + 4–5 chipów, ułożonych        │
+     │      sezonowo.                                                          │
+     │    - W grudniu pierwszy chip to „Trudno odpala na mrozie” (scenariusz   │
+     │      demo) ⟵R.                                                          │
+     │    - Chip „Świeci kontrolka” dopytuje o kolor. Czerwona                 │
+     │      deterministycznie daje pilność „nie jedź” ⟵R.                      │
+     │ 3. Stan zależny od danych: „Ostatnia diagnoza” pojawia się po           │
+     │    zamknięciu drawera i pozwala wrócić. Realne zachowanie: diagnoza     │
+     │    dziś, zakup za 2 dni.                                                │
+     │ 4. DRUGORZĘDNE: „Warto sprawdzić”                                       │
+     │    - Nagłówek: „Najbliższe 3 mies.: przegląd (obowiązkowy) · zalecane   │
+     │      ~300–600 zł”. Przedział i podział zamiast jednej strasznej sumy    │
+     │      ⟵R.                                                                │
+     │    - Maks. 3 pozycje wg pilności:                                       │
+     │      - akumulator (6 lat, mróz, start-stop),                            │
+     │      - olej (10 400 km od wymiany),                                     │
+     │      - rozrząd (184 tys. km, TDI) z wyraźnym „nie rób sam”, jako dowód, │
+     │        że aplikacja nie wypycha wszystkich do DIY ⟵R.                   │
+     │    - Każda pozycja ma źródło („na podstawie zakupu filtra oleju         │
+     │      12.10.2026”) + dyskretne „To się nie zgadza” (korekta              │
+     │      wnioskowania, nie logowanie) ⟵R.                                   │
+     │ 5. Interakcja zmieniająca stan: gdy szacunek jest „stary”, pojawia się  │
+     │    wiersz „Przebieg ~184 200 km. Zgadza się?” [Tak] [Popraw]. Korekta   │
+     │    przelicza pilność, kolejność i prognozę (płynne przejście).          │
+     │                                                                         │
+     │ 4. Skąd aplikacja zna stan auta                                         │
+     │                                                                         │
+     │ ┌───────────────┬────────────────────────────────────────────────┐      │
+     │ │     Dane      │            Źródło (prototyp: JSON)             │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Auto, silnik, │ Konto / zamówienie z weryfikacją VIN           │      │
+     │ │  VIN          │                                                │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Ostatnie      │ Historia zamówień (założenie, korygowalne)     │      │
+     │ │ wymiany       │                                                │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Przebieg      │ Odczyt z przeglądu (historia pojazdu / CEPiK)  │      │
+     │ │               │ + średni przebieg, oznaczony „~”               │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Termin        │ Data ostatniego przeglądu + 1 rok              │      │
+     │ │ przeglądu     │                                                │      │
+     │ └───────────────┴────────────────────────────────────────────────┘      │
+     │                                                                         │
+     │ OC usunięte, bo firma nie ma tych danych ⟵R.                            │
+     │                                                                         │
+     │ 5. Drawer „Diagnoza” (spełnia wymogi zadania)                           │
+     │                                                                         │
+     │ Otwierany chipem, wysłaniem tekstu albo pozycją listy. Dwa snap pointy. │
+     │ Zamykany gestem, przyciskiem „Zamknij”, tapnięciem w tło i „wstecz”.    │
+     │ 1. Nagłówek: objaw + znacznik „Diagnoza AI · przypuszczenie,            │
+     │    niewiążąca” (styl „niepewny”) ⟵R.                                    │
+     │ 2. Pilność. Przy „nie jedź” baner na górze, brak koszyka, w zamian      │
+     │    „Znajdź warsztat / pomoc drogowa” ⟵R.                                │
+     │ 3. WYKRES: „Możliwe przyczyny”: poziome słupki z %.                     │
+     │    - Pod nimi jedno pytanie doprecyzowujące z 2 chipami (np.            │
+     │      „Rozrusznik kręci żwawo?” Tak / Nie). Odpowiedź przelicza słupki z │
+     │      animacją (haptyka selection) ⟵R. To uczciwa pewność AI i główna    │
+     │      interakcja drawera.                                                │
+     │    - Tap na przyczynę zmienia sekcje poniżej.                           │
+     │ 4. „Sprawdź najpierw (0 zł)”: 1–2 kroki weryfikacji przed zakupem (np.  │
+     │    „napięcie akumulatora rano < 12,2 V → akumulator”) ⟵R.               │
+     │ 5. OBRAZ: część: 2–3 warianty (ekonomiczna / polecana / premium),       │
+     │    zdjęcie, marka, cena, numer OE.                                      │
+     │    - Znacznik „Dopasowanie: pewne (VIN) ✓” w stylu „pewny”, wizualnie   │
+     │      innym niż diagnoza ⟵R.                                             │
+     │    - Dopiski kontekstowe, np. „wymieniaj na całą oś”, „start-stop:      │
+     │      tylko AGM/EFB”.                                                    │
+     │ 6. Karta decyzji „Zrób sam vs Warsztat”:                                │
+     │    - koszt części vs widełki warsztatu „350–500 zł, bez diagnozy i      │
+     │      dodatkowych prac” ⟵R,                                              │
+     │    - czas, trudność 1–5, narzędzia,                                     │
+     │    - „Pułapki” (np. świeca żarowa może urwać się w głowicy: naprawa     │
+     │      ~1500 zł, akumulator wymaga rejestracji w sterowniku) ⟵R,          │
+     │    - uczciwa uwaga: „Część od klienta: część warsztatów nie daje        │
+     │      gwarancji na montaż” ⟵R.                                           │
+     │ 7. LOSOWY TEKST: „Wskazówka Adama”: inna przy każdym otwarciu, z puli   │
+     │    per kategoria, bez powtórki. Losowość celowo tylko w elemencie       │
+     │    pomocniczym, bo losowa diagnoza zabiłaby zaufanie.                   │
+     │ 8. Akcje: „Pokaż mechanikowi” (systemowe Share: objaw, odpowiedzi, VIN, │
+     │    numer OE, część) ⟵R + „Dodaj do koszyka” (potwierdzenie bez          │
+     │    backendu).                                                           │
+     │ 9. Stopka: „Adam to asystent AI. Rekomendacje nie zastępują oceny       │
+     │    mechanika.”                                                          │
+     │                                                                         │
+     │ Tryb „serwis planowy” (z „Warto sprawdzić”) ma ten sam szkielet. Wykres │
+     │ pokazuje zużycie (km od wymiany / interwał) zamiast przyczyn.           │
+     │                                                                         │
+     │ 6. Bezpieczeństwo: kto decyduje? Nie AI.                                │
+     │                                                                         │
+     │ 1. Zawsze: znacznik diagnozy AI + stopka.                               │
+     │ 2. Pilność z definicji objawu (kuratorowana): ok / wkrótce / nie jedź   │
+     │    (np. czerwona kontrolka, pedał hamulca wpada w podłogę).             │
+     │ 3. Na poziomie konkretnej naprawy, nie całej kategorii ⟵R:              │
+     │    - workshopRecommended (rozrząd, elektryczny hamulec postojowy),      │
+     │    - pitfalls[] (pułapki),                                              │
+     │    - safetyNote (np. momenty dokręcania i docieranie klocków).          │
+     │                                                                         │
+     │    Klocki zostają realnym DIY, a rozrząd uczciwym „nie rób sam”.        │
+     │                                                                         │
+     │ W produkcji te pola utrzymują ludzie (katalog + mechanicy). LLM         │
+     │ dobiera, dopytuje i tłumaczy. To odpowiedź na „gdzie liczy się          │
+     │ trafność” z oferty.                                                     │
+     │                                                                         │
+     │ 7. Adam                                                                 │
+     │                                                                         │
+     │ Wplatamy istniejącego asystenta Autofixera. Aplikacja rozszerza jego    │
+     │ rolę z doradcy doboru części na doradcę kierowcy. Bez maskotki: tylko   │
+     │ głos i podpis.                                                          │
+     │                                                                         │
+     │ 8. Wejście tekstowe (prototyp)                                          │
+     │                                                                         │
+     │ - Lokalne dopasowanie słów kluczowych (symptoms.json → keywords). Nazwa │
+     │   części prowadzi do części.                                            │
+     │ - Brak dopasowania: „Nie jestem pewien. Wybierz najbliższy objaw” +     │
+     │   chipy.                                                                │
+     │ - Stan „Adam analizuje…” (skeleton ~600 ms).                            │
+     │ - README wprost: odpowiedzi symulowane z JSON.                          │
+     │                                                                         │
+     │ 9. Model danych (src/data + src/types)                                  │
+     │                                                                         │
+     │ - vehicle.json: marka, model, silnik, rok, VIN (maskowany), startStop,  │
+     │   lastMileageReading {km, date, source}, avgMonthlyKm,                  │
+     │   lastInspectionDate                                                    │
+     │ - maintenance.json: {id, name, intervalKm?, intervalMonths?, lastDone   │
+     │   {km?, date, source, ref}, repairId}                                   │
+     │ - symptoms.json: {id, label, keywords[], urgency, season?, followUp?    │
+     │   {question, options[{label, weights}]}, causes[{repairId, probability, │
+     │   verifySteps[]}]}                                                      │
+     │ - repairs.json: {id, name, plainName, partIds[], diy {difficulty,       │
+     │   minutes, tools[]}, workshopPriceRange [min,max], workshopRecommended, │
+     │   pitfalls[], safetyNote?, notes[]}                                     │
+     │ - parts.json: {id, name, brand, tier, price, oeNumber, image}           │
+     │ - tips.json: {repairId|category: string[]}                              │
+     │                                                                         │
+     │ Logika w src/lib (czyste funkcje):                                      │
+     │ - estimateMileage, maintenanceStatus, sortByUrgency, forecast           │
+     │   (obowiązkowe/zalecane, przedział),                                    │
+     │ - matchQuery, applyFollowUp (przeliczenie prawdopodobieństw), pickTip,  │
+     │   buildShareSummary.                                                    │
+     │                                                                         │
+     │ 10. Haptyka i ruch (zasady; szczegóły w kroku stylów)                   │
+     │                                                                         │
+     │ - Haptyka:                                                              │
+     │   - otwarcie drawera: light,                                            │
+     │   - chip / odpowiedź na pytanie / wybór przyczyny / snap: selection,    │
+     │   - „Dodaj do koszyka”: success,                                        │
+     │   - „nie jedź”: warning.                                                │
+     │ - Ruch:                                                                 │
+     │   - sprężyny mocno tłumione, 200–300 ms,                                │
+     │   - krótki stagger wejścia elementów,                                   │
+     │   - słupki płynnie przeliczane po odpowiedzi,                           │
+     │   - zmiana kolejności listy przez layout animation,                     │
+     │   - żadnych pętli ani odbić.                                            │
+     │                                                                         │
+     │ 11. Poza zakresem (README → „Co dalej”)                                 │
+     │                                                                         │
+     │ Prawdziwe LLM z tool use (Adam + katalog + VIN), czat wieloturowy,      │
+     │ zdjęcie lub dźwięk objawu, OBD2, wiele aut, koszyk, push przed          │
+     │ terminami, onboarding po VIN / tablicy rejestracyjnej, telemetria       │
+     │ (PostHog: diagnoza → sprawdzenie → zakup / „pokaż mechanikowi”), mapa   │
+     │ warsztatów.                                                             │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Pliki do zmiany po akceptacji                                           │
+     │                                                                         │
+     │ 1. ClaudeWork/CONCEPT.md: przepisanie na treść powyżej (stary szkic     │
+     │    zostaje w historii git).                                             │
+     │ 2. ClaudeWork/DECISIONS.md:                                             │
+     │    - D-012: intencja na górze,                                          │
+     │    - D-013: brak ręcznego logowania, wnioskowanie + korekta,            │
+     │    - D-014: bezpieczeństwo z danych na poziomie naprawy,                │
+     │    - D-015: Adam,                                                       │
+     │    - D-016: losowość tylko we „Wskazówce”,                              │
+     │    - D-017: pole tekstowe z symulowanym dopasowaniem,                   │
+     │    - D-018: rozdzielenie pewności dopasowania i diagnozy,               │
+     │    - D-019: „nic nie kupuj” / brak koszyka przy „nie jedź”.             │
+     │ 3. ClaudeWork/RESEARCH.md: dopisać sekcję 6 „Review: kierowca +         │
+     │    warsztat” (najważniejsze wnioski i co przyjęto) oraz rezygnację z    │
+     │    „Zrobione”.                                                          │
+     │ 4. ClaudeWork/DESIGN.md: ruch stonowany („produkt użytkowy, nie         │
+     │    rozrywka”), dwa style znaczników pewności.                           │
+     │ 5. CLAUDE.md + PLAN.md: zakres = najlepszy produkt (decyzja autora),    │
+     │    limit debugowania 10 min / 3 próby zostaje.                          │
+     │ 6. Pamięć: feedback „myśl jak realny użytkownik, zero obowiązków w      │
+     │    aplikacji”, „animacje stonowane, styl nietypowy dla Claude”, „nie    │
+     │    tnij zakresu pod czas”.                                              │
+     │ 7. Commit + push na master.                                             │
+     │                                                                         │
+     │ Następny krok (osobno)                                                  │
+     │                                                                         │
+     │ Sesja o stylu wizualnym z wymaganiami autora, potem theme.ts i kod.     │
+     │                                                                         │
+     │ Weryfikacja                                                             │
+     │                                                                         │
+     │ Mapowanie wymogów z maila:                                              │
+     │ - ekran z logiką i stanem zależnym od danych → 3.3, 3.4, 3.5,           │
+     │ - przycisk + drawer → 5,                                                │
+     │ - losowy tekst / obraz / wykres → 5.7 / 5.5 / 5.3,                      │
+     │ - animacja i haptyka → 10.                                              │
+     │                                                                         │
+     │ Każda decyzja ma uzasadnienie w RESEARCH.md, w review albo w uwagach    │
+     │ autora. Autor czyta CONCEPT.md przed sesją stylów.                      │
+     ╰─────────────────────────────────────────────────────────────────────────╯
+
+● Odpowiedzi na Twoje pytania dopiszę do planu. Najpierw uruchamiam drugie
+  review, nastawione na wyróżnienie się, żeby szło równolegle.
+
+● Agent(Review plan for differentiation)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Teraz aktualizuję plan o Twoje uwagi (znacznik VIN, szacunek oszczędności).
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Answered Claude's questions:
+  ⎿  · Auto w pasku i w danych demo. Skodę Octavię wybrałem, bo to jedno z 
+     najpopularniejszych aut w Polsce (nowe i używane), a diesel daje mocny 
+     zimowy scenariusz (świece żarowe, akumulator ze start-stop, rozrząd na 
+     pasku). Jakie auto bierzemy? → Znajdź samochód który będzie w top 50% 
+     najczęstszych wyborów i można będzie dołączyć do niego konkretny scenariusz
+     do zaprezentowania rekruterowi - skode octavie będzie miał każdy w tej 
+     rekrutacji a my się wyrózniamy
+
+● Agent "Review plan for differentiation" finished · 1m 6s
+
+● Drugie review jest gotowe i wyszło mocne. Teraz sprawdzam rynek pod kątem
+  wyboru auta: popularne, ale nie oczywiste, z konkretnym scenariuszem do demo. 
+  · summary
+
+● Web Search("najpopularniejsze samochody używane w Polsce 2026 ranking modele
+            import rejestracje")
+  ⎿  Did 1 search in 8s
+
+● Web Search("Toyota hybryda zimą nie zapala się READY akumulator 12V
+            rozładowany Auris Corolla")
+  ⎿  Did 1 search in 7s
+
+● Web Search("Toyota hybrid battery cooling fan filter clogged P0A80 Auris
+            Corolla cleaning")
+  ⎿  Did 1 search in 5s
+
+● Answered Claude's questions:
+  ⎿  · Auto demo, które jest w górnych 50% popularności, ale nie jest oczywistym
+     wyborem i ma konkretny scenariusz na nagranie. Które bierzemy? → Toyota 
+     Auris II 1.8 Hybrid, 2015 (Recommended)
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Wprowadziłem do planu Twoje uwagi i oba review. Odpowiedzi na Twoje pytania:
+
+  - Znacznik VIN w pasku: usunięty. Na górze nic nie wnosił, a słowo „VIN” wielu
+    kierowców nie rozumie. Pewność dopasowania zostaje tylko przy części:
+    „Pasuje do Twojego auta ✓”, a po tapnięciu wyjaśnienie, że sprawdzono to po
+    VIN.
+  - „Ile zaoszczędzisz”: masz rację, pomijamy. Pokazujemy tylko fakty: cenę
+    części, czas, narzędzia i trudność. Robocizna w warsztacie jest pokazana
+    jako jawny wzór: 0,5 h normy × 150–250 zł/h. Normowane czasy napraw to
+    realne dane katalogowe, więc wzór da się sprawdzić, a nie jest szacunkiem z
+    powietrza.
+  - Auto: Toyota Auris II Hybrid. Scenariusz „Nie zapala się READY” prowadzi do
+    małego akumulatora 12 V. Pokazuje całe spektrum: sprawdź za 0 zł, wymień sam
+    (AGM) albo „nigdy sam”, bo układ wysokiego napięcia.
+
+  Najważniejsze z drugiego review (wyróżnienie na tle kandydatów):
+  - Teza na start README: „sprzedawca, który diagnozuje, musi umieć powiedzieć
+    «nic nie kupuj»”.
+  - Drawer w dwóch etapach. Na pierwszym poziomie tylko diagnoza i „Sprawdź
+    najpierw”, bez sprzedaży. Części pojawiają się dopiero na drugim.
+  - Pytanie doprecyzowujące przelicza słupki prawdopodobieństwa. To moment
+    „aha”, który trzymamy najdłużej na nagraniu.
+  - Ewaluacje i testy zasad bezpieczeństwa. Oferta wprost o nich mówi, a nikt z
+    kandydatów ich nie odda.
+  - Typy danych opisane jako kontrakt dla przyszłego LLM.
+  - Gotowy scenariusz nagrania ~50 s.
+
+  ⚠️ Jedna rzecz, którą sygnalizuję uczciwie: obaj recenzenci niezależnie
+  wskazali, że mail mówi „max 2 h, lepiej mniej, a dopracowane”. Szanuję Twoją
+  decyzję, żeby nie ciąć zakresu. W planie jest więc tylko jedno: README poda
+  realny czas pracy i jedno zdanie, dlaczego świadomie go przekroczyliśmy.
+  Rekruter zobaczy wtedy świadomą decyzję, a nie zignorowany brief.
+
+  Źródła do wyboru auta:
+  - Auto Świat: import używanych 2026
+    (https://www.auto-swiat.pl/wiadomosci/aktualnosci/jakie-uzywane-samochody-sc
+    iagamy-do-polski-osmy-miesiac-spadku-importu/neegbdk)
+  - Autocentrum: Corolla E21, najpopularniejsza hybryda
+    (https://www.autocentrum.pl/publikacje/zakup-i-sprzedaz/toyota-corolla-e21-2
+    019-usterki-co-moze-sie-zepsuc-w-najpopularniejszej-hybrydzie/)
+  - Auto Świat: rozładowany 12 V w hybrydzie Toyoty
+    (https://www.auto-swiat.pl/porady/eksploatacja/rozladowany-akumulator-12-v-w
+    -hybrydzie-toyoty-jak-uruchomic-samochod/pw3ffr8)
+  - Autocentrum: mała bateria unieruchamia hybrydę
+    (https://www.autocentrum.pl/newsy/wielu-kierowcow-hybryd-o-tym-nie-wie-jedna
+    -mala-bateria-moze-unieruchomic-auto/)
+  - Toyota UK: Auris 12 V (https://mag.toyota.co.uk/toyota-auris-owners-12-volt-
+    flat-batteries/comment-page-20/)
+  - VehicleServicePros: Toyota HV cooling filter (https://vehicleservicepros.com
+    /tsbs/article/53094735/replace-toyota-hv-cooling-filter)  ⎿  Rejected Claude's plan:
+     ╭─────────────────────────────────────────────────────────────────────────╮
+     │ Plan: koncepcja produktu (CONCEPT.md v2, po 2 review)                   │
+     │                                                                         │
+     │ Context                                                                 │
+     │                                                                         │
+     │ Po researchu (ClaudeWork/RESEARCH.md) autor przyjął kierunek: objaw →   │
+     │ rekomendacja części + ocena naprawy.                                    │
+     │                                                                         │
+     │ Ustalenia autora:                                                       │
+     │ - stałe zastrzeżenie AI,                                                │
+     │ - zero ręcznego odhaczania,                                             │
+     │ - intencja klienta na pierwszym planie, serwis drugorzędny, bez         │
+     │   przesytu,                                                             │
+     │ - animacje stonowane,                                                   │
+     │ - zakres bez cięć pod czas,                                             │
+     │ - styl wizualny osobno (ma nie być „typowy dla Claude”),                │
+     │ - bez liczby „ile zaoszczędzisz”,                                       │
+     │ - bez znacznika VIN w pasku,                                            │
+     │ - Adam, pole tekstowe + chipy, szacowany przebieg,                      │
+     │ - auto demo: Toyota Auris II 1.8 Hybrid (2015).                         │
+     │                                                                         │
+     │ Review:                                                                 │
+     │ 1. kierowca + właściciel warsztatu (realizm, zaufanie, bezpieczeństwo), │
+     │    uwagi oznaczone ⟵R1,                                                 │
+     │ 2. Head of Product Autofixera (wyróżnienie na tle kandydatów), uwagi    │
+     │    oznaczone ⟵R2.                                                       │
+     │                                                                         │
+     │ Cel kroku: kompletny koncept w repo. Bez stylów i bez kodu.             │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Koncept v2 (treść do ClaudeWork/CONCEPT.md)                             │
+     │                                                                         │
+     │ 0. Teza (pierwsze zdania README) ⟵R2                                    │
+     │                                                                         │
+     │ ▎ Sprzedawca części, który diagnozuje, musi umieć powiedzieć „nic nie   │
+     │ ▎ kupuj”. Ten ekran oddziela to, czego Autofixer jest pewien (część     │
+     │ ▎ pasuje do Twojego auta), od tego, co AI podejrzewa (co się zepsuło),  │
+     │ ▎ i pomaga to sprawdzić, zanim wydasz pieniądze.                        │
+     │                                                                         │
+     │ 1. Obietnica                                                            │
+     │                                                                         │
+     │ „Powiedz, co się dzieje z autem. Pomożemy ustalić, co to może być, jak  │
+     │ to sprawdzić, ile kosztuje, czy dasz radę sam i jaka część na pewno     │
+     │ pasuje.”                                                                │
+     │                                                                         │
+     │ 2. Zasady                                                               │
+     │                                                                         │
+     │ 1. Intencja pierwsza. Ekran zaczyna się od pytania, nie od dashboardu.  │
+     │ 2. Zero obowiązków. Stan auta jest wnioskowany z danych firmy.          │
+     │    Użytkownik tylko koryguje błędy.                                     │
+     │ 3. Dwie pewności, rozróżnione formą, nie tylko etykietą ⟵R1 ⟵R2.        │
+     │    Przypuszczenie ma „szkicowy” język wizualny (np. przerywana linia),  │
+     │    pewność pełny. Konkretna forma powstanie w kroku stylów.             │
+     │ 4. „Nic nie kupuj” jest poprawną odpowiedzią. Najpierw sprawdzenie za 0 │
+     │    zł. Przy „nie jedź” nie ma koszyka ⟵R1.                              │
+     │ 5. AI pokazuje przesłanki. Każda przyczyna ma linię „dlaczego tak       │
+     │    sądzę” z danych użytkownika ⟵R2.                                     │
+     │ 6. Mniej, ale trafnie. Ruch tylko z funkcją. Bez odbić, pętli i         │
+     │    konfetti.                                                            │
+     │                                                                         │
+     │ 3. Auto demo i dlaczego                                                 │
+     │                                                                         │
+     │ Toyota Auris II 1.8 Hybrid, 2015, ~168 400 km, krótkie trasy miejskie.  │
+     │ - Toyota to czołowa marka w PL, a Corolla/Auris to najpopularniejsze    │
+     │   hybrydy. Auto jest typowe, ale nie oczywiste dla rekrutera.           │
+     │ - Hybrydy masowo wchodzą w wiek pogwarancyjny, czyli w wiek części      │
+     │   zamiennych. Produkt jest na to gotowy.                                │
+     │ - Scenariusz zimowy, który zna wielu kierowców hybryd, a mało kto       │
+     │   rozumie: „Nie zapala się READY”. Winny jest zwykle mały akumulator 12 │
+     │   V, a nie bateria hybrydowa.                                           │
+     │ - Daje pełne spektrum odpowiedzi:                                       │
+     │   - 0 zł (naładuj / odpal z kabli),                                     │
+     │   - zrób sam (akumulator AGM),                                          │
+     │   - nigdy sam (układ wysokiego napięcia).                               │
+     │                                                                         │
+     │ 4. Ekran główny: hierarchia od góry                                     │
+     │                                                                         │
+     │ 1. Pasek auta: Toyota Auris Hybrid · 2015 · ~168 400 km. Bez znacznika  │
+     │    VIN.                                                                 │
+     │ 2. GŁÓWNE: „Co się dzieje z autem?” Pole „Opisz objaw albo wpisz część” │
+     │    + chipy ułożone sezonowo (grudzień):                                 │
+     │    - „Nie zapala się READY” (scenariusz demo),                          │
+     │    - „Parują szyby” (filtr kabinowy albo… wyłącz recyrkulację: przykład │
+     │      „nic nie kupuj”),                                                  │
+     │    - „Zgrzyt przy hamowaniu” (korodujące tarcze: hybryda mało hamuje    │
+     │      tarczami, a zimą jest sól),                                        │
+     │    - „Świeci kontrolka”: dopytuje o kolor. Czerwona (np. „Check hybrid  │
+     │      system”) deterministycznie daje „nie jedź” ⟵R1.                    │
+     │ 3. Stan zależny od danych: karta „Ostatnia diagnoza” po zamknięciu      │
+     │    drawera („Wróć”). Opcjonalne, jednorazowe „Okazało się, że to        │
+     │    akumulator? [Tak] [Coś innego]”. To korekta, nie logowanie, i źródło │
+     │    etykiet trafności ⟵R2.                                               │
+     │ 4. DRUGORZĘDNE: „Warto sprawdzić”                                       │
+     │    - Nagłówek: „Najbliższe 3 mies.: przegląd (obowiązkowy) · zalecane   │
+     │      ~X–Y zł”. Przedział z podziałem ⟵R1.                               │
+     │    - Maks. 3 pozycje:                                                   │
+     │      - akumulator 12 V (11 lat, mróz; źródło: „brak zakupu akumulatora  │
+     │        w historii zamówień: prawdopodobnie oryginał”),                  │
+     │      - filtr wentylatora baterii hybrydowej (sprawdź / wyczyść, ~0 zł), │
+     │      - tylne tarcze (korozja w hybrydach).                              │
+     │    - „Pokaż wszystkie” zawiera m.in. olej.                              │
+     │    - Każda pozycja ma źródło + dyskretne „To się nie zgadza” ⟵R1.       │
+     │ 5. Interakcja zmieniająca stan: „Przebieg ~168 400 km. Zgadza się?”     │
+     │    [Tak] [Popraw]. Korekta przelicza pilność, kolejność i prognozę.     │
+     │                                                                         │
+     │ 5. Skąd aplikacja zna stan auta                                         │
+     │                                                                         │
+     │ ┌───────────────┬────────────────────────────────────────────────┐      │
+     │ │     Dane      │            Źródło (prototyp: JSON)             │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Auto, silnik, │ Konto / zamówienie z weryfikacją VIN           │      │
+     │ │  VIN          │                                                │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Ostatnie      │ Historia zamówień (założenie, korygowalne)     │      │
+     │ │ wymiany       │                                                │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Przebieg      │ Odczyt z przeglądu (historia pojazdu) + średni │      │
+     │ │               │  przebieg, oznaczony „~”                       │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Przegląd      │ Data ostatniego przeglądu + 1 rok              │      │
+     │ ├───────────────┼────────────────────────────────────────────────┤      │
+     │ │ Kontekst      │ Miesiąc / temperatura (w prototypie stała      │      │
+     │ │               │ „grudzień, −8°C”)                              │      │
+     │ └───────────────┴────────────────────────────────────────────────┘      │
+     │                                                                         │
+     │ 6. Drawer „Diagnoza”: dwa snapy = stopniowe odsłanianie ⟵R2             │
+     │                                                                         │
+     │ Otwierany chipem, tekstem albo pozycją listy. Zamykany gestem,          │
+     │ przyciskiem „Zamknij”, tapnięciem w tło i „wstecz”.                     │
+     │                                                                         │
+     │ Snap 1: „Co to może być i jak sprawdzić” (bez sprzedaży)                │
+     │ 1. Objaw + znacznik „Diagnoza AI · przypuszczenie, niewiążąca”.         │
+     │ 2. Baner pilności, jeśli dotyczy (nie jedź: brak koszyka, zamiast niego │
+     │    „Znajdź warsztat / pomoc drogowa”).                                  │
+     │ 3. WYKRES: „Możliwe przyczyny”: słupki z % + linia „dlaczego” przy      │
+     │    każdej, np.:                                                         │
+     │    - akumulator 12 V 60%: „oryginał z 2015 · −8°C · krótkie trasy”,     │
+     │    - klemy / pobór prądu 25%,                                           │
+     │    - układ hybrydowy 15%.                                               │
+     │ 4. Pytanie doprecyzowujące: „Czy na desce świeci czerwony trójkąt       │
+     │    (Check hybrid system)?”                                              │
+     │    - Nie: słupki przeliczają się płynnie (akumulator ~85%).             │
+     │    - Tak: pilność zmienia się na „nie jedź / nie naprawiaj sam”.        │
+     │                                                                         │
+     │    Haptyka selection. To kluczowy moment „aha” ⟵R1 ⟵R2.                 │
+     │ 5. „Sprawdź najpierw (0 zł)”: naładuj prostownikiem albo odpal z kabli  │
+     │    przez punkt rozruchowy pod maską; napięcie rano < 12,2 V oznacza, że │
+     │    akumulator jest do wymiany.                                          │
+     │                                                                         │
+     │ Snap 2: „Jeśli trzeba wymienić”                                         │
+     │                                                                         │
+     │ 6. OBRAZ: część: 2–3 warianty (ekonomiczna / polecana / premium)        │
+     │    akumulatora AGM, zdjęcie, marka, cena, numer OE.                     │
+     │    - Znacznik „Pasuje do Twojego auta ✓” w stylu „pewnym”. Tap rozwija: │
+     │      „sprawdzone po numerze VIN w katalogu producenta”.                 │
+     │    - Dopisek: „tylko AGM: akumulator stoi w bagażniku i wymaga          │
+     │      odpowietrzenia”.                                                   │
+     │ 7. Karta decyzji „Zrób sam / Warsztat” (bez „zaoszczędzisz”):           │
+     │    - Zrób sam: cena części + ~30 min + klucz 10 mm + trudność 2/5.      │
+     │    - Warsztat: część + robocizna jako jawny wzór „0,5 h normy × 150–250 │
+     │      zł/h ≈ 75–125 zł, orientacyjnie, bez diagnozy” ⟵R1 ⟵R2.            │
+     │    - Pułapki: „nie odłączaj w trybie READY”, „nie dotykaj               │
+     │      pomarańczowych przewodów: wysokie napięcie”, „po odłączeniu: reset │
+     │      szyb automatycznych” ⟵R1.                                          │
+     │    - Uwaga: część warsztatów nie daje gwarancji na montaż części        │
+     │      klienta ⟵R1.                                                       │
+     │ 8. LOSOWY TEKST: „Wskazówka Adama”: inna przy każdym otwarciu, z puli   │
+     │    per naprawa. Losowość celowo tylko tutaj, bo losowa diagnoza         │
+     │    zabiłaby zaufanie.                                                   │
+     │ 9. Akcje: „Pokaż mechanikowi” (systemowe Share: objaw, odpowiedzi, VIN, │
+     │    numer OE) + „Dodaj do koszyka”.                                      │
+     │ 10. Stopka: „Adam to asystent AI. Rekomendacje nie zastępują oceny      │
+     │     mechanika.”                                                         │
+     │                                                                         │
+     │ Tryb „serwis planowy” (z „Warto sprawdzić”) ma ten sam szkielet. Wykres │
+     │ pokazuje zużycie (wiek / interwał) zamiast przyczyn.                    │
+     │                                                                         │
+     │ 7. Bezpieczeństwo: decydują dane, nie AI                                │
+     │                                                                         │
+     │ 1. Zawsze: znacznik diagnozy AI + stopka.                               │
+     │ 2. Pilność z definicji objawu (kuratorowana): ok / wkrótce / nie jedź.  │
+     │ 3. Na poziomie naprawy: workshopRecommended (wszystko z wysokim         │
+     │    napięciem), pitfalls[], safetyNote.                                  │
+     │                                                                         │
+     │ W produkcji pola utrzymują ludzie (katalog + mechanicy), a LLM dobiera, │
+     │ dopytuje i tłumaczy.                                                    │
+     │                                                                         │
+     │ 8. Adam                                                                 │
+     │                                                                         │
+     │ Wplatamy istniejącego asystenta Autofixera, bez maskotki: głos +        │
+     │ podpis.                                                                 │
+     │                                                                         │
+     │ 9. Wejście tekstowe                                                     │
+     │                                                                         │
+     │ - Lokalne dopasowanie słów kluczowych. Brak dopasowania: „Nie jestem    │
+     │   pewien. Wybierz najbliższy objaw”.                                    │
+     │ - Skeleton „Adam analizuje…”.                                           │
+     │ - README wprost: odpowiedzi symulowane, a dane (ceny, numery)           │
+     │   przykładowe.                                                          │
+     │                                                                         │
+     │ 10. Dowód inżynierski: wyróżnik w repo ⟵R2                              │
+     │                                                                         │
+     │ 1. Ewaluacje (evals/ + npm test, jest-expo):                            │
+     │    - ~15 „złotych przypadków”: tekst objawu → oczekiwana główna         │
+     │      przyczyna i pilność, także literówki i potoczne opisy (np. „nie    │
+     │      chce ruszyć rano”),                                                │
+     │    - niezmienniki bezpieczeństwa: czerwona kontrolka nigdy nie ma       │
+     │      koszyka; workshopRecommended nigdy nie pokazuje DIY jako głównej   │
+     │      opcji; prawdopodobieństwa po applyFollowUp sumują się do 100.      │
+     │    - Oferta wprost wymienia ewaluacje.                                  │
+     │ 2. Typy jako kontrakt wyjścia LLM: src/types opisane jako schemat       │
+     │    structured output + src/lib/adam-tools.ts z sygnaturami narzędzi     │
+     │    (getVehicle, findPartsByVin, getRepairCard, getOrderHistory) bez     │
+     │    implementacji. Przekaz: „JSON → LLM to zmiana źródła danych, nie     │
+     │    UI”.                                                                 │
+     │ 3. Telemetria jako plan: typowany src/lib/analytics.ts (no-op) + lejek  │
+     │    w README: diagnoza → sprawdzenie 0 zł → zakup / „pokaż mechanikowi”  │
+     │    / nic.                                                               │
+     │ 4. Gotowość na 30 min na żywo: nowy objaw = sam JSON. W __DEV__         │
+     │    przełącznik scenariuszy (mróz / przebieg / czerwona kontrolka),      │
+     │    niewidoczny w demo. W README 2–3 małe rozszerzenia „na żywo”.        │
+     │                                                                         │
+     │ 11. Haptyka i ruch (zasady; szczegóły w kroku stylów)                   │
+     │                                                                         │
+     │ - Haptyka:                                                              │
+     │   - otwarcie: light,                                                    │
+     │   - chip / odpowiedź / snap / wybór przyczyny: selection,               │
+     │   - koszyk: success,                                                    │
+     │   - „nie jedź”: warning.                                                │
+     │ - Ruch:                                                                 │
+     │   - sprężyny mocno tłumione, 200–300 ms,                                │
+     │   - krótki stagger,                                                     │
+     │   - słupki płynnie przeliczane,                                         │
+     │   - layout animation przy zmianie kolejności,                           │
+     │   - zero pętli i odbić.                                                 │
+     │                                                                         │
+     │ 12. Moment demo: nagranie ~50 s ⟵R2                                     │
+     │                                                                         │
+     │ - 0–5 s: ekran główny, chip „Nie zapala się READY”, pod spodem spokojne │
+     │   „Warto sprawdzić”.                                                    │
+     │ - 5–15 s: tap, drawer, skeleton, słupki z liniami „dlaczego”.           │
+     │ - 15–25 s: pytanie o czerwony trójkąt → „Nie” → słupki się              │
+     │   przestawiają. To ujęcie trzymamy najdłużej.                           │
+     │ - 25–35 s: „Sprawdź najpierw (0 zł)” → snap 2: AGM z pewnym             │
+     │   dopasowaniem obok szkicowej diagnozy, pułapka wysokiego napięcia,     │
+     │   wzór robocizny.                                                       │
+     │ - 35–40 s: „Pokaż mechanikowi”, share sheet.                            │
+     │ - 40–43 s: zamknięcie gestem, pojawia się „Ostatnia diagnoza”.          │
+     │ - 43–52 s: „Świeci kontrolka” → czerwona → „Nie jedź”, bez koszyka.     │
+     │   Koniec.                                                               │
+     │                                                                         │
+     │ Haptyki nie widać na wideo, więc w README lista miejsc z haptyką.       │
+     │                                                                         │
+     │ 13. Czego NIE dodajemy ⟵R2                                              │
+     │                                                                         │
+     │ Health score, sylwetki auta z hotspotami, czatu wieloturowego,          │
+     │ maskotki, „ile zaoszczędzisz”, gamifikacji, mapy warsztatów, mocków     │
+     │ powiadomień, Lottie i konfetti, przełącznika motywu, wielu aut.         │
+     │                                                                         │
+     │ 14. Poza zakresem (README → „Co dalej”)                                 │
+     │                                                                         │
+     │ Prawdziwe LLM z tool use (kontrakt już w typach), czat wieloturowy,     │
+     │ zdjęcie lub dźwięk objawu, OBD2, wiele aut, koszyk, push, onboarding po │
+     │ VIN / tablicy, PostHog, ewaluacje na prawdziwych etykietach z „Okazało  │
+     │ się, że…”.                                                              │
+     │                                                                         │
+     │ 15. Komunikacja                                                         │
+     │                                                                         │
+     │ - README broni się sam: teza, GIF 8 s z przeliczeniem słupków,          │
+     │   uruchomienie, decyzje, haptyka, dane symulowane, co dalej.            │
+     │   ClaudeWork/ to zaplecze ⟵R2.                                          │
+     │ - Uczciwie o czasie ⟵R1 ⟵R2: obaj recenzenci zwrócili uwagę, że mail    │
+     │   mówi „max 2 h”. Zakresu nie tniemy (decyzja autora), ale README       │
+     │   podaje realny czas i jedno zdanie dlaczego.                           │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Pliki do zmiany po akceptacji                                           │
+     │                                                                         │
+     │ 1. ClaudeWork/CONCEPT.md: przepisanie na treść powyżej.                 │
+     │ 2. ClaudeWork/DECISIONS.md: D-012…D-021:                                │
+     │    - intencja na górze,                                                 │
+     │    - brak logowania (wnioskowanie + korekta),                           │
+     │    - bezpieczeństwo z danych,                                           │
+     │    - Adam,                                                              │
+     │    - losowość tylko we „Wskazówce”,                                     │
+     │    - pole tekstowe symulowane,                                          │
+     │    - dwie pewności,                                                     │
+     │    - „nic nie kupuj”,                                                   │
+     │    - Toyota Auris Hybrid,                                               │
+     │    - bez „oszczędności” i robocizna jako wzór,                          │
+     │    - ewaluacje + kontrakt LLM.                                          │
+     │ 3. ClaudeWork/RESEARCH.md:                                              │
+     │    - sekcja 6 „Review 1: kierowca + warsztat”,                          │
+     │    - sekcja 7 „Review 2: wyróżnienie”,                                  │
+     │    - sekcja 8 „Wybór auta” (import 2026: Astra/Golf top;                │
+     │      Toyota/hybrydy; problem 12 V),                                     │
+     │    - źródła.                                                            │
+     │ 4. ClaudeWork/DESIGN.md: ruch stonowany, dwa języki wizualne pewności.  │
+     │    Kierunki stylu do sesji stylów: „karta warsztatowa / dokumentacja    │
+     │    techniczna” albo „szwajcarska informacja” ⟵R2.                       │
+     │ 5. CLAUDE.md + PLAN.md:                                                 │
+     │    - zakres = najlepszy produkt,                                        │
+     │    - etapy z ewaluacjami,                                               │
+     │    - limit debugowania zostaje,                                         │
+     │    - README z realnym czasem.                                           │
+     │ 6. Pamięć (feedback): „myśl jak realny użytkownik, zero obowiązków”,    │
+     │    „animacje stonowane, styl nietypowy dla Claude”, „nie tnij zakresu   │
+     │    pod czas”, „wyróżniaj się na tle kandydatów (nieoczywiste, ale       │
+     │    uzasadnione wybory)”.                                                │
+     │ 7. Commit + push na master.                                             │
+     │                                                                         │
+     │ Następny krok (osobno)                                                  │
+     │                                                                         │
+     │ Sesja stylów z wymaganiami autora, potem theme.ts i kod.                │
+     │                                                                         │
+     │ Weryfikacja                                                             │
+     │                                                                         │
+     │ Mapowanie wymogów maila:                                                │
+     │ - logika i stan zależny od danych → 4.3, 4.4, 4.5,                      │
+     │ - przycisk + drawer → 6,                                                │
+     │ - losowy tekst / obraz / wykres → 6.8 / 6.6 / 6.3,                      │
+     │ - animacja i haptyka → 11,                                              │
+     │ - README i opis decyzji → 0, 15,                                        │
+     │ - nagranie → 12.                                                        │
+     │                                                                         │
+     │ Każda decyzja ma uzasadnienie w research, review albo uwagach autora.   │
+     ╰─────────────────────────────────────────────────────────────────────────╯
+
+● Plan jest zapisany w pliku C:\Users\Piotr\.claude\plans\nie-patrz-na-czas-wool
+  ly-forest-of-b12d096b-ad74-47f4-befb-7b99af81fbfe.md. Nic z niego nie
+  wykonuję.
+
+  Ten plik leży jednak poza repo, więc rekruter go nie zobaczy. Proponuję
+  skopiować go do ClaudeWork/plans/01-koncepcja-v2.md, żeby był w repo jako ślad
+  procesu. Kopia to tylko zapis, bez wprowadzania zmian z planu. Tryb
+  planowania blokuje mi jednak zapis gdziekolwiek poza tym jednym plikiem. Jeśli
+  chcesz kopię w repo, wyjdź z trybu planowania (Shift+Tab) i napisz „skopiuj
+  plan”, wtedy zrobię tylko to.
+
+  Na koniec tej sesji pamiętaj o eksporcie: /export 
+  ClaudeWork/sessions/01-setup-research-koncepcja.txt
+
+✻ Worked for 24m 28s · done 1:43 PM
+
+❯ Tak, musimy wszystkie plany i kluczowe pliki mieć zapisane tak aby rekruter   
+  mógł je zobaczyc. Możemy dla tego projektu zrobić wyjątek i umieszczać w repo 
+  tego typu rzeczy. Pamiętaj też, żeby zrobić plik z mocnymi stronami mojej     
+  pracy z AI i przy każdej sesji możemy krótko i zwięźle zapisywać coś takiego. 
+  Będę chciał teraz zrobić eksport tej rozmowy więc przygotuj nazwę pliku       
+  eksportowego, przygotuj tez prompt na następną kownersację ponieważ ta ma już 
+  duży kontekst. będe chciał tam zacząć od sprawdzenia setupu projektu, czy     
+  mamy wszystko co potrzebne, czy nie potrzebujemy do zadania rekrutacyjnego    
+  innych rzeczy jak skille, serwery mcp itp które mogą ułatwić nam pracę z      
+  zadaniem. skopiuję prompt a po eksporcie zrobię clear                         
+
+● Zapisuję plan w repo, zakładam plik z mocnymi stronami pracy z AI, aktualizuję
+  zasady i przygotowuję prompt startowy na następną sesję.
+
+● Bash(mkdir -p ClaudeWork/plans && cp "/c/Users/Piotr/.claude/plans/nie-patrz-n
+      a-czas-woolly-forest-of-b12d096b-ad74-47f4-befb-7b99af81fbfe.md"
+      ClaudeWork/plans/01-ko…)
+  ⎿  # Plan 01: koncepcja produktu v2 (po 2 review)
+
+     > Status: **ZATWIERDZONY DO ZAPISU, NIEWYKONANY** (sesja 01, 2026-12-0
+     9). Wykonanie w kolejnej sesji.
+  ⎿  Created ClaudeWork\plans\01-koncepcja-v2.md +214
+        1 +# Plan 01: koncepcja produktu v2 (po 2 review)                
+        2 +                                                              
+        3 +> Status: **ZATWIERDZONY DO ZAPISU, NIEWYKONANY** (sesja 01, 2
+          +026-12-09). Wykonanie w kolejnej sesji.                       
+        4 +                                                              
+        5 +## Context                                                    
+        6 +Po researchu (`ClaudeWork/RESEARCH.md`) autor przyjął kierunek
+          +: **objaw → rekomendacja części + ocena naprawy**.            
+        7 +                                                              
+        8 +**Ustalenia autora:**                                         
+        9 +- stałe zastrzeżenie AI,                                      
+       10 +- **zero ręcznego odhaczania**,                               
+       11 +- **intencja klienta na pierwszym planie**, serwis drugorzędny
+          +, bez przesytu,                                               
+       12 +- animacje stonowane,                                         
+       13 +- zakres bez cięć pod czas,                                   
+       14 +- styl wizualny osobno (ma nie być „typowy dla Claude”),      
+       15 +- **bez liczby „ile zaoszczędzisz”**,                         
+       16 +- **bez znacznika VIN w pasku**,                              
+       17 +- **Adam**, pole tekstowe + chipy, szacowany przebieg,        
+       18 +- auto demo: **Toyota Auris II 1.8 Hybrid (2015)**.           
+       19 +                                                              
+       20 +**Review:**                                                   
+       21 +1. kierowca + właściciel warsztatu (realizm, zaufanie, bezpiec
+          +zeństwo), uwagi oznaczone ⟵R1,                                
+       22 +2. Head of Product Autofixera (wyróżnienie na tle kandydatów),
+          + uwagi oznaczone ⟵R2.                                         
+       23 +                                                              
+       24 +Cel kroku: kompletny koncept w repo. **Bez stylów i bez kodu.*
+          +*                                                             
+       25 +                                                              
+       26 +---                                                           
+       27 +                                                              
+       28 +## Koncept v2 (treść do `ClaudeWork/CONCEPT.md`)              
+       29 +                                                              
+       30 +### 0. Teza (pierwsze zdania README) ⟵R2                      
+       31 +> *Sprzedawca części, który diagnozuje, musi umieć powiedzieć 
+          +„nic nie kupuj”. Ten ekran oddziela to, czego Autofixer jest *
+          +*pewien** (część pasuje do Twojego auta), od tego, co AI **pod
+          +ejrzewa** (co się zepsuło), i pomaga to sprawdzić, zanim wydas
+          +z pieniądze.*                                                 
+       32 +                                                              
+       33 +### 1. Obietnica                                              
+       34 +„Powiedz, co się dzieje z autem. Pomożemy ustalić, co to może 
+          +być, jak to sprawdzić, ile kosztuje, czy dasz radę sam i jaka 
+          +część na pewno pasuje.”                                       
+       35 +                                                              
+       36 +### 2. Zasady                                                 
+       37 +1. **Intencja pierwsza.** Ekran zaczyna się od pytania, nie od
+          + dashboardu.                                                  
+       38 +2. **Zero obowiązków.** Stan auta jest wnioskowany z danych fi
+          +rmy. Użytkownik tylko koryguje błędy.                         
+       39 +3. **Dwie pewności, rozróżnione formą, nie tylko etykietą** ⟵R
+          +1 ⟵R2. Przypuszczenie ma „szkicowy” język wizualny (np. przery
+          +wana linia), pewność pełny. Konkretna forma powstanie w kroku 
+          +stylów.                                                       
+       40 +4. **„Nic nie kupuj” jest poprawną odpowiedzią.** Najpierw spr
+          +awdzenie za 0 zł. Przy „nie jedź” nie ma koszyka ⟵R1.         
+     … +174 lines (ctrl+o to expand)
+
+● Write(ClaudeWork\AI_WORKFLOW.md)
+  ⎿  Wrote 24 lines to ClaudeWork\AI_WORKFLOW.md
+       1 # Moja praca z AI: mocne strony (log per sesja)
+       2 
+       3 Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdz
+         ie poprawiam lub weryfikuję AI. Materiał do sekcji „Workflow z A
+         I” w README i na rozmowę.
+       4 
+       5 **Narzędzia:** Claude Code (CLI, Opus), plan mode, subagenci (we
+         b-fetch, review), GitHub CLI, Android Studio (emulator Pixel_10)
+         .
+       6 
+     … +18 lines (ctrl+o to expand)
+
+● Write(ClaudeWork\sessions\02-prompt-startowy.md)
+  ⎿  Wrote 24 lines to ClaudeWork\sessions\02-prompt-startowy.md
+      1 # Prompt startowy: sesja 02
+      2 
+      3 Uruchom Claude Code w `C:\Autofixer\AutoFixer_PK` (tam leży `CLAU
+        DE.md`) i wklej:
+      4 
+      5 ---
+      6 
+      7 Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla k
+        ierowców). To sesja 02, poprzednia (01) skończyła się eksportem i
+         /clear.
+     … +17 lines (ctrl+o to expand)
+
+● Teraz aktualizuję zasady w CLAUDE.md, spis sesji i plan.
+
+● Update(CLAUDE.md)
+  ⎿  Added 5 lines, removed 1 line
+      16  | `ClaudeWork/DECISIONS.md` | Dziennik decyzji (ADR-light). Każ
+          da nietrywialna decyzja trafia tutaj |
+      17  | `ClaudeWork/SUBMISSION.md` | Checklista rzeczy do odesłania +
+           szkice tekstów |
+      18  | `ClaudeWork/TIPS.md` | Tipy mobile/UX dla autora (dopisuj now
+          e, gdy się pojawią) |
+      19 -| `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export
+         -`): **obowiązkowe do oddania** |                               
+      19 +| `ClaudeWork/plans/` | **Wszystkie plany** (z plan mode i więk
+         +sze), numerowane `NN-nazwa.md`, ze statusem na górze |         
+      20 +| `ClaudeWork/AI_WORKFLOW.md` | Mocne strony pracy autora z AI:
+         + krótki wpis po każdej sesji |                                 
+      21 +| `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export
+         +`): **obowiązkowe do oddania** + prompty startowe kolejnych ses
+         +ji |                                                           
+      22 
+      23 +**Wyjątek dla tego projektu:** plany, analizy, review i pliki r
+         +obocze trafiają do repo (publicznie), bo rekruter ocenia proces
+         + pracy z AI. Plan zapisany w `~/.claude/plans/` kopiujemy do `C
+         +laudeWork/plans/`.                                             
+      24 +                                                               
+      25  ## Twarde ograniczenia zadania
+      26 
+      27  - React Native + Expo + TypeScript, start przez `npx expo start
+          `, emulator Android (Pixel_10).
+
+● Update(CLAUDE.md)
+  ⎿  Added 7 lines, removed 1 line
+      70 
+      71  ## Koniec sesji
+      72 
+      73 -Przypomnij o: odhaczeniu `PLAN.md`, commicie i **`/export` do `
+         -ClaudeWork/sessions/`** (nazwa: `NN-krotki-opis.txt`).         
+      73 +Kolejność na koniec sesji:                                     
+      74 +1. odhacz `PLAN.md`,                                           
+      75 +2. skopiuj plany do `ClaudeWork/plans/`,                       
+      76 +3. dopisz wpis do `ClaudeWork/AI_WORKFLOW.md` (3–6 punktów: co 
+         +autor zrobił dobrze, gdzie poprawił lub zweryfikował AI),      
+      77 +4. commit + push,                                              
+      78 +5. przygotuj nazwę eksportu i prompt startowy następnej sesji (
+         +`ClaudeWork/sessions/NN-prompt-startowy.md`),                  
+      79 +6. przypomnij o **`/export ClaudeWork/sessions/NN-krotki-opis.t
+         +xt`** przed `/clear`.                                          
+
+● Update(ClaudeWork\sessions\README.md)
+  ⎿  Added 2 lines, removed 1 line
+      16 
+      17  | Nr | Data | Zakres | Plik |
+      18  |---|---|---|---|
+      19 -| 01 | 2026-12-09 | Analiza zadania, init projektu, pliki roboc
+         -ze, repo GitHub | `01-setup.txt` |                             
+      19 +| 01 | 2026-12-09 | Analiza zadania, init, repo, research rynku
+         +, zasady WCAG/UX, koncepcja v2 + 2 review agentów | `01-setup-r
+         +esearch-koncepcja.txt` |                                       
+      20 +| 02 | — | Audyt setupu: środowisko, zależności, skille/MCP | p
+         +rompt: `02-prompt-startowy.md` |                               
+
+● Update(ClaudeWork\PLAN.md)
+  ⎿  Added 4 lines, removed 1 line
+      14  - [x] Research: Autofixer, konkurencja, potrzeby kierowcy → `RE
+          SEARCH.md`
+      15  - [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy
+          → części + trudność naprawy)
+      16  - [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debug
+          owania → `CLAUDE.md`
+      17 -- [ ] Przepisać `CONCEPT.md` na podstawie researchu: ekran głów
+         -ny, przycisk, zawartość drawera, kierunek wizualny             
+      17 +- [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepc
+         +ja-v2.md` (zapisany, **niewykonany**)                          
+      18 +- [ ] Sesja 02: audyt setupu (środowisko, zależności, skille/MC
+         +P) → `sessions/02-prompt-startowy.md`                          
+      19 +- [ ] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md`, `RESEARCH.
+         +md`, `DESIGN.md`                                               
+      20 +- [ ] Sesja stylów (wymagania autora) → kierunek wizualny      
+      21  - [ ] Wybrać biblioteki (drawer, wykres, haptyka) → `DECISIONS.
+          md`
+      22  - [ ] Model danych: typy w `src/types`, przykładowe dane w `src
+          /data/*.json`
+      23 
+
+● Update(ClaudeWork\PLAN.md)
+  ⎿  Added 1 line, removed 1 line
+      47 
+      48  | Data | Sesja | Co | Czas |
+      49  |---|---|---|---|
+      50 -| 2026-12-09 | 01 | Analiza zadania, init projektu, pliki roboc
+         -ze, repo | |                                                   
+      50 +| 2026-12-09 | 01 | Analiza zadania, init, repo, research, zasa
+         +dy WCAG/UX, plan koncepcji + 2 review | |                      
+
+  Ran 1 shell command, wrote 1 memory (ctrl+o to expand)
+
+● Plan, plik o pracy z AI i prompt na następną sesję są zapisane w repo i
+  wypchnięte na master. Plan koncepcji jest tylko zapisany, nic z niego nie
+  wykonałem.
+
+  Co dodałem:
+  - ClaudeWork/plans/01-koncepcja-v2.md: plan koncepcji ze statusem
+    „zatwierdzony do zapisu, niewykonany”.
+  - ClaudeWork/AI_WORKFLOW.md: mocne strony Twojej pracy z AI. Jest już wpis za
+    sesję 01: research przed koncepcją, kwestionowanie założeń AI, zasady dla
+    agenta i dwa review niezależnymi agentami.
+  - CLAUDE.md: wszystkie plany lądują w ClaudeWork/plans/. Na koniec każdej
+    sesji jest stała lista: plan, wpis do AI_WORKFLOW, commit, prompt startowy,
+    eksport.
+  - Pamięć: zapisałem tę zasadę, więc obowiązuje też w kolejnych sesjach.
+
+  Teraz
+
+  1. Wpisz eksport:
+  /export ClaudeWork/sessions/01-setup-research-koncepcja.txt
+  2. Skopiuj prompt poniżej (jest też w
+     ClaudeWork/sessions/02-prompt-startowy.md).
+  3. /clear. Nową sesję uruchamiaj w C:\Autofixer\AutoFixer_PK, a nie w
+     C:\Autofixer, bo inaczej CLAUDE.md się nie załaduje.
+
+  Eksport tej rozmowy powstanie już po moim ostatnim commicie, więc commit
+  eksportu jest pierwszym krokiem w prompcie.
+
+  Prompt na sesję 02
+
+  Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla kierowców). To
+  sesja 02, poprzednia (01) skończyła się eksportem i /clear.
+
+  Najpierw przeczytaj kontekst: CLAUDE.md, ClaudeWork/PLAN.md, 
+  ClaudeWork/plans/01-koncepcja-v2.md (zatwierdzony, jeszcze niewykonany: na 
+  razie go nie wykonuj), ClaudeWork/DECISIONS.md, ClaudeWork/AI_WORKFLOW.md. 
+  Treść zadania jest w ClaudeWork/start/email.md. Potwierdź w 3–4 zdaniach, że 
+  rozumiesz stan projektu.
+
+  Porządki z sesji 01: zcommituj i wypchnij eksport 
+  ClaudeWork/sessions/01-setup-research-koncepcja.txt i uzupełnij spis w 
+  ClaudeWork/sessions/README.md.
+
+  Cel tej sesji: audyt setupu, zanim zaczniemy budować.
+  1. Środowisko i projekt: sprawdź npx expo-doctor, npx tsc --noEmit i npx expo 
+  lint. Sprawdź, czy szablon startuje na emulatorze Pixel_10 przez Expo Go (npx 
+  expo start → a) i czy wersja Expo Go pasuje do SDK 58. Napraw tylko oczywiste 
+  problemy, pamiętając o limicie debugowania.
+  2. Zależności pod koncepcję: porównaj package.json z tym, czego wymaga plan 
+  (drawer, wykres, haptyka, obrazy, testy i ewaluacje z jest-expo, Share). Każdą
+  bibliotekę zweryfikuj w dokumentacji SDK 58 pod kątem kompatybilności z Expo 
+  Go. Nie instaluj jeszcze. Przedstaw listę z rekomendacją.
+  3. Narzędzia pracy z AI: zaproponuj, co realnie ułatwi to zadanie:
+     - skille (co daje włączony plugin expo@claude-plugins-official? czy są inne
+  przydatne?),
+     - serwery MCP (np. podgląd i sterowanie emulatorem Androida, żebyś sam 
+  widział UI i robił zrzuty; aktualna dokumentacja Expo/bibliotek),
+     - ustawienia Claude Code: czy da się zapisywać plany z plan mode od razu do
+  ClaudeWork/plans/; allowlista uprawnień, żeby było mniej pytań; ewentualne 
+  hooki (np. typecheck po edycji).
+     Dla każdej propozycji: co daje, koszt/ryzyko i rekomendacja tak/nie. 
+  Instaluj dopiero po mojej akceptacji.
+  4. Zapisz decyzje w DECISIONS.md, zaktualizuj PLAN.md i na koniec sesji dopisz
+  krótki wpis do AI_WORKFLOW.md.
+
+  Koryguj mnie, jeśli coś proponuję nieoptymalnie. Dawno nie robiłem mobile.
+
+✻ Crunched for 1m 18s · done 1:48 PM
+
+❯ ok jeszcze parę rzeczy: widziałem że nie wszystkie pliki znalazły się w       
+  changes, czy żeby pokazać jak pracuję z claude nie należy dac do repo         
+  wszystkich .md? Druga sprawa zapisz zasadę aby commit był wyłącznie na mój    
+  manualny approve bo chcę sprawdzać pliki przed commitem - pytaj o to          
+
+● Sprawdzam, które pliki .md są poza repo.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Trzy rzeczy nie są w repozytorium: ClaudeWork/start/ jest w .gitignore zgodnie
+  z D-004, pamięć Claude leży poza projektem, a eksport sesji powstanie dopiero
+  po /export. Od teraz nic nie commituję bez Twojej akceptacji, więc zapisuję
+  tę zasadę jako pierwszy krok. · summary
+
+● Update(CLAUDE.md)
+  ⎿  Added 4 lines, removed 1 line
+      42     - `src/types/`: typy domenowe
+      43     - `src/lib/` lub `src/hooks/`: logika (np. wyliczanie stanu
+          auta z danych), bez JSX
+      44     - `src/constants/theme.ts`: kolory, typografia, odstępy (des
+          ign tokens). Żadnych „magicznych” kolorów w komponentach.
+      45 -5. **Git: jedna gałąź `master`**, bez feature branchy i PR-ów. 
+         -Commity małe i opisowe, po każdym działającym etapie, a potem p
+         -ush.                                                           
+      45 +5. **Git: jedna gałąź `master`**, bez feature branchy i PR-ów. 
+         +Commity małe i opisowe, po każdym działającym etapie.          
+      46 +   - ⛔ **Commit i push WYŁĄCZNIE po ręcznej akceptacji autora.
+         +** Autor sprawdza pliki przed commitem.                        
+      47 +   - Gdy etap jest gotowy: pokaż listę zmienionych plików (`git
+         + status`) + skrót zmian + proponowany komunikat commita i **zap
+         +ytaj o zgodę**.                                                
+      48 +   - Bez wyraźnego „tak” nie wykonuj `git commit` ani `git push
+         +`, nawet na koniec sesji.                                      
+      49  6. **Decyzje → `DECISIONS.md`, postęp → `PLAN.md`** (odhaczaj z
+          adania, wpisuj czas).
+      50  7. **Projektowanie wg `ClaudeWork/DESIGN.md`.** W skrócie:
+      51     - kontrast tekstu 4.5:1, a UI i wykresów 3:1;
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      77  1. odhacz `PLAN.md`,
+      78  2. skopiuj plany do `ClaudeWork/plans/`,
+      79  3. dopisz wpis do `ClaudeWork/AI_WORKFLOW.md` (3–6 punktów: co
+          autor zrobił dobrze, gdzie poprawił lub zweryfikował AI),
+      80 -4. commit + push,                                              
+      80 +4. pokaż zmiany i proponowany commit, a **po akceptacji autora*
+         +* wykonaj commit + push,                                       
+      81  5. przygotuj nazwę eksportu i prompt startowy następnej sesji (
+          `ClaudeWork/sessions/NN-prompt-startowy.md`),
+      82  6. przypomnij o **`/export ClaudeWork/sessions/NN-krotki-opis.t
+          xt`** przed `/clear`.
+
+● Update(ClaudeWork\DECISIONS.md)
+  ⎿  Added 4 lines
+      34  ### D-011 ✅ Research przed koncepcją
+      35  - **Dlaczego:** pomysł na ekran ma wynikać z potrzeb kierowcy i
+           strategii Autofixera, nie z intuicji. Wyniki w `RESEARCH.md`.
+      36 
+      37 +### D-012 ✅ Commit i push tylko po ręcznej akceptacji autora  
+      38 +- **Dlaczego:** autor przegląda każdy plik przed wejściem do pu
+         +blicznego repo. Claude proponuje commit (lista plików, skrót, k
+         +omunikat) i czeka na „tak”.                                    
+      39 +- Uwaga: numeracja decyzji z `plans/01-koncepcja-v2.md` przesuw
+         +a się o 1 (zaczyna od D-013).                                  
+      40 +                                                               
+      41  ### D-006 🟡 Drawer: `@gorhom/bottom-sheet` vs własny na Reanim
+          ated + Gesture Handler
+      42  - **Za gorhom:** gotowe gesty, snap points, backdrop, dobrze pr
+          zetestowane; szybciej.
+      43  - **Za własnym:** pełna kontrola nad „feelingiem” sprężyny, a w
+           kodzie widać umiejętności.
+
+● Update(ClaudeWork\sessions\02-prompt-startowy.md)
+  ⎿  Added 1 line, removed 1 line
+       8 
+       9  **Najpierw przeczytaj kontekst:** `CLAUDE.md`, `ClaudeWork/PLAN
+          .md`, `ClaudeWork/plans/01-koncepcja-v2.md` (zatwierdzony, **je
+          szcze niewykonany**: na razie go nie wykonuj), `ClaudeWork/DECI
+          SIONS.md`, `ClaudeWork/AI_WORKFLOW.md`. Treść zadania jest w `C
+          laudeWork/start/email.md`. Potwierdź w 3–4 zdaniach, że rozumie
+          sz stan projektu.
+      10 
+      11 -**Porządki z sesji 01:** zcommituj i wypchnij eksport `ClaudeWo
+         -rk/sessions/01-setup-research-koncepcja.txt` i uzupełnij spis w
+         - `ClaudeWork/sessions/README.md`.                              
+      11 +**Porządki z sesji 01:** przygotuj do commita eksport `ClaudeWo
+         +rk/sessions/01-setup-research-koncepcja.txt` i uzupełnij spis w
+         + `ClaudeWork/sessions/README.md`. Pamiętaj: commit i push tylko
+         + po mojej akceptacji (pokaż pliki i komunikat).                
+      12 
+      13  **Cel tej sesji: audyt setupu, zanim zaczniemy budować.**
+      14  1. **Środowisko i projekt:** sprawdź `npx expo-doctor`, `npx ts
+          c --noEmit` i `npx expo lint`. Sprawdź, czy szablon startuje na
+           emulatorze Pixel_10 przez Expo Go (`npx expo start` → `a`) i c
+          zy wersja Expo Go pasuje do SDK 58. Napraw tylko oczywiste prob
+          lemy, pamiętając o limicie debugowania.
+
+  Ran 1 shell command, wrote 1 memory (ctrl+o to expand)
+
+● Update(ClaudeWork\plans\01-koncepcja-v2.md)  ⎿  Added 1 line, removed 1 line
+      197     - limit debugowania zostaje,
+      198     - README z realnym czasem.
+      199  6. Pamięć (feedback): „myśl jak realny użytkownik, zero obowią
+           zków”, „animacje stonowane, styl nietypowy dla Claude”, „nie t
+           nij zakresu pod czas”, „wyróżniaj się na tle kandydatów (nieoc
+           zywiste, ale uzasadnione wybory)”.
+      200 -7. Commit + push na `master`.                                 
+      200 +7. Pokazanie zmian i propozycji commita. Commit + push na `mas
+          +ter` **dopiero po akceptacji autora** (D-012).                
+      201 
+      202  ## Następny krok (osobno)
+      203  Sesja stylów z wymaganiami autora, potem `theme.ts` i kod.
+
+● Answered Claude's questions:
+  ⎿  · Materiały rekrutacyjne w ClaudeWork/start/ (email.md z treścią zadania, 
+     oferta.md z ogłoszeniem) są dziś poza repo. Treść maila i tak będzie w 
+     eksporcie sesji, bo wyświetliłem ją na początku rozmowy. Co z nimi robimy? 
+     → Dołączamy oba pliki (Recommended)
+     · Pamięć Claude (moje notatki o Twoich preferencjach: tryb mentora, commit 
+     po akceptacji, zapis planów w repo) leży poza projektem. Kopiujemy jej 
+     snapshot do repo? → Tak, snapshot na koniec sesji (Recommended)
+
+● Bash(python - <<'EOF'
+      import re,io…)
+  ⎿  /ios
+     /android
+     … +5 lines (ctrl+o to expand)
+  ⎿  Updated .gitignore +44 -46
+       1 -# Learn more https://docs.github.com/en/get-started/getting-sta
+         -rted-with-git/ignoring-files                                   
+       2 -                                                               
+       3 -# dependencies                                                 
+       4 -node_modules/                                                  
+       5 -                                                               
+       6 -# Expo                                                         
+       7 -.expo/                                                         
+       8 -dist/                                                          
+       9 -web-build/                                                     
+      10 -expo-env.d.ts                                                  
+      11 -                                                               
+      12 -# Native                                                       
+      13 -.kotlin/                                                       
+      14 -*.orig.*                                                       
+      15 -*.jks                                                          
+      16 -*.p8                                                           
+      17 -*.p12                                                          
+      18 -*.key                                                          
+      19 -*.mobileprovision                                              
+      20 -                                                               
+      21 -# Metro                                                        
+      22 -.metro-health-check*                                           
+      23 -                                                               
+      24 -# debug                                                        
+      25 -npm-debug.*                                                    
+      26 -yarn-debug.*                                                   
+      27 -yarn-error.*                                                   
+      28 -                                                               
+      29 -# macOS                                                        
+      30 -.DS_Store                                                      
+      31 -*.pem                                                          
+      32 -                                                               
+      33 -# local env files                                              
+      34 -.env*.local                                                    
+      35 -                                                               
+      36 -# typescript                                                   
+      37 -*.tsbuildinfo                                                  
+      38 -                                                               
+      39 -example                                                        
+      40 -                                                               
+     … +50 lines (ctrl+o to expand)
+  ⎿  Created ClaudeWork\claude-memory\MEMORY.md +4
+      1 +- [Autofixer recruitment task](autofixer-recruitment-task.md) — 
+        +Expo home screen + drawer, 2h budget, /export every session     
+      2 +- [User wants mobile mentoring](user-mobile-mentoring.md) — rust
+        +y with mobile, correct him and give tips, Polish                
+      3 +- [Autofixer: process artifacts in repo](autofixer-process-artif
+        +acts-in-repo.md) — plans/reviews public in ClaudeWork, AI_WORKFL
+        +OW entry + handoff prompt each session                          
+      4 +- [Commit only on approval](commit-only-on-approval.md) — never 
+        +commit/push without explicit yes; show files + message first    
+  ⎿  Created
+     ClaudeWork\claude-memory\autofixer-process-artifacts-in-repo.md +15
+       1 +---                                                            
+       2 +name: autofixer-process-artifacts-in-repo                      
+       3 +description: "In the Autofixer project all plans, reviews and A
+         +I-workflow notes go into the public repo; log AI strengths each
+         + session"                                                      
+       4 +metadata:                                                      
+       5 +  node_type: memory                                            
+       6 +  type: feedback                                               
+       7 +  originSessionId: b12d096b-ad74-47f4-befb-7b99af81fbfe        
+       8 +  modified: 2026-12-09T12:47:44.407Z                           
+       9 +---                                                            
+      10 +                                                               
+      11 +For the Autofixer recruitment project, plans (incl. plan-mode p
+         +lans from ~/.claude/plans), analyses and reviews are copied int
+         +o `ClaudeWork/plans/` etc. and committed publicly. This is a de
+         +liberate exception: the recruiter evaluates the AI workflow. Af
+         +ter each session add a short entry to `ClaudeWork/AI_WORKFLOW.m
+         +d` (the user's strengths working with AI), prepare an export fi
+         +lename and a next-session start prompt in `ClaudeWork/sessions/
+         +`.                                                             
+      12 +                                                               
+      13 +**Why:** the user explicitly asked for this; it is graded evide
+         +nce of how they work with AI.                                  
+      14 +                                                               
+      15 +**How to apply:** follow the end-of-session checklist in the pr
+         +oject's CLAUDE.md. See [[autofixer-recruitment-task]].         
+  ⎿  Created ClaudeWork\claude-memory\autofixer-recruitment-task.md +15
+       1 +---                                                            
+       2 +name: autofixer-recruitment-task                               
+       3 +description: "Autofixer recruitment task (Expo driver-app home 
+         +screen + drawer), 2h budget, session exports mandatory"        
+       4 +metadata:                                                      
+       5 +  node_type: memory                                            
+       6 +  type: project                                                
+       7 +  originSessionId: b12d096b-ad74-47f4-befb-7b99af81fbfe        
+       8 +  modified: 2026-12-09T11:57:56.586Z                           
+       9 +---                                                            
+      10 +                                                               
+      11 +Recruitment task for Autofixer (Fullstack Software Engineer, AI
+         +-native), started 2026-12-09. Project lives in `C:\Autofixer\Au
+         +toFixer_PK`, public repo https://github.com/Piotrekkot/AutoFixe
+         +r_PK (branch `master`). Working files are in `ClaudeWork/` (PLA
+         +N, CONCEPT, DECISIONS, SUBMISSION, TIPS, sessions/); the brief 
+         +is in `ClaudeWork/start/` (gitignored).                        
+      12 +                                                               
+      13 +**Why:** recruiters grade the exported Claude Code sessions (pr
+         +ompts + AI workflow), so every session must end with `/export` 
+         +to `ClaudeWork/sessions/`. The build budget is 2h, so scope sta
+         +ys tight.                                                      
+      14 +                                                               
+      15 +**How to apply:** at session start read `CLAUDE.md` + `ClaudeWo
+         +rk/PLAN.md`; at session end remind about PLAN update, commit an
+         +d `/export`. Use Expo Go-compatible libraries only. See [[user-
+         +mobile-mentoring]].                                            
+  ⎿  Created ClaudeWork\claude-memory\commit-only-on-approval.md +15
+       1 +---                                                            
+       2 +name: commit-only-on-approval                                  
+       3 +description: "Never git commit/push without the user's explicit
+         + manual approval; show files + message and ask first"          
+       4 +metadata:                                                      
+       5 +  node_type: memory                                            
+       6 +  type: feedback                                               
+       7 +  originSessionId: b12d096b-ad74-47f4-befb-7b99af81fbfe        
+       8 +  modified: 2026-12-09T12:49:58.735Z                           
+       9 +---                                                            
+      10 +                                                               
+      11 +Never run `git commit` or `git push` on the user's own initiati
+         +ve, including at the end of a session. Show `git status`, a sho
+         +rt summary of the changes and the proposed commit message, then
+         + ask for approval and wait for an explicit "yes".              
+      12 +                                                               
+      13 +**Why:** the user reviews every file before it enters the publi
+         +c repo (decided 2026-12-09, D-012 in the Autofixer project).   
+      14 +                                                               
+      15 +**How to apply:** this applies to every stage and every end-of-
+         +session checklist in [[autofixer-recruitment-task]], and takes 
+         +precedence over any "commit + push" step in plans or prompts.  
+  ⎿  … +1 file changed
+     ClaudeWork\claude-memory\user-mobile-mentoring.md
+
+● Update(ClaudeWork\DECISIONS.md)
+  ⎿  Added 2 lines, removed 2 lines
+      16  ### D-003 ✅ Platforma docelowa: Android (emulator Pixel_10)
+      17  - **Dlaczego:** praca na Windowsie, bez dostępu do symulatora i
+          OS. Kod pisany cross-platform, ale testowany i nagrywany na And
+          roidzie.
+      18 
+      19 -### D-004 ✅ Publiczne repo GitHub `AutoFixer_PK`, materiały re
+         -krutacyjne poza repo                                           
+      20 -- **Dlaczego:** wymóg oddania (link do repo). Treść maila i ofe
+         -rty (`ClaudeWork/start/`) jest w `.gitignore`, bo to koresponde
+         -ncja z firmą, nie kod. Pozostałe pliki `ClaudeWork/` są publicz
+         -ne, bo pokazują proces pracy z AI.                             
+      19 +### D-004 ✅ Publiczne repo GitHub `AutoFixer_PK`, **cały proce
+         +s w repo** (zmienione w sesji 01)                              
+      20 +- **Dlaczego:** wymóg oddania (link do repo), a rekruter ocenia
+         + pracę z AI. Pierwotnie `ClaudeWork/start/` (mail, oferta) był 
+         +w `.gitignore`. Autor zdecydował, że trafia do repo: ogłoszenie
+         + jest publiczne, a treść maila i tak jest w eksporcie sesji. Do
+         + repo trafia też snapshot pamięci Claude (`ClaudeWork/claude-me
+         +mory/`).                                                       
+      21 
+      22  ### D-005 ✅ Dokumentacja robocza po polsku
+      23  - **Dlaczego:** firma i rekruterzy polscy. README można rozważy
+          ć dwujęzyczne (wymóg: dobra komunikacja PL/EN).
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line
+      17  | `ClaudeWork/SUBMISSION.md` | Checklista rzeczy do odesłania +
+           szkice tekstów |
+      18  | `ClaudeWork/TIPS.md` | Tipy mobile/UX dla autora (dopisuj now
+          e, gdy się pojawią) |
+      19  | `ClaudeWork/plans/` | **Wszystkie plany** (z plan mode i więk
+          sze), numerowane `NN-nazwa.md`, ze statusem na górze |
+      20 +| `ClaudeWork/claude-memory/` | Snapshot pamięci Claude (`~/.cl
+         +aude/projects/C--Autofixer/memory/`), odświeżany na koniec sesj
+         +i |                                                            
+      21  | `ClaudeWork/AI_WORKFLOW.md` | Mocne strony pracy autora z AI:
+           krótki wpis po każdej sesji |
+      22  | `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export
+          `): **obowiązkowe do oddania** + prompty startowe kolejnych ses
+          ji |
+      23 
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      76 
+      77  Kolejność na koniec sesji:
+      78  1. odhacz `PLAN.md`,
+      79 -2. skopiuj plany do `ClaudeWork/plans/`,                       
+      79 +2. skopiuj plany do `ClaudeWork/plans/` i odśwież snapshot pami
+         +ęci w `ClaudeWork/claude-memory/`,                             
+      80  3. dopisz wpis do `ClaudeWork/AI_WORKFLOW.md` (3–6 punktów: co
+          autor zrobił dobrze, gdzie poprawił lub zweryfikował AI),
+      81  4. pokaż zmiany i proponowany commit, a **po akceptacji autora*
+          * wykonaj commit + push,
+      82  5. przygotuj nazwę eksportu i prompt startowy następnej sesji (
+          `ClaudeWork/sessions/NN-prompt-startowy.md`),
+
+● Update(ClaudeWork\AI_WORKFLOW.md)
+  ⎿  Added 1 line
+      21    - zakaz „dopaminowych” animacji,
+      22    - jedna gałąź zamiast PR-ów.
+      23  - **Niezależna weryfikacja wieloagentowa.** Zleciłem 2 review p
+          lanu osobnym agentom z rolami (kierowca + właściciel warsztatu;
+           Head of Product). Najlepsze uwagi przyjąłem selektywnie, bez p
+          rzebudowy.
+      24 +- **Kontrola nad repo:** commit wyłącznie po mojej ręcznej akce
+         +ptacji. Przeglądam pliki, zanim trafią do publicznego repo. Cał
+         +y proces (brief, plany, review, pamięć agenta) jest jawny.     
+      25  - **Plan mode i higiena sesji:** plan zatwierdzony do zapisu, a
+          le niewykonany; eksport rozmowy + prompt przekazania przed `/cl
+          ear`, żeby nie tracić jakości w przepełnionym kontekście.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Obie zmiany są gotowe, ale nic nie zostało zcommitowane. Czekam na Twoją
+  akceptację.
+
+  Zasada „commit tylko po Twojej zgodzie” jest zapisana w:
+  - CLAUDE.md: w zasadach gita i na liście końca sesji,
+  - DECISIONS.md jako D-012,
+  - pamięci Claude.
+
+  Prompt na sesję 02 i plan koncepcji też ją uwzględniają. Od teraz przed każdym
+  commitem pokazuję pliki, skrót zmian i komunikat, a potem czekam na Twoje
+  „tak”.
+
+  Wszystkie pliki .md w repo:
+  - ClaudeWork/start/ (mail i oferta) jest już odblokowany w .gitignore.
+  - Snapshot pamięci Claude jest w ClaudeWork/claude-memory/. Będę go odświeżał
+    na koniec każdej sesji.
+  - D-004 opisuje teraz tę zmianę decyzji, a AI_WORKFLOW.md ma dopisany punkt o
+    kontroli nad repo.
+
+  Do akceptacji: commit
+
+  Pliki (13):
+
+  ┌────────────────────────────────────────────┬────────────────────────────┐
+  │                 Zmienione                  │            Nowe            │
+  ├────────────────────────────────────────────┼────────────────────────────┤
+  │ .gitignore: usunięte ignorowanie           │ ClaudeWork/start/email.md, │
+  │ ClaudeWork/start/                          │  oferta.md                 │
+  ├────────────────────────────────────────────┼────────────────────────────┤
+  │ CLAUDE.md: zasada commitów, pamięć, lista  │ ClaudeWork/claude-memory/  │
+  │ końca sesji                                │ (5 plików)                 │
+  ├────────────────────────────────────────────┼────────────────────────────┤
+  │ ClaudeWork/DECISIONS.md: D-004 zmieniona,  │                            │
+  │ D-012 nowa                                 │                            │
+  ├────────────────────────────────────────────┼────────────────────────────┤
+  │ ClaudeWork/AI_WORKFLOW.md: punkt o         │                            │
+  │ kontroli nad repo                          │                            │
+  ├────────────────────────────────────────────┼────────────────────────────┤
+  │ ClaudeWork/plans/01-koncepcja-v2.md:       │                            │
+  │ commit po akceptacji                       │                            │
+  ├────────────────────────────────────────────┼────────────────────────────┤
+  │ ClaudeWork/sessions/02-prompt-startowy.md: │                            │
+  │  commit po akceptacji                      │                            │
+  └────────────────────────────────────────────┴────────────────────────────┘
+
+  Proponowany komunikat:
+  Make whole AI process public: brief, Claude memory snapshot; commits only on 
+  manual approval
+
+  Pliki są gotowe do przejrzenia. Napisz „tak”, a zrobię commit i push na
+  master. Potem eksport (/export 
+  ClaudeWork/sessions/01-setup-research-koncepcja.txt) i /clear.
+
+  Prompt na sesję 02 trochę się zmienił: teraz każe pokazać commit eksportu
+  przed wykonaniem. Skopiuj aktualną wersję z
+  ClaudeWork/sessions/02-prompt-startowy.md, a nie z mojej poprzedniej
+  wiadomości.
+
+✻ Churned for 1m 8s · done 1:51 PM
+
+❯ tak, commituj i pushuj                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Zrobione: commit 84944a5 jest na master i wypchnięty na GitHub, a w folderze
+  projektu nie zostały żadne niezapisane zmiany.
+
+  Teraz po kolei:
+  1. /export ClaudeWork/sessions/01-setup-research-koncepcja.txt
+  2. Skopiuj prompt z ClaudeWork/sessions/02-prompt-startowy.md
+  3. /clear. Nową sesję uruchom w C:\Autofixer\AutoFixer_PK, żeby załadował się
+     CLAUDE.md.
+
+  Eksport powstaje po tym commicie, więc na razie będzie tylko lokalnie. W sesji
+  02 pokażę Ci go do akceptacji przed commitem.
+
+✻ Cooked for 7s · done 1:51 PM

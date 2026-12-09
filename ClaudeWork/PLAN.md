@@ -7,18 +7,21 @@
 - [x] Projekt Expo (SDK 58, expo-router, TypeScript)
 - [x] Struktura `ClaudeWork/`, `CLAUDE.md`, pliki robocze
 - [x] Publiczne repo na GitHubie
-- [ ] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 przez Expo Go (`npx expo start` → `a`)
-- [ ] Wyczyszczenie szablonu (usunięcie zakładek/ekranów demo)
+- [x] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 przez Expo Go (`npx expo start` → `a`): Expo Go 58.0.6, OK (sesja 02)
+- [x] Audyt: `expo-doctor` 20/20 (po `expo install --fix`), `tsc` OK, `expo lint` OK → D-013, D-014
+- [ ] Wyczyszczenie szablonu (usunięcie zakładek/ekranów demo + nieużywanych zależności z D-015)
+- [x] Narzędzia AI wg decyzji autora (D-016): plugin expo, mobile-mcp, `.claude/settings.json` + hook typecheck
+- [x] Zależności zainstalowane (D-015): `expo-haptics`, `jest-expo` + `jest` 30 (test dymny OK)
 
 ## Etap 1: Research i koncepcja (≈15 min)
 - [x] Research: Autofixer, konkurencja, potrzeby kierowcy → `RESEARCH.md`
 - [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy → części + trudność naprawy)
 - [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debugowania → `CLAUDE.md`
 - [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepcja-v2.md` (zapisany, **niewykonany**)
-- [ ] Sesja 02: audyt setupu (środowisko, zależności, skille/MCP) → `sessions/02-prompt-startowy.md`
+- [x] Sesja 02: audyt setupu (środowisko, zależności, skille/MCP) → `sessions/02-prompt-startowy.md`
 - [ ] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md`, `RESEARCH.md`, `DESIGN.md`
 - [ ] Sesja stylów (wymagania autora) → kierunek wizualny
-- [ ] Wybrać biblioteki (drawer, wykres, haptyka) → `DECISIONS.md`
+- [x] Biblioteki wybrane i zweryfikowane pod SDK 58 / Expo Go → D-006 (własny drawer), D-007 (wykres na `View`), D-015
 - [ ] Model danych: typy w `src/types`, przykładowe dane w `src/data/*.json`
 
 ## Etap 2: Ekran główny (≈40 min)
@@ -48,3 +51,4 @@
 | Data | Sesja | Co | Czas |
 |---|---|---|---|
 | 2026-12-09 | 01 | Analiza zadania, init, repo, research, zasady WCAG/UX, plan koncepcji + 2 review | |
+| 2026-12-09 | 02 | Audyt setupu: doctor/tsc/lint, Expo Go na emulatorze, weryfikacja bibliotek, propozycje narzędzi AI | |

@@ -23,3 +23,15 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
 - **Niezależna weryfikacja wieloagentowa.** Zleciłem 2 review planu osobnym agentom z rolami (kierowca + właściciel warsztatu; Head of Product). Najlepsze uwagi przyjąłem selektywnie, bez przebudowy.
 - **Kontrola nad repo:** commit wyłącznie po mojej ręcznej akceptacji. Przeglądam pliki, zanim trafią do publicznego repo. Cały proces (brief, plany, review, pamięć agenta) jest jawny.
 - **Plan mode i higiena sesji:** plan zatwierdzony do zapisu, ale niewykonany; eksport rozmowy + prompt przekazania przed `/clear`, żeby nie tracić jakości w przepełnionym kontekście.
+
+## Sesja 02: audyt setupu przed kodem (2026-12-09)
+- **Audyt zamiast „od razu buduj”.** Zanim powstała linia kodu, zleciłem sprawdzenie środowiska (doctor, tsc, lint, start w Expo Go). Wyszły 3 ciche problemy: zła wersja patcha `react-native`, `tsc` zależny od `expo-env.d.ts` i plugin Expo „włączony”, ale niezainstalowany.
+- **Weryfikacja zamiast zaufania.** Kazałem sprawdzać każdą bibliotekę w docs SDK 58. Gdzie docs milczały (haptyka w Expo Go), agent zweryfikował to w samej binarce Expo Go z emulatora. Dzięki temu zmieniliśmy wcześniejszą rekomendację (gorhom → własny drawer: otwarte bugi z Reanimated 4.7) i odrzuciliśmy `victory-native` (niezgodna wersja Skia).
+- **Agent ma oczy.** Dołożyłem `mobile-mcp`: Claude sam robi zrzuty i tapnięcia w emulatorze, więc „gotowe” znaczy „sprawdzone na ekranie”, a nie „kompiluje się”.
+- **Guardrails w konfiguracji, nie w pamięci rozmowy:**
+  - plany zapisywane od razu w repo,
+  - allowlista tylko dla komend weryfikujących,
+  - commit/push zawsze z pytaniem,
+  - hook `Stop` z typecheckiem, który nie pozwala zakończyć odpowiedzi z czerwonym `tsc`.
+- **Bezpieczeństwo łańcucha zależności:** MCP przypięty do konkretnej wersji (nie `@latest`); eksport sesji przeskanowany pod kątem sekretów przed publikacją.
+- **Haptyka na prawdziwym sprzęcie** (OnePlus 8 Pro), bo emulator jej nie odda.

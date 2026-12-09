@@ -9,6 +9,13 @@ Notatki dla mnie: rzeczy, które zmieniły się od czasu, gdy ostatnio robiłem 
 - **Java 1.8 na PATH** nie przeszkadza w Expo Go. Gdyby kiedyś był potrzebny `npx expo run:android`, ustaw `JAVA_HOME` na JDK z Android Studio: `C:\Program Files\Android\Android Studio\jbr`.
 - Szybkie akcje w terminalu Metro: `r` przeładowanie, `m` menu deweloperskie, `j` debugger. Po instalacji paczki czasem potrzebny `npx expo start -c` (czyści cache).
 - Fast Refresh zachowuje stan komponentu. Jeśli coś „dziwnie” działa po edycji, zrób pełny reload (`r`).
+- **Wersja Expo Go musi pasować do SDK.** Sprawdzisz ją przez `adb shell dumpsys package host.exp.exponent | grep versionName` (dla nas 58.x). Expo Go obsługuje tylko jedno SDK naraz.
+- **`expo-env.d.ts` generuje `npx expo start`** (jest w `.gitignore`). Na świeżym klonie `tsc` może krzyczeć o typach (np. importy CSS), dopóki raz nie odpalisz `expo start`.
+- „Docs mówią, że jest w Expo Go” to jedno. Pewniak: `node_modules/expo/bundledNativeModules.json` + sprawdzenie na emulatorze.
+- **Android haptyka:** `impactAsync`/`notificationAsync` są na Androidzie symulowane przez Vibrator. Docs SDK 58 zalecają `performAndroidHapticsAsync` (natywne wzorce systemowe). Warto mieć jeden helper `src/lib/haptics.ts` z rozgałęzieniem per platforma.
+- **Udostępnianie tekstu:** `Share.share({ message })` z `react-native`. `expo-sharing` służy do plików, nie do tekstu.
+- **Windows + `npx expo install ... -- --dev`:** separator `--` potrafi zginąć (Git Bash / PowerShell) i pakiet ląduje w `dependencies`. W PowerShellu pisz `"--"` w cudzysłowie i zawsze sprawdź `package.json` po instalacji.
+- **Haptyka na OnePlus 8 Pro:** Expo Go z Play Store, ta sama sieć Wi-Fi co PC, skan QR z terminala `npx expo start`. Jeśli sieć blokuje, użyj `npx expo start --tunnel`.
 
 ## Haptyka: ważne!
 

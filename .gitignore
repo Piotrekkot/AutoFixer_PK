@@ -42,3 +42,6 @@ example
 /ios
 /android
 
+
+# Claude Code: osobiste ustawienia (nie commitujemy)
+.claude/settings.local.json
