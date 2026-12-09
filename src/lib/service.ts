@@ -32,8 +32,14 @@ export function serviceStatus(rule: ServiceRule, { vehicle, mileageKm, today, re
     const last = recent ? mileageKm - vehicle.kmPerYear : (rule.lastDoneKm ?? 0);
     const remaining = last + interval - mileageKm;
     const soon = remaining <= (vehicle.kmPerYear * HORIZON_MONTHS) / 12;
+    // Po zaokrągleniu do 100 km różnica 0 dałaby „za ~0 km” albo „po terminie o ~-0 km”.
+    const rounded = round100(Math.abs(remaining));
     const due =
-      remaining > 0 ? `za ${formatKm(round100(remaining), true)}` : `po terminie o ${formatKm(round100(-remaining), true)}`;
+      rounded === 0
+        ? 'termin wymiany teraz'
+        : remaining > 0
+          ? `za ${formatKm(rounded, true)}`
+          : `po terminie o ${formatKm(rounded, true)}`;
     const detail = recent
       ? 'Wymieniony niedawno (Twoja korekta)'
       : soon

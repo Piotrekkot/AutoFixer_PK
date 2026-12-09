@@ -304,6 +304,20 @@ describe('serwis', () => {
     const s = serviceStatus(oil, { ...input, mileageKm: (oil.lastDoneKm ?? 0) + (oil.intervalKm ?? 15000) + 2000 });
     expect(s.dueSoon).toBe(true);
     expect(s.wear).toBeGreaterThan(1);
+    expect(s.detail).toMatch(/po terminie o ~2\s?000 km/);
+  });
+
+  // Regresja (sesja 11): tylne tarcze przy 175 000 km pokazywały „po terminie o ~-0 km”.
+  test.each([
+    ['dokładnie w terminie', 0],
+    ['30 km przed terminem', -30],
+    ['30 km po terminie', 30],
+  ])('termin co do 100 km (%s): „termin wymiany teraz”, bez „~0 km” i „-0”', (_, offset) => {
+    const discs = serviceRules.find((r) => r.id === 'rear-discs')!;
+    const due = (discs.lastDoneKm ?? 0) + (discs.intervalKm ?? 15000);
+    const s = serviceStatus(discs, { ...input, mileageKm: due + offset });
+    expect(s.detail).toContain('termin wymiany teraz');
+    expect(s.detail).not.toMatch(/-0|~0 km/);
   });
 
   test.each(serviceRules.map((r) => [r.id, r]))('wykres „Zużycie” dla %s: spójna skala i opis dla czytnika', (_, rule) => {
