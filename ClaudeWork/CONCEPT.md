@@ -1,6 +1,6 @@
 # Koncepcja v2: „objaw → co sprawdzić → jaka część pasuje”
 
-> Status: **AKTUALNA** (sesja 03, 2026-12-09). Źródło: `plans/01-koncepcja-v2.md` (po 2 review: ⟵R1 kierowca + warsztat, ⟵R2 Head of Product). Uzasadnienia: `RESEARCH.md` sekcje 5–8, decyzje: `DECISIONS.md` D-017…D-027. Styl wizualny: osobna sesja.
+> Status: **AKTUALNA** (sesja 03, 2026-12-09). Źródło: `plans/01-koncepcja-v2.md` (po 2 review: ⟵R1 kierowca + warsztat, ⟵R2 Head of Product). Uzasadnienia: `RESEARCH.md` sekcje 5–8, decyzje: `DECISIONS.md` D-017…D-027. Styl wizualny: sesja 04 (D-029…D-031).
 
 ### 0. Teza (pierwsze zdania README) ⟵R2
 > *Sprzedawca części, który diagnozuje, musi umieć powiedzieć „nic nie kupuj”. Ten ekran oddziela to, czego Autofixer jest **pewien** (część pasuje do Twojego auta), od tego, co AI **podejrzewa** (co się zepsuło), i pomaga to sprawdzić, zanim wydasz pieniądze.*
@@ -27,6 +27,8 @@
   - **nigdy sam** (układ wysokiego napięcia).
 
 ### 4. Ekran główny: hierarchia od góry
+> **Zmiana w sesji 04 (D-031):** pod paskiem auta przełącznik **„Coś się dzieje / Szukam części”**. Poniższa hierarchia opisuje tryb „Coś się dzieje” (domyślny). Tryb części: pole „nazwa albo numer OE”, „Kup ponownie” z zamówień, kategorie, wyniki z paskiem „Wszystkie pasują… po VIN”, karta Adama „Nie wiesz, jaka część? → Opisz objaw”. Pozycja z „Warto sprawdzić” otwiera **ten sam drawer** w trybie serwisowym z blokiem „Skąd to wiemy / Wymieniałeś go już?” (zastępuje osobne „To się nie zgadza”). Styl: `plans/02-kierunek-wizualny.md`, D-029, D-030.
+
 1. **Pasek auta:** *Toyota Auris Hybrid · 2015 · ~168 400 km*. Bez znacznika VIN.
 2. **GŁÓWNE: „Co się dzieje z autem?”** Pole *„Opisz objaw albo wpisz część”* + chipy ułożone sezonowo (grudzień):
    - **„Nie zapala się READY”** (scenariusz demo),

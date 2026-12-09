@@ -1,0 +1,945 @@
+ ▐▛███▛█   Claude Code v2.1.340
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   C:\Autofixer\AutoFixer_PK
+
+
+❯ /effort                                                                       
+  ⎿  Set effort level to medium (saved as your default for new sessions):
+     Balanced approach with standard implementation and testing
+
+❯ /mcp                                                                          
+  ⎿  Signed in and connected to plugin:expo:expo.
+
+❯ Prompt startowy: sesja 03                                                     
+                                                                                
+  Kontynuujemy zadanie rekrutacyjne Autofixer (aplikacja Expo dla kierowców).   
+  To sesja 03. Poprzednia (02: audyt setupu) skończyła się eksportem i /clear.  
+                                                                                
+  Najpierw kontekst:                                                            
+  - przeczytaj CLAUDE.md, ClaudeWork/PLAN.md, ClaudeWork/DECISIONS.md           
+  (szczególnie D-006, D-007, D-013…D-016), ClaudeWork/plans/01-koncepcja-v2.md  
+  i ClaudeWork/AI_WORKFLOW.md;                                                  
+  - sprawdź, czy widzisz swoją pamięć (wpis „Autofixer dev setup”). Jeśli nie,  
+  przywróć ją ze snapshotu ClaudeWork/claude-memory/.                           
+                                                                                
+  Potwierdź w 2–3 zdaniach stan projektu.                                       
+                                                                                
+  Sprawdzenie narzędzi (krótko):                                                
+  0. Uruchomiłem sesję inaczej niż w 01–02. Sprawdź jednorazowo katalog         
+  startowy sesji i czy ładują się ustawienia repo                               
+  (AutoFixer_PK/.claude/settings.json: plugin, hook, plansDirectory, reguły ask 
+  dla commit/push). Wynik zanotuj w D-016, bez dalszych uwag o lokalizacji.     
+  1. Czy skille pluginu expo są widoczne (np. expo-animation)?                  
+  2. Czy mobile-mcp jest zatwierdzony (/mcp)? Zrób jeden zrzut emulatora przez  
+  MCP.                                                                          
+  3. Czy hook Stop jest zarejestrowany (/hooks)?                                
+                                                                                
+  Cel sesji: wykonać plan 01 (koncepcja v2). Bez stylów i bez kodu aplikacji.   
+  1. Zrób to, co plan wypisuje w „Pliki do zmiany po akceptacji”: CONCEPT.md,   
+  DECISIONS.md (decyzje dostają kolejne wolne numery od D-017), RESEARCH.md,    
+  DESIGN.md, CLAUDE.md + PLAN.md, pamięć.                                       
+  2. Plan mode: sprawdź, czy plan zapisuje się od razu w ClaudeWork/plans/      
+  (plansDirectory). Jeśli nie, skopiuj ręcznie i zanotuj w D-016.               
+  3. Na koniec procedura z CLAUDE.md („Koniec sesji”). Commit tylko po mojej    
+  akceptacji.                                                                   
+                                                                                
+  Mam też swój plik ClaudeWork/design/designprompt.md (jeszcze                  
+  niezacommitowany) do sesji stylów. Na razie go nie wykonuj.                   
+                                                                                
+  Koryguj mnie, jeśli coś proponuję nieoptymalnie.                              
+  Połączyłem też mcp i rozwiązałem problem z nieprawidłową lokalizacją, robimy  
+  teraz na effort medium ponieważ chcemy szybko przejść do tworzenia aplikacji  
+  - czas nas goni, sprawdź wszystko szybko i daj krótkie i zwięzłe              
+  podsumowanie, następnie zajmiemy się designem                                 
+
+  Read 1 file, called mobile-mcp, ran 3 shell commands (ctrl+o to expand)
+
+● Bash({ printf '# Koncepcja v2: „objaw → co sprawdzić → jaka część pasuje”\n\n>
+      Status: **AKTUALNA** (sesja 03, 2026-12-09). Źródło:
+      `plans/01-koncepcja-v2.md` (po 2…)
+  ⎿  # Koncepcja v2: „objaw → co sprawdzić → jaka część pasuje”
+
+     > Status: **AKTUALNA** (sesja 03, 2026-12-09). Źródło: `plans/01-konce
+     … +35 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\CONCEPT.md +144 -60
+        1 -# Koncepcja                                                   
+        2 -                                                              
+        3 -> ⚠️ Status: **NIEAKTUALNE, do przepisania** na podstawie `RES
+          -EARCH.md` (sekcja 5: analiza pomysłu autora i rekomendacja). P
+          -oniżej pierwszy szkic, zostawiony dla historii.               
+        4 -                                                              
+        5 -## 1. Kontekst produktu (z oferty)                            
+        6 -                                                              
+        7 -- Misja: **„dać kierowcy niezależność”**. Nowy produkt AI dla 
+          -kierowców, budowany przy marketplace części Autofixer (~1 mln 
+          -zamówień/rok, rynki europejskie).                             
+        8 -- Niezależność = kierowca **rozumie**, co się dzieje z autem, 
+          -**wie**, ile to kosztuje, i **decyduje**: zrobić sam, jechać d
+          -o warsztatu czy poczekać. Nie musi ślepo ufać mechanikowi.    
+        9 -- Atut firmy: dane o częściach, cenach i dostawach, więc AI mo
+          -że od razu podpowiedzieć konkretną część i realny koszt.      
+       10 -                                                              
+       11 -## 2. Użytkownik i moment otwarcia                            
+       12 -                                                              
+       13 -Kierowca, nie entuzjasta motoryzacji. Otwiera aplikację, bo:  
+       14 -1. coś się dzieje („stuka”, „zapaliła się kontrolka”),        
+       15 -2. chce wiedzieć, czy coś go czeka (serwis, przegląd, OC, opon
+          -y),                                                           
+       16 -3. dostał przypomnienie.                                      
+       17 -                                                              
+       18 -**Pierwszy ekran ma w 3 sekundy odpowiedzieć: „Czy z moim aute
+          -m wszystko OK i czy coś mnie czeka?”**                        
+       19 -                                                              
+       20 -## 3. Propozycja ekranu głównego: „Moje auto”                 
+       21 -                                                              
+       22 -Od góry (hierarchia = ważność):                               
+       23 -                                                              
+       24 -1. **Nagłówek auta**: model, silnik, przebieg (np. *Skoda Octa
+          -via III 2.0 TDI · 184 230 km*).                               
+       25 -2. **Hero „Stan auta”**: wskaźnik (pierścień 0–100) + jedno zd
+          -anie po ludzku. **Stan zależny od danych:**                   
+       26 -   - ✅ wszystko OK → spokojny kolor, „Nic pilnego. Następny s
+          -erwis za ~2 400 km”                                           
+       27 -   - ⚠️ coś wkrótce → bursztyn, „2 rzeczy w ciągu miesiąca”   
+       28 -   - 🔴 pilne → czerwień, „Klocki hamulcowe: zostało ~300 km” 
+       29 -3. **„Na teraz”**: lista kart serwisowych wyliczonych z JSON (
+          -olej, klocki, przegląd, OC, opony zimowe, bo jest grudzień). K
+          -ażda karta: pasek zużycia, ile km/dni zostało, **koszt: zrób s
+          -am vs warsztat** (to jest właśnie niezależność i most do marke
+          -tplace).                                                      
+       30 -4. **Interakcja zmieniająca stan:** „Oznacz jako zrobione” na 
+          -karcie → karta animuje się, wskaźnik stanu przelicza się i roś
+          -nie, haptyka „success”. *(Alternatywa: aktualizacja przebiegu.
+          -)*                                                            
+       31 -5. **Główny przycisk (FAB / dolny CTA): „Zapytaj AI mechanika”
+          -** otwiera drawer.                                            
+       32 -                                                              
+       33 -## 4. Drawer                                                  
+       34 -                                                              
+       35 -Wysuwany od dołu, sprężyście, zamykany gestem w dół. Elementy 
+          -wchodzą kaskadowo (stagger).                                  
+       36 -                                                              
+       37 -| Wymóg | Propozycja |                                        
+        1 +# Koncepcja v2: „objaw → co sprawdzić → jaka część pasuje”    
+        2 +                                                              
+        3 +> Status: **AKTUALNA** (sesja 03, 2026-12-09). Źródło: `plans/
+          +01-koncepcja-v2.md` (po 2 review: ⟵R1 kierowca + warsztat, ⟵R2
+          + Head of Product). Uzasadnienia: `RESEARCH.md` sekcje 5–8, dec
+          +yzje: `DECISIONS.md` D-017…D-027. Styl wizualny: osobna sesja.
+     … +165 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\plans\01-koncepcja-v2.md +1 -1
+      1  # Plan 01: koncepcja produktu v2 (po 2 review)
+      2 
+      3 -> Status: **ZATWIERDZONY DO ZAPISU, NIEWYKONANY** (sesja 01, 202
+        -6-12-09). Wykonanie w kolejnej sesji.                           
+      3 +> Status: **WYKONANY** (sesja 03, 2026-12-09). Zatwierdzony w se
+        +sji 01. Treść przeniesiona do `CONCEPT.md`, decyzje D-017…D-027.
+      4 
+      5  ## Context
+      6  Po researchu (`ClaudeWork/RESEARCH.md`) autor przyjął kierunek:
+         **objaw → rekomendacja części + ocena naprawy**.
+
+● Pamięć przywrócona ze snapshotu, CONCEPT.md przepisany z planu 01. Teraz
+  dopisuję decyzje D-017…D-027, RESEARCH, DESIGN, PLAN i pamięć.
+
+● Bash(cat >> ClaudeWork/DECISIONS.md <<'EOF'
+      - **Sesja 03 (weryfikacja):** sesja startuje z **rootu repo**
+      (`C:\Autofixer\AutoFixer_PK`). Ładują się ustawienia repo:…)
+  ⎿  88:- **Sesja 03 (weryfikacja):** sesja startuje z **rootu repo** (`C:\
+     Autofixer\
+     Hook `Stop` i reguły `ask` są w `.claude/settings.json` repo (do potwi
+     erdzenia przez `/hooks`).
+  ⎿  Updated ClaudeWork\DECISIONS.md +133 -87
+        1 -# Dziennik decyzji                                            
+        2 -                                                              
+        3 -Format: krótko, co, dlaczego i jaka alternatywa została odrzuc
+          -ona. Status: ✅ przyjęta, 🟡 propozycja (do potwierdzenia), ❌
+          - odrzucona.                                                   
+        4 -                                                              
+        5 ----                                                           
+        6 -                                                              
+        7 -### D-001 ✅ Expo SDK 58 + expo-router + TypeScript (szablon `
+          -create-expo-app`)                                             
+        8 -- **Dlaczego:** wymóg zadania, a do tego stack firmy (React Na
+          -tive / Expo). Szablon ma już Reanimated 4, Gesture Handler i S
+          -afe Area.                                                     
+        9 -- **Konsekwencja:** szablon demo (zakładki, ekran explore) do 
+          -usunięcia. Zostaje jeden ekran główny.                        
+       10 -                                                              
+       11 -### D-002 ✅ Uruchamianie przez **Expo Go**, bez development b
+          -uilda                                                         
+       12 -- **Dlaczego:** zadanie wymaga `npx expo start`. Expo Go nie w
+          -ymaga kompilacji natywnej (Gradle/JDK), więc recenzent uruchom
+          -i projekt najprościej.                                        
+       13 -- **Konsekwencja:** używamy tylko bibliotek dostępnych w Expo 
+          -Go (reanimated, gesture-handler, expo-haptics, react-native-sv
+          -g, expo-image, @gorhom/bottom-sheet (czysty JS)). Przed instal
+          -acją każdej biblioteki weryfikujemy kompatybilność z SDK 58.  
+       14 -- **Odrzucone:** `npx expo run:android` (wymaga JDK 17+; na PA
+          -TH jest Java 1.8, poza tym nic nam to nie daje).              
+       15 -                                                              
+       16 -### D-003 ✅ Platforma docelowa: Android (emulator Pixel_10)  
+       17 -- **Dlaczego:** praca na Windowsie, bez dostępu do symulatora 
+          -iOS. Kod pisany cross-platform, ale testowany i nagrywany na A
+          -ndroidzie.                                                    
+       18 -                                                              
+       19 -### D-004 ✅ Publiczne repo GitHub `AutoFixer_PK`, **cały proc
+          -es w repo** (zmienione w sesji 01)                            
+       20 -- **Dlaczego:** wymóg oddania (link do repo), a rekruter oceni
+          -a pracę z AI. Pierwotnie `ClaudeWork/start/` (mail, oferta) by
+          -ł w `.gitignore`. Autor zdecydował, że trafia do repo: ogłosze
+          -nie jest publiczne, a treść maila i tak jest w eksporcie sesji
+          -. Do repo trafia też snapshot pamięci Claude (`ClaudeWork/clau
+          -de-memory/`).                                                 
+       21 -                                                              
+       22 -### D-005 ✅ Dokumentacja robocza po polsku                   
+       23 -- **Dlaczego:** firma i rekruterzy polscy. README można rozważ
+          -yć dwujęzyczne (wymóg: dobra komunikacja PL/EN).              
+       24 -                                                              
+       25 -### D-008 ✅ Jedna gałąź `master`, bez PR-ów                  
+       26 -- **Dlaczego:** brak środowisk i wersji, bo to prototyp na 2 h
+          -. Gałęzie i PR-y to narzut bez wartości. Historia commitów i t
+          -ak pokazuje proces.                                           
+       27 -                                                              
+       28 -### D-009 ✅ Twardy limit debugowania: ~10 min lub 3 próby na 
+          -problem                                                       
+       29 -- **Dlaczego:** budżet 2 h. Po limicie Claude przerywa i pyta:
+          - dalej / obejście / wycinamy. Szczegóły w `CLAUDE.md`.        
+       30 -                                                              
+       31 -### D-010 ✅ Projektowanie wg WCAG 2.2 AA + zasad z `DESIGN.md
+          -`                                                             
+       32 -- **Dlaczego:** „smak i detale” to kryterium oceny, a dostępno
+          -ść jest jego częścią. Świadome odstępstwo: blokada orientacji 
+          -pionowej (prototyp).                                          
+       33 -                                                              
+       34 -### D-011 ✅ Research przed koncepcją                         
+       35 -- **Dlaczego:** pomysł na ekran ma wynikać z potrzeb kierowcy 
+          -i strategii Autofixera, nie z intuicji. Wyniki w `RESEARCH.md`
+          -.                                                             
+       36 -                                                              
+       37 -### D-012 ✅ Commit i push tylko po ręcznej akceptacji autora 
+       38 -- **Dlaczego:** autor przegląda każdy plik przed wejściem do p
+          -ublicznego repo. Claude proponuje commit (lista plików, skrót,
+          - komunikat) i czeka na „tak”.                                 
+       39 -- Uwaga: decyzje z `plans/01-koncepcja-v2.md` dostaną **kolejn
+          -e wolne numery** przy wykonaniu planu (sesja 02 zajęła D-013…D
+          --016).                                                        
+       40 -                                                              
+     … +180 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(sed -i 's/`Gesture.Pan`/`Gesture.Pan()`/; s/obsługuje `require`/obsługuje
+      `require()`/' ClaudeWork/DECISIONS.md && git diff ClaudeWork/DECISIONS.md
+      | grep "^-" )
+  ⎿  warning: in the working copy of 'ClaudeWork/DECISIONS.md', LF will be
+     replaced by CRLF the next time Git touches it
+     --- a/ClaudeWork/DECISIONS.md
+     … +3 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\DECISIONS.md +133 -133
+        1 -# Dziennik decyzji                                            
+        2 -                                                              
+        3 -Format: krótko, co, dlaczego i jaka alternatywa została odrzuc
+          -ona. Status: ✅ przyjęta, 🟡 propozycja (do potwierdzenia), ❌
+          - odrzucona.                                                   
+        4 -                                                              
+        5 ----                                                           
+        6 -                                                              
+        7 -### D-001 ✅ Expo SDK 58 + expo-router + TypeScript (szablon `
+          -create-expo-app`)                                             
+        8 -- **Dlaczego:** wymóg zadania, a do tego stack firmy (React Na
+          -tive / Expo). Szablon ma już Reanimated 4, Gesture Handler i S
+          -afe Area.                                                     
+        9 -- **Konsekwencja:** szablon demo (zakładki, ekran explore) do 
+          -usunięcia. Zostaje jeden ekran główny.                        
+       10 -                                                              
+       11 -### D-002 ✅ Uruchamianie przez **Expo Go**, bez development b
+          -uilda                                                         
+       12 -- **Dlaczego:** zadanie wymaga `npx expo start`. Expo Go nie w
+          -ymaga kompilacji natywnej (Gradle/JDK), więc recenzent uruchom
+          -i projekt najprościej.                                        
+       13 -- **Konsekwencja:** używamy tylko bibliotek dostępnych w Expo 
+          -Go (reanimated, gesture-handler, expo-haptics, react-native-sv
+          -g, expo-image, @gorhom/bottom-sheet (czysty JS)). Przed instal
+          -acją każdej biblioteki weryfikujemy kompatybilność z SDK 58.  
+       14 -- **Odrzucone:** `npx expo run:android` (wymaga JDK 17+; na PA
+          -TH jest Java 1.8, poza tym nic nam to nie daje).              
+       15 -                                                              
+       16 -### D-003 ✅ Platforma docelowa: Android (emulator Pixel_10)  
+       17 -- **Dlaczego:** praca na Windowsie, bez dostępu do symulatora 
+          -iOS. Kod pisany cross-platform, ale testowany i nagrywany na A
+          -ndroidzie.                                                    
+       18 -                                                              
+       19 -### D-004 ✅ Publiczne repo GitHub `AutoFixer_PK`, **cały proc
+          -es w repo** (zmienione w sesji 01)                            
+       20 -- **Dlaczego:** wymóg oddania (link do repo), a rekruter oceni
+          -a pracę z AI. Pierwotnie `ClaudeWork/start/` (mail, oferta) by
+          -ł w `.gitignore`. Autor zdecydował, że trafia do repo: ogłosze
+          -nie jest publiczne, a treść maila i tak jest w eksporcie sesji
+          -. Do repo trafia też snapshot pamięci Claude (`ClaudeWork/clau
+          -de-memory/`).                                                 
+       21 -                                                              
+       22 -### D-005 ✅ Dokumentacja robocza po polsku                   
+       23 -- **Dlaczego:** firma i rekruterzy polscy. README można rozważ
+          -yć dwujęzyczne (wymóg: dobra komunikacja PL/EN).              
+       24 -                                                              
+       25 -### D-008 ✅ Jedna gałąź `master`, bez PR-ów                  
+       26 -- **Dlaczego:** brak środowisk i wersji, bo to prototyp na 2 h
+          -. Gałęzie i PR-y to narzut bez wartości. Historia commitów i t
+          -ak pokazuje proces.                                           
+       27 -                                                              
+       28 -### D-009 ✅ Twardy limit debugowania: ~10 min lub 3 próby na 
+          -problem                                                       
+       29 -- **Dlaczego:** budżet 2 h. Po limicie Claude przerywa i pyta:
+          - dalej / obejście / wycinamy. Szczegóły w `CLAUDE.md`.        
+       30 -                                                              
+       31 -### D-010 ✅ Projektowanie wg WCAG 2.2 AA + zasad z `DESIGN.md
+          -`                                                             
+       32 -- **Dlaczego:** „smak i detale” to kryterium oceny, a dostępno
+          -ść jest jego częścią. Świadome odstępstwo: blokada orientacji 
+          -pionowej (prototyp).                                          
+       33 -                                                              
+       34 -### D-011 ✅ Research przed koncepcją                         
+       35 -- **Dlaczego:** pomysł na ekran ma wynikać z potrzeb kierowcy 
+          -i strategii Autofixera, nie z intuicji. Wyniki w `RESEARCH.md`
+          -.                                                             
+       36 -                                                              
+       37 -### D-012 ✅ Commit i push tylko po ręcznej akceptacji autora 
+       38 -- **Dlaczego:** autor przegląda każdy plik przed wejściem do p
+          -ublicznego repo. Claude proponuje commit (lista plików, skrót,
+          - komunikat) i czeka na „tak”.                                 
+       39 -- Uwaga: decyzje z `plans/01-koncepcja-v2.md` dostaną **kolejn
+          -e wolne numery** przy wykonaniu planu (sesja 02 zajęła D-013…D
+          --016).                                                        
+       40 -                                                              
+     … +226 lines (ctrl+o to expand)
+
+● Bash(python - <<'EOF'
+      p='ClaudeWork/RESEARCH.md'…)
+  ⎿  warning: in the working copy of 'ClaudeWork/CONCEPT.md', LF will be re
+     placed by CRLF the next time Git touches it
+     warning: in the working copy of 'ClaudeWork/DECISIONS.md', LF will be
+     … +28 lines (ctrl+o to expand)
+  ⎿  Updated CLAUDE.md +83 -83
+       1 -@AGENTS.md                                                     
+       2 -                                                               
+       3 -# AutoFixer_PK: zadanie rekrutacyjne (Fullstack Software Engine
+         -er, AI-native)                                                 
+       4 -                                                               
+       5 -Aplikacja Expo pokazująca wizję **ekranu głównego** produktu AI
+         - dla kierowców (Autofixer).                                    
+       6 -Treść zadania: `ClaudeWork/start/email.md`, oferta: `ClaudeWork
+         -/start/oferta.md`.                                             
+       7 -                                                               
+       8 -## Pliki robocze (czytaj na starcie każdej sesji)              
+       9 -                                                               
+      10 -| Plik | Po co |                                               
+      11 -|---|---|                                                      
+      12 -| `ClaudeWork/PLAN.md` | Etapy, budżet czasu, checklista: **źró
+         -dło prawdy o tym, co dalej** |                                 
+      13 -| `ClaudeWork/RESEARCH.md` | Research rynku i potrzeb kierowcy,
+         - analiza pomysłu: **uzasadnienie wszystkich decyzji produktowyc
+         -h** |                                                          
+      14 -| `ClaudeWork/CONCEPT.md` | Wizja produktu i ekranu głównego | 
+      15 -| `ClaudeWork/DESIGN.md` | Zasady WCAG 2.2 AA + współczesny UX/
+         -UI: **obowiązkowe przy każdym komponencie** |                  
+      16 -| `ClaudeWork/DECISIONS.md` | Dziennik decyzji (ADR-light). Każ
+         -da nietrywialna decyzja trafia tutaj |                         
+      17 -| `ClaudeWork/SUBMISSION.md` | Checklista rzeczy do odesłania +
+         - szkice tekstów |                                              
+      18 -| `ClaudeWork/TIPS.md` | Tipy mobile/UX dla autora (dopisuj now
+         -e, gdy się pojawią) |                                          
+      19 -| `ClaudeWork/plans/` | **Wszystkie plany** (z plan mode i więk
+         -sze), numerowane `NN-nazwa.md`, ze statusem na górze |         
+      20 -| `ClaudeWork/claude-memory/` | Snapshot pamięci Claude (`~/.cl
+         -aude/projects/C--Autofixer/memory/`), odświeżany na koniec sesj
+         -i |                                                            
+      21 -| `ClaudeWork/AI_WORKFLOW.md` | Mocne strony pracy autora z AI:
+         - krótki wpis po każdej sesji |                                 
+      22 -| `ClaudeWork/sessions/` | Eksporty sesji Claude Code (`/export
+         -`): **obowiązkowe do oddania** + prompty startowe kolejnych ses
+         -ji |                                                           
+      23 -                                                               
+      24 -**Wyjątek dla tego projektu:** plany, analizy, review i pliki r
+         -obocze trafiają do repo (publicznie), bo rekruter ocenia proces
+         - pracy z AI. Plan zapisany w `~/.claude/plans/` kopiujemy do `C
+         -laudeWork/plans/`.                                             
+      25 -                                                               
+      26 -## Twarde ograniczenia zadania                                 
+      27 -                                                               
+      28 -- React Native + Expo + TypeScript, start przez `npx expo start
+         -`, emulator Android (Pixel_10).                                
+      29 -- **Bez backendu i logowania.** Dane lokalnie w JSON.          
+      30 -- Budżet: **max 2 h pracy**. Lepiej mniej, a dopracowane. Pilnu
+         -j zakresu, a pomysły „na później” zapisuj w README → „Co dalej”
+         -.                                                              
+      31 -- Wymagany drawer (przycisk → panel): losowy tekst (inny przy k
+         -ażdym otwarciu), obraz, wykres, płynna animacja, zamykanie gest
+         -em, haptyka.                                                   
+      32 -- Oceniane: smak (typografia, odstępy, kolory, hierarchia), ruc
+         -h + haptyka, sens dla kierowcy, kod (typy, dane oddzielone od w
+         -idoku), workflow z AI, komunikacja.                            
+      33 -                                                               
+      34 -## Zasady pracy                                                
+      35 -                                                               
+      36 -1. **Najpierw plan, potem kod.** Przed większą zmianą: krótki p
+         -lan w odpowiedzi, a po akceptacji implementacja.               
+      37 -2. **Biblioteki tylko kompatybilne z Expo Go** (bez development
+         - builda). Instalacja wyłącznie przez `npx expo install`. Przed 
+         -użyciem API sprawdź dokumentację SDK 58 (patrz AGENTS.md).     
+      38 -3. **Weryfikacja po każdym etapie:** `npx tsc --noEmit` i `npx 
+         -expo lint`, a następnie podgląd na emulatorze. Nie deklaruj „go
+         -towe” bez tego.                                                
+      39 -4. **Struktura kodu:**                                         
+      40 -   - `src/app/`: tylko ekrany/routing (expo-router)            
+     … +126 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\DESIGN.md +61 -55
+       1 -# Zasady projektowania: WCAG 2.2 AA + współczesny UX/UI        
+       2 -                                                               
+       3 -Obowiązują przy każdym komponencie. Przy review sprawdzamy tę l
+         -istę.                                                          
+       4 -                                                               
+       5 -## A. Dostępność (WCAG 2.2, poziom AA, w realiach React Native)
+       6 -                                                               
+       7 -### Percepcja                                                  
+       8 -- **Kontrast tekstu ≥ 4.5:1**, dużego tekstu (≥ 18 pt lub 14 pt
+         - bold) ≥ 3:1 (1.4.3).                                          
+       9 -- **Kontrast elementów UI i grafiki ≥ 3:1** (1.4.11): obramowan
+         -ia pól, ikony, **słupki/linie wykresu**, wskaźniki stanu.      
+      10 -- **Kolor nigdy nie jest jedynym nośnikiem informacji** (1.4.1)
+         -. Stan „pilne” = kolor **+ ikona + tekst**.                    
+      11 -- **Skalowanie tekstu** (1.4.4): nie wyłączamy `allowFontScalin
+         -g`. Sprawdzamy układ przy dużej czcionce systemowej. Wyjątkowo 
+         -duże liczby (np. hero) mogą mieć `maxFontSizeMultiplier` ~1.3. 
+      12 -- **Obrazy:** treściowe mają `accessibilityLabel`, dekoracyjne 
+         -`accessible={false}` / `importantForAccessibility="no"`.       
+      13 -- **Wykres ma alternatywę tekstową**: `accessibilityLabel` z po
+         -dsumowaniem danych („Zrób sam 180 zł, warsztat 450 zł”).       
+      14 -                                                               
+      15 -### Obsługa                                                    
+      16 -- **Cel dotyku ≥ 48×48 dp** (Android; WCAG 2.5.8 wymaga min. 24
+         -×24, a my trzymamy się wytycznych platformy). Mniejsze ikony: `
+         -hitSlop`.                                                      
+      17 -- **Każdy gest ma alternatywę bez przeciągania** (2.5.1, 2.5.7)
+         -. Drawer zamykany gestem **musi** mieć też przycisk „Zamknij” i
+         - zamykać się tapnięciem w tło oraz systemowym „wstecz” na Andro
+         -idzie.                                                         
+      18 -- **Fokus czytnika** (TalkBack): po otwarciu drawera fokus wcho
+         -dzi do drawera, a po zamknięciu wraca do przycisku. Tło jest wt
+         -edy niedostępne (`accessibilityViewIsModal` / ukrycie tła).    
+      19 -- **Haptyka nigdy nie jest jedynym feedbackiem.** Zawsze idzie 
+         -w parze ze zmianą wizualną.                                    
+      20 -                                                               
+      21 -### Zrozumiałość i semantyka                                   
+      22 -- `accessibilityRole` (`button`, `header`, `image`, `progressba
+         -r`…), `accessibilityLabel`, `accessibilityState` (`selected`, `
+         -disabled`, `expanded`).                                        
+      23 -- Karta = jeden element dostępności (`accessible`) z sensownym 
+         -opisem, a nie 6 osobnych fragmentów.                           
+      24 -- **Dynamiczne zmiany** (przeliczony stan auta) ogłaszamy przez
+         - `accessibilityLiveRegion="polite"` (Android) / `AccessibilityI
+         -nfo.announceForAccessibility`.                                 
+      25 -- **Ruch:** respektujemy „Ogranicz animacje” (`useReducedMotion
+         -` z Reanimated), czyli bez sprężyn i staggera, tylko fade. Żadn
+         -ego migania > 3×/s (2.3.1).                                    
+      26 -- **Orientacja:** prototyp jest zablokowany w pionie (`app.json
+         -`). Świadome odstępstwo od 1.3.4, opisane w README.            
+      27 -                                                               
+      28 -## B. Współczesny UX/UI (mobile, 2026)                         
+      29 -                                                               
+      30 -### Struktura i hierarchia                                     
+      31 -- **Jedno pytanie na ekran, odpowiedź w 3 sekundy.** Najważniej
+         -sza informacja na górze, szczegóły niżej (*progressive disclosu
+         -re*).                                                          
+      32 -- **Jedna główna akcja** na ekranie, wizualnie dominująca. Pozo
+         -stałe są drugorzędne.                                          
+      33 -- **Strefa kciuka:** główne akcje w dolnej połowie ekranu. Na g
+         -órze informacja, nie akcja.                                    
+      34 -- **Bottom sheet** dla kontekstu i szczegółów zamiast przechodz
+         -enia na nowy ekran (użytkownik nie traci miejsca).             
+      35 -                                                               
+      36 -### System wizualny (tokeny w `src/constants/theme.ts`)        
+      37 -- **Spacing 4/8 pt:** 4, 8, 12, 16, 24, 32, 48. Nic spoza skali
+         -.                                                              
+      38 -- **Skala typografii:** 4–5 stopni (np. 34 / 22 / 17 / 15 / 13)
+         -, hierarchia przez rozmiar **i** grubość **i** kolor tekstu (pr
+         -imary / secondary / tertiary).                                 
+      39 -- **Liczby:** `fontVariant: ['tabular-nums']`, formatowanie `In
+         -tl` pl-PL („184 230 km”, „450 zł”), zawsze z jednostką.        
+      40 -- **Kolor semantyczny:** neutralna baza + 1 akcent marki + 3 ko
+         -lory stanów (OK / uwaga / pilne). Kolor oznacza znaczenie, nie 
+         -dekorację.                                                     
+     … +76 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\PLAN.md +60 -54
+       1 -# Plan                                                         
+       2 -                                                               
+       3 -> Budżet: **max 2 h** pracy nad aplikacją. Deadline: 7 dni od m
+         -aila (uzupełnij datę: `____`).                                 
+       4 -> Zasada: najpierw coś działającego end-to-end, potem polish. Z
+         -akres tnij bez litości.                                        
+       5 -                                                               
+       6 -## Etap 0: Setup (≈10 min) ✅ w trakcie                        
+       7 -- [x] Projekt Expo (SDK 58, expo-router, TypeScript)           
+       8 -- [x] Struktura `ClaudeWork/`, `CLAUDE.md`, pliki robocze      
+       9 -- [x] Publiczne repo na GitHubie                               
+      10 -- [x] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 p
+         -rzez Expo Go (`npx expo start` → `a`): Expo Go 58.0.6, OK (sesj
+         -a 02)                                                          
+      11 -- [x] Audyt: `expo-doctor` 20/20 (po `expo install --fix`), `ts
+         -c` OK, `expo lint` OK → D-013, D-014                           
+      12 -- [ ] Wyczyszczenie szablonu (usunięcie zakładek/ekranów demo +
+         - nieużywanych zależności z D-015)                              
+      13 -- [x] Narzędzia AI wg decyzji autora (D-016): plugin expo, mobi
+         -le-mcp, `.claude/settings.json` + hook typecheck               
+      14 -- [x] Zależności zainstalowane (D-015): `expo-haptics`, `jest-e
+         -xpo` + `jest` 30 (test dymny OK)                               
+      15 -                                                               
+      16 -## Etap 1: Research i koncepcja (≈15 min)                      
+      17 -- [x] Research: Autofixer, konkurencja, potrzeby kierowcy → `RE
+         -SEARCH.md`                                                     
+      18 -- [x] Analiza pomysłu autora (auto + przebieg/terminy + objawy 
+         -→ części + trudność naprawy)                                   
+      19 -- [x] Zasady projektowania WCAG + UX → `DESIGN.md`, limit debug
+         -owania → `CLAUDE.md`                                           
+      20 -- [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepc
+         -ja-v2.md` (zapisany, **niewykonany**)                          
+      21 -- [x] Sesja 02: audyt setupu (środowisko, zależności, skille/MC
+         -P) → `sessions/02-prompt-startowy.md`                          
+      22 -- [ ] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md`, `RESEARCH.
+         -md`, `DESIGN.md`                                               
+      23 -- [ ] Sesja stylów (wymagania autora) → kierunek wizualny      
+      24 -- [x] Biblioteki wybrane i zweryfikowane pod SDK 58 / Expo Go →
+         - D-006 (własny drawer), D-007 (wykres na `View`), D-015        
+      25 -- [ ] Model danych: typy w `src/types`, przykładowe dane w `src
+         -/data/*.json`                                                  
+      26 -                                                               
+      27 -## Etap 2: Ekran główny (≈40 min)                              
+      28 -- [ ] Design tokens w `src/constants/theme.ts` (kolory, typogra
+         -fia, spacing)                                                  
+      29 -- [ ] Logika stanu z danych (np. pilność pozycji serwisowych), 
+         -w `src/lib`, bez JSX                                           
+      30 -- [ ] Sekcje ekranu generowane z danych (karty/lista)          
+      31 -- [ ] Interakcja, która zmienia stan ekranu (+ haptyka)        
+      32 -                                                               
+      33 -## Etap 3: Drawer (≈30 min)                                    
+      34 -- [ ] Przycisk → drawer z dołu, sprężyste otwieranie, zamykanie
+         - gestem                                                        
+      35 -- [ ] Losowy tekst (inny przy każdym otwarciu: bez powtórzeń po
+         -d rząd)                                                        
+      36 -- [ ] Obraz                                                    
+      37 -- [ ] Wykres (animowany)                                       
+      38 -- [ ] Staggered pojawianie się elementów                       
+      39 -- [ ] Haptyka: otwarcie, zamknięcie, „snap” punktów            
+      40 -                                                               
+     … +74 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\RESEARCH.md +115 -93
+        1 -# Research: po co ta aplikacja i czego potrzebuje kierowca    
+        2 -                                                              
+        3 -> Sesja 01, 2026-12-09. Źródła na dole. Dane z USA/UK oznaczon
+          -e, bo to nie jest rynek PL.                                   
+        4 -                                                              
+        5 -## 1. Autofixer: kim są i czego szukają                       
+        6 -                                                              
+        7 -**Dziś:** sklep i marketplace części ([pl.autofixer.com](https
+          -://pl.autofixer.com/)). Ścieżka zakupu: *„Zacznij od wyboru au
+          -ta! Pokażemy Ci pasujące części”*, potem kategorie albo wyszuk
+          -iwarka. Obietnice:                                            
+        8 -- **darmowa weryfikacja dopasowania po VIN**,                 
+        9 -- 2 lata gwarancji i 14 dni na zwrot,                         
+       10 -- marki premium (Bosch, TRW, Brembo, SKF, Mann),              
+       11 -- ocena 4,8/5 i ponad 2 mln zamówień.                         
+       12 -                                                              
+       13 -Mają już czat AI „Adam” (*„Nie masz pewności, jaką część wybra
+          -ć?”*) i katalog VIN ze schematami (premium, dla warsztatów). *
+          -*Nie mają aplikacji mobilnej, „garażu”, przypomnień ani poradn
+          -ików DIY.**                                                   
+       14 -                                                              
+       15 -**Model:** asset-light. *„Autofixer nie magazynuje części, zam
+          -iast tego agreguje oferty dystrybutorów”*. Sprzedają przez All
+          -egro, Amazon i własny sklep, w 9–10 krajach UE, a do końca 202
+          -7 chcą być we wszystkich głównych.                            
+       16 -                                                              
+       17 -**Kluczowy problem wg założycieli: dopasowanie części.** Dobór
+          - części do konkretnego auta *„nadal wymaga wiedzy”*. Dane są r
+          -ozproszone u producentów i dystrybutorów, a AI łączy VIN, kata
+          -logi, oferty i historię dopasowań. Klient chce *„dobrej ceny, 
+          -szybkiej wysyłki i pewności”*.                                
+       18 -                                                              
+       19 -**Nowy produkt (to, co budujemy w zadaniu):** aplikacja, *„któ
+          -rej funkcjonalności będą wykraczać poza e-commerce”*. Ma wspie
+          -rać kierowców w użytkowaniu auta i **budować relację między za
+          -kupami**. Misja z oferty: **„dać kierowcy niezależność”**.    
+       20 -                                                              
+       21 -> **Wniosek:** firma ma dziś relację z klientem tylko w momenc
+          -ie zakupu. Aplikacja ma być powodem, by otwierać ją *między* z
+          -akupami, i naturalnie prowadzić do zakupu właściwej części, z 
+          -pewnością, że pasuje.                                         
+       22 -                                                              
+       23 -## 2. Kierowca w Polsce: kontekst                             
+       24 -                                                              
+       25 -- **Średni wiek auta osobowego w PL: 16,24 roku** (IBRM Samar,
+          - koniec 2025, rekord). carVertical podaje 15,2.               
+       26 -- **Średni roczny przebieg: ~18 tys. km** (Mubi, 2026).       
+       27 -                                                              
+       28 -Wniosek: przeważają stare auta po gwarancji, serwisowane poza 
+          -ASO, z częstymi naprawami. Kierowca jest wrażliwy na koszty. T
+          -o dokładnie target rynku części zamiennych.                   
+       29 -                                                              
+       30 -## 3. Potrzeby i bolączki kierowcy                            
+       31 -                                                              
+       32 -| # | Potrzeba | Dowód | Co to znaczy dla aplikacji |         
+       33 -|---|---|---|---|                                             
+       34 -| 1 | **Pewność, że część pasuje** | Główny problem wg założyc
+          -ieli; VIN-search w Allegro (02.2026); darmowa weryfikacja VIN 
+          -w Autofixer | Odznaka „Pasuje do Twojego auta”, auto zdefiniow
+          -ane raz |                                                     
+       35 -| 2 | **Przejrzystość kosztów / brak zaufania do warsztatów** 
+          -| 65% frustracji brakiem przejrzystości cen (Jerry, USA); 2/3 
+          -nie ufa warsztatom, a 76% obawia się zbędnych napraw (AAA 2016
+          -, USA); 48% czuło się oszukanych (UK) | Pokazuj **realny koszt
+          -: część vs robocizna** i „czy to w ogóle pilne” |             
+       36 -| 3 | **Zrozumieć, co się dzieje z autem** | Wysyp aplikacji „
+          -AI mechanic” (diagnoza z opisu, zdjęcia, dźwięku) | Objaw → zr
+          -ozumiała diagnoza po ludzku |                                 
+       37 -| 4 | **Pamiętać o terminach** (olej, rozrząd, przegląd, OC, o
+          -pony) | AUTODOC CLUB ma przypomnienia po km/dacie; polscy grac
+          -ze (Allegro, Inter Cars, Motointegrator) nie mają ich w oferci
+          -e | Proaktywna lista „co mnie czeka” |                        
+       38 -| 5 | **Zdecydować: sam czy warsztat** | MechanicIQ i RepairVa
+          -lueAI dają ocenę trudności DIY i wycenę DIY vs warsztat | **Oc
+          -ena trudności naprawy** = realna niezależność |               
+       39 -                                                              
+       40 -## 4. Konkurencja: luka na rynku                              
+     … +168 lines (ctrl+o to expand)
+
+● Teraz pamięć: aktualizacja wpisu o setupie + nowy wpis feedback z planu, potem
+  snapshot.
+
+● Bash(M=~/.claude/projects/C--Autofixer-AutoFixer-PK/memory && python - "$M"
+      <<'EOF'
+      import sys,os…)
+  ⎿  - [Autofixer recruitment task](autofixer-recruitment-task.md) — Expo h
+     ome screen + drawer, 2h budget, /export every session
+     - [User wants mobile mentoring](user-mobile-mentoring.md) — rusty with
+     … +13 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\claude-memory\MEMORY.md +1
+      3  - [Autofixer: process artifacts in repo](autofixer-process-artif
+         acts-in-repo.md) — plans/reviews public in ClaudeWork, AI_WORKFL
+         OW entry + handoff prompt each session
+      4  - [Commit only on approval](commit-only-on-approval.md) — commit
+         /push only via manual-accept permission dialog (ask rules), neve
+         r on chat "yes" alone
+      5  - [Autofixer dev setup](autofixer-dev-setup.md) — sessions start
+          in C:\Autofixer (no nagging), OnePlus 8 Pro haptics, mobile-mcp
+         , Stop hook, own drawer
+      6 +- [Autofixer product feedback](autofixer-product-feedback.md) — 
+        +zero chores, calm motion, non-Claude look, no scope cuts, stand 
+        +out                                                             
+  ⎿  Updated ClaudeWork\claude-memory\autofixer-dev-setup.md +19 -19
+       1 ----                                                            
+       2 -name: autofixer-dev-setup                                      
+       3 -description: "Autofixer dev setup decided in session 02 - sessi
+         -ons start in C:\\Autofixer, haptics on OnePlus 8 Pro, mobile-mc
+         -p, Stop typecheck hook, own drawer"                            
+       4 -metadata:                                                      
+       5 -  node_type: memory                                            
+       6 -  type: project                                                
+       7 -  originSessionId: 6b9a5b0f-6432-4110-95c7-64fc6acd9738        
+       8 -  modified: 2026-12-09T13:12:18.788Z                           
+       9 ----                                                            
+      10 -                                                               
+      11 -Decided 2026-12-09 (session 02, see DECISIONS D-013…D-016):    
+      12 -- Sessions start in `C:\Autofixer` (transcripts confirm it; the
+         - UI shows `AutoFixer_PK` because the shell cd's there). This is
+         - fine: **do not keep warning the user about the launch location
+         -.** Settings must live where they load: `C:\Autofixer\.claude\s
+         -ettings.json`. In session 03 the author will try another launch
+         - method: verify once which settings load, record it in D-016, a
+         -nd drop the topic.                                             
+      13 -- Haptics are tested by the author on a physical **OnePlus 8 Pr
+         -o** via Expo Go (emulator does not vibrate). Android: prefer `p
+         -erformAndroidHapticsAsync`.                                    
+      14 -- `mobile-mcp` (pinned 1.0.21, `.mcp.json`) lets Claude screens
+         -hot/tap the Pixel_10 emulator itself; use it to verify UI befor
+         -e saying "done".                                               
+      15 -- Stop hook runs `tsc --noEmit` when uncommitted .ts/.tsx exist
+         -; `git commit`/`push` are "ask" rules.                         
+      16 -- Drawer is custom (Reanimated 4 + GH 3), not @gorhom (Reanimat
+         -ed ≥4.6 bugs); chart = animated Views; Share from react-native.
+      17 -                                                               
+      18 -**Why:** verified against SDK 58 docs and the Expo Go 58.0.6 AP
+         -K; author accepted all proposals.                              
+      19 -**How to apply:** don't reopen these choices without new eviden
+         -ce. See [[autofixer-recruitment-task]].                        
+       1 +---                                                            
+       2 +name: autofixer-dev-setup                                      
+       3 +description: "Autofixer dev setup decided in session 02 - sessi
+         +ons start in repo root, haptics on OnePlus 8 Pro, mobile-mcp, S
+         +top typecheck hook, own drawer"                                
+       4 +metadata:                                                      
+       5 +  node_type: memory                                            
+       6 +  type: project                                                
+       7 +  originSessionId: 6b9a5b0f-6432-4110-95c7-64fc6acd9738        
+       8 +  modified: 2026-12-09T13:12:18.788Z                           
+       9 +---                                                            
+      10 +                                                               
+      11 +Decided 2026-12-09 (session 02, see DECISIONS D-013…D-016):    
+      12 +- Since session 03 sessions start in the repo root `C:\Autofixe
+         +r\AutoFixer_PK`; repo `.claude/settings.json` loads (expo plugi
+         +n skills, mobile-mcp). Memory dir is `C--Autofixer-AutoFixer-PK
+         +` (restored from `ClaudeWork/claude-memory/`). Topic closed: do
+         +n't bring up launch location again.                            
+      13 +- Haptics are tested by the author on a physical **OnePlus 8 Pr
+         +o** via Expo Go (emulator does not vibrate). Android: prefer `p
+         +erformAndroidHapticsAsync`.                                    
+      14 +- `mobile-mcp` (pinned 1.0.21, `.mcp.json`) lets Claude screens
+         +hot/tap the Pixel_10 emulator itself; use it to verify UI befor
+         +e saying "done".                                               
+      15 +- Stop hook runs `tsc --noEmit` when uncommitted .ts/.tsx exist
+         +; `git commit`/`push` are "ask" rules.                         
+      16 +- Drawer is custom (Reanimated 4 + GH 3), not @gorhom (Reanimat
+         +ed ≥4.6 bugs); chart = animated Views; Share from react-native.
+      17 +                                                               
+      18 +**Why:** verified against SDK 58 docs and the Expo Go 58.0.6 AP
+         +K; author accepted all proposals.                              
+      19 +**How to apply:** don't reopen these choices without new eviden
+         +ce. See [[autofixer-recruitment-task]].                        
+  ⎿  Created ClaudeWork\claude-memory\autofixer-product-feedback.md +15
+       1 +---                                                            
+       2 +name: autofixer-product-feedback                               
+       3 +description: Author's product/design preferences for Autofixer 
+         +- real-user thinking, zero chores, calm motion, non-Claude look
+         +, don't cut scope, stand out                                   
+       4 +metadata:                                                      
+       5 +  type: feedback                                               
+       6 +---                                                            
+       7 +                                                               
+       8 +Author's standing guidance (plan 01, session 01; recorded sessi
+         +on 03):                                                        
+       9 +- Think like a real driver: **zero obligations** (no manual tic
+         +king), state is inferred and only corrected.                   
+      10 +- Motion **calm** (damped springs, no bounce/loops/confetti); v
+         +isual style must **not look typical for Claude/AI-generated app
+         +s**.                                                           
+      11 +- **Don't cut scope to fit the 2 h**; README states real time s
+         +pent (D-028).                                                  
+      12 +- **Stand out among candidates** with non-obvious but justified
+         + choices (Toyota Auris Hybrid, "buy nothing" answer, evals).   
+      13 +                                                               
+      14 +**Why:** recruiter grades taste, sense for the driver and AI wo
+         +rkflow; generic output loses.                                  
+      15 +**How to apply:** when proposing UI/features, prefer the justif
+         +ied unusual option and say why; see [[autofixer-recruitment-tas
+         +k]], [[autofixer-dev-setup]].                                  
+
+● Bash(M=~/.claude/projects/C--Autofixer-AutoFixer-PK/memory && sed -i
+      's/sessions start in C:\\Autofixer (no nagging)/sessions start in repo
+      root (topic closed)/; s/h…)
+  ⎿  - [Autofixer dev setup](autofixer-dev-setup.md) — sessions start in re
+     po root (topic closed), OneP
+     description: "Autofixer dev setup decided in session 02 - sessions sta
+     rt in repo root, haptics on On
+  ⎿  Updated ClaudeWork\claude-memory\MEMORY.md +2 -2
+      1  - [Autofixer recruitment task](autofixer-recruitment-task.md) —
+         Expo home screen + drawer, 2h budget, /export every session
+      2 -- [User wants mobile mentoring](user-mobile-mentoring.md) — rust
+        -y with mobile, correct him and give tips, Polish                
+      2 +- [User wants mobile mentoring](user-mobile-mentoring.md) — rust
+        +y with mobile, correct them and give tips, Polish               
+      3  - [Autofixer: process artifacts in repo](autofixer-process-artif
+         acts-in-repo.md) — plans/reviews public in ClaudeWork, AI_WORKFL
+         OW entry + handoff prompt each session
+      4  - [Commit only on approval](commit-only-on-approval.md) — commit
+         /push only via manual-accept permission dialog (ask rules), neve
+         r on chat "yes" alone
+      5 -- [Autofixer dev setup](autofixer-dev-setup.md) — sessions start
+        - in C:\Autofixer (no nagging), OnePlus 8 Pro haptics, mobile-mcp
+        -, Stop hook, own drawer                                         
+      5 +- [Autofixer dev setup](autofixer-dev-setup.md) — sessions start
+        + in repo root (topic closed), OnePlus 8 Pro haptics, mobile-mcp,
+        + Stop hook, own drawer                                          
+      6  - [Autofixer product feedback](autofixer-product-feedback.md) —
+         zero chores, calm motion, non-Claude look, no scope cuts, stand
+         out
+  ⎿  Updated ClaudeWork\claude-memory\autofixer-dev-setup.md +19 -19
+       1 ----                                                            
+       2 -name: autofixer-dev-setup                                      
+       3 -description: "Autofixer dev setup decided in session 02 - sessi
+         -ons start in repo root, haptics on OnePlus 8 Pro, mobile-mcp, S
+         -top typecheck hook, own drawer"                                
+       4 -metadata:                                                      
+       5 -  node_type: memory                                            
+       6 -  type: project                                                
+       7 -  originSessionId: 6b9a5b0f-6432-4110-95c7-64fc6acd9738        
+       8 -  modified: 2026-12-09T13:12:18.788Z                           
+       9 ----                                                            
+      10 -                                                               
+      11 -Decided 2026-12-09 (session 02, see DECISIONS D-013…D-016):    
+      12 -- Since session 03 sessions start in the repo root `C:\Autofixe
+         -r\AutoFixer_PK`; repo `.claude/settings.json` loads (expo plugi
+         -n skills, mobile-mcp). Memory dir is `C--Autofixer-AutoFixer-PK
+         -` (restored from `ClaudeWork/claude-memory/`). Topic closed: do
+         -n't bring up launch location again.                            
+      13 -- Haptics are tested by the author on a physical **OnePlus 8 Pr
+         -o** via Expo Go (emulator does not vibrate). Android: prefer `p
+         -erformAndroidHapticsAsync`.                                    
+      14 -- `mobile-mcp` (pinned 1.0.21, `.mcp.json`) lets Claude screens
+         -hot/tap the Pixel_10 emulator itself; use it to verify UI befor
+         -e saying "done".                                               
+      15 -- Stop hook runs `tsc --noEmit` when uncommitted .ts/.tsx exist
+         -; `git commit`/`push` are "ask" rules.                         
+      16 -- Drawer is custom (Reanimated 4 + GH 3), not @gorhom (Reanimat
+         -ed ≥4.6 bugs); chart = animated Views; Share from react-native.
+      17 -                                                               
+      18 -**Why:** verified against SDK 58 docs and the Expo Go 58.0.6 AP
+         -K; author accepted all proposals.                              
+      19 -**How to apply:** don't reopen these choices without new eviden
+         -ce. See [[autofixer-recruitment-task]].                        
+       1 +---                                                            
+       2 +name: autofixer-dev-setup                                      
+       3 +description: "Autofixer dev setup decided in session 02 - sessi
+         +ons start in repo root, haptics on OnePlus 8 Pro, mobile-mcp, S
+         +top typecheck hook, own drawer"                                
+       4 +metadata:                                                      
+       5 +  node_type: memory                                            
+       6 +  type: project                                                
+       7 +  originSessionId: 6b9a5b0f-6432-4110-95c7-64fc6acd9738        
+       8 +  modified: 2026-12-09T13:12:18.788Z                           
+       9 +---                                                            
+      10 +                                                               
+      11 +Decided 2026-12-09 (session 02, see DECISIONS D-013…D-016):    
+      12 +- Since session 03 sessions start in the repo root `C:\Autofixe
+         +r\AutoFixer_PK`; repo `.claude/settings.json` loads (expo plugi
+         +n skills, mobile-mcp). Memory dir is `C--Autofixer-AutoFixer-PK
+         +` (restored from `ClaudeWork/claude-memory/`). Topic closed: do
+         +n't bring up launch location again.                            
+      13 +- Haptics are tested by the author on a physical **OnePlus 8 Pr
+         +o** via Expo Go (emulator does not vibrate). Android: prefer `p
+         +erformAndroidHapticsAsync`.                                    
+      14 +- `mobile-mcp` (pinned 1.0.21, `.mcp.json`) lets Claude screens
+         +hot/tap the Pixel_10 emulator itself; use it to verify UI befor
+         +e saying "done".                                               
+      15 +- Stop hook runs `tsc --noEmit` when uncommitted .ts/.tsx exist
+         +; `git commit`/`push` are "ask" rules.                         
+      16 +- Drawer is custom (Reanimated 4 + GH 3), not @gorhom (Reanimat
+         +ed ≥4.6 bugs); chart = animated Views; Share from react-native.
+      17 +                                                               
+      18 +**Why:** verified against SDK 58 docs and the Expo Go 58.0.6 AP
+         +K; author accepted all proposals.                              
+      19 +**How to apply:** don't reopen these choices without new eviden
+         +ce. See [[autofixer-recruitment-task]].                        
+
+● Bash(cat >> ClaudeWork/AI_WORKFLOW.md <<'EOF'…)
+  ⎿   M CLAUDE.md
+      M ClaudeWork/AI_WORKFLOW.md
+      M ClaudeWork/CONCEPT.md
+     … +13 lines (ctrl+o to expand)
+  ⎿  Updated ClaudeWork\AI_WORKFLOW.md +6
+      35    - hook `Stop` z typecheckiem, który nie pozwala zakończyć odp
+          owiedzi z czerwonym `tsc`.
+      36  - **Bezpieczeństwo łańcucha zależności:** MCP przypięty do konk
+          retnej wersji (nie `@latest`); eksport sesji przeskanowany pod
+          kątem sekretów przed publikacją.
+      37  - **Haptyka na prawdziwym sprzęcie** (OnePlus 8 Pro), bo emulat
+          or jej nie odda.
+      38 +                                                               
+      39 +## Sesja 03: koncepcja v2 do plików (2026-12-09)               
+      40 +- **Higiena konfiguracji:** zmieniłem katalog startowy sesji na
+         + root repo, żeby ładowały się ustawienia projektu (plugin, MCP,
+         + hook, reguły `ask`), i kazałem to zweryfikować zamiast zakłada
+         +ć.                                                             
+      41 +- **Pamięć agenta jako artefakt:** po zmianie ścieżki pamięć Cl
+         +aude była pusta, więc została odtworzona ze snapshotu w repo. S
+         +napshot okazał się realnym backupem, nie tylko „do pokazania”. 
+      42 +- **Świadome tempo:** niższy effort na zadania dokumentacyjne, 
+         +żeby szybciej przejść do designu i kodu.                       
+      43 +- **Plan zatwierdzony wcześniej, wykonany 1:1:** koncepcja, dec
+         +yzje D-017…D-028, research i zasady designu trafiły do plików b
+         +ez ponownego otwierania ustaleń.                               
+  ⎿  Created ClaudeWork\sessions\04-prompt-startowy.md +11
+       1 +# Prompt startowy: sesja 04 (styl wizualny)                    
+       2 +                                                               
+       3 +Kontynuujemy zadanie Autofixer. Sesja 03 wykonała plan 01: `Cla
+         +udeWork/CONCEPT.md` jest aktualny, decyzje D-017…D-028.        
+       4 +                                                               
+       5 +**Kontekst:** `CLAUDE.md`, `ClaudeWork/CONCEPT.md`, `ClaudeWork
+         +/DESIGN.md` (sekcja C), `ClaudeWork/DECISIONS.md` D-023, D-028.
+       6 +                                                               
+       7 +**Na start (krótko):**                                         
+       8 +1. Włącz emulator Pixel_10 i zrób jeden zrzut przez `mobile-mcp
+         +` (w sesji 03 emulator był wyłączony).                         
+       9 +2. Pierwszy plan w plan mode: sprawdź, czy zapisuje się od razu
+         + w `ClaudeWork/plans/` (`plansDirectory`). Wynik do D-016.     
+      10 +                                                               
+      11 +**Cel sesji:** kierunek wizualny wg moich wymagań z `ClaudeWork
+         +/design/designprompt.md`, potem `src/constants/theme.ts`. Styl 
+         +ma nie wyglądać „typowo dla Claude”; forma dwóch pewności (D-02
+         +3) i ruch stonowany (DESIGN C).                                
+
+● Plan 01 jest wykonany. Koncepcja v2 jest w plikach, kod aplikacji nietknięty.
+
+  Narzędzia
+  - Katalog startowy: sesja startuje z rootu repo i ładują się ustawienia repo.
+    Widzę skille pluginu expo (m.in. expo:expo-animation), narzędzia mobile-mcp
+    i Expo MCP. Zapisane w D-016.
+  - Pamięć: po zmianie ścieżki była pusta. Przywróciłem ją ze snapshotu
+    ClaudeWork/claude-memory/.
+  - Zrzut z emulatora: nie zrobiłem go. mobile-mcp nie znalazł żadnego
+    urządzenia, bo emulator jest wyłączony.
+  - Hook Stop: jest w .claude/settings.json. Sam nie sprawdzę, czy jest
+    zarejestrowany, więc potwierdź to przez /hooks.
+  - plansDirectory: niesprawdzony, bo w tej sesji nie było plan mode. Sprawdzimy
+    przy pierwszym planie w sesji 04.
+
+  Co się zmieniło w plikach
+  - CONCEPT.md zawiera teraz koncepcję v2, a plan 01 ma status „WYKONANY”.
+  - DECISIONS.md: nowe decyzje D-017…D-028. Ostatnia, D-028, to „zakres bez cięć
+    pod 2 h, w README realny czas”.
+  - RESEARCH.md: dodane sekcje 6–8 (oba review i wybór auta). Konkretnych źródeł
+    do wyboru auta nie wymyślałem. Odsyłam do researchu z sesji 01.
+  - DESIGN.md: nowa sekcja C (stonowany ruch, dwa sposoby pokazania pewności,
+    haptyka, kierunki stylu).
+  - CLAUDE.md i PLAN.md: nowy zapis o budżecie czasu oraz etap 3b z ewaluacjami.
+  - Pamięć: zaktualizowany wpis o setupie i nowy wpis z Twoimi wytycznymi
+    produktowymi, snapshot odświeżony.
+  - Dopisałem wpis do AI_WORKFLOW.md i przygotowałem
+    sessions/04-prompt-startowy.md.
+
+  Przy porządkowaniu DECISIONS.md mój skrypt usunął nawiasy z dwóch wpisów
+  (Gesture.Pan(), require()). Przywróciłem je. Diff pokazuje też usuniętą linię
+  „Uruchamiać Claude Code z…”, ale to Twoja zmiana sprzed sesji.
+
+  Korekta przed sesją designu: Twój design/designprompt.md to prompt do landing 
+  page'a na desktop (1440 px) z zewnętrznym szkicem. Nasz produkt to jeden ekran
+  mobilny z drawerem, więc w tej formie prompt da zły układ. Proponuję wziąć z
+  niego tylko wygląd: ton, kolory, typografię. Strukturę ekranu bierzemy z
+  CONCEPT.md.
+
+  Proponowany commit: wszystkie pliki z git status oprócz design/, który zgodnie
+  z Twoją prośbą zostaje na razie poza commitem. W commicie jest też
+  sessions/02-audyt-setupu.txt. Komunikat:
+  Session 03: execute concept v2 plan (CONCEPT, D-017..D-028, research, design 
+  rules, memory)
+  Commit i push robię dopiero po Twoim „tak”, przez okno akceptacji. Potem zrób
+  /export ClaudeWork/sessions/03-koncepcja-v2.txt i możemy przejść do designu.
+  Przed sesją 04 włącz emulator.
+
+✻ Sautéed for 2m 3s · done 2:18 PM
+
+❯ tak                                                                           
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Commit 421de65 jest na master i wypchnięty. Poza commitem został tylko
+  ClaudeWork/design/, tak jak chciałeś.
+
+  Ostrzeżenia „LF will be replaced by CRLF” to tylko konwersja końców linii na
+  Windowsie i nic nie psują.
+
+  Co dalej:
+  1. Zrób /export ClaudeWork/sessions/03-koncepcja-v2.txt.
+  2. Włącz emulator Pixel_10, żeby mobile-mcp mógł robić zrzuty.
+  3. Zrób /clear i wklej prompt z ClaudeWork/sessions/04-prompt-startowy.md.
+     Sesja 04 zajmie się designem.
+
+✻ Cogitated for 9s · done 2:18 PM

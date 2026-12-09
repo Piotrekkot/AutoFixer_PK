@@ -10,7 +10,7 @@
 - [x] Publiczne repo na GitHubie
 - [x] Sprawdzenie, że szablon startuje na emulatorze Pixel_10 przez Expo Go (`npx expo start` → `a`): Expo Go 58.0.6, OK (sesja 02)
 - [x] Audyt: `expo-doctor` 20/20 (po `expo install --fix`), `tsc` OK, `expo lint` OK → D-013, D-014
-- [ ] Wyczyszczenie szablonu (usunięcie zakładek/ekranów demo + nieużywanych zależności z D-015)
+- [~] Wyczyszczenie szablonu: kod demo usunięty (sesja 04); **zostało** odinstalowanie nieużywanych zależności z D-015
 - [x] Narzędzia AI wg decyzji autora (D-016): plugin expo, mobile-mcp, `.claude/settings.json` + hook typecheck
 - [x] Zależności zainstalowane (D-015): `expo-haptics`, `jest-expo` + `jest` 30 (test dymny OK)
 
@@ -21,12 +21,12 @@
 - [x] Plan koncepcji v2 po 2 review agentów → `plans/01-koncepcja-v2.md` (zapisany, **niewykonany**)
 - [x] Sesja 02: audyt setupu (środowisko, zależności, skille/MCP) → `sessions/02-prompt-startowy.md`
 - [x] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md` (D-017…D-028), `RESEARCH.md`, `DESIGN.md` (sesja 03)
-- [ ] Sesja stylów (wymagania autora) → kierunek wizualny
+- [x] Sesja stylów (wymagania autora) → kierunek wizualny: `plans/02-kierunek-wizualny.md`, canvas z 9 mockami, D-029…D-031 (sesja 04)
 - [x] Biblioteki wybrane i zweryfikowane pod SDK 58 / Expo Go → D-006 (własny drawer), D-007 (wykres na `View`), D-015
 - [ ] Model danych: typy w `src/types`, przykładowe dane w `src/data/*.json`
 
 ## Etap 2: Ekran główny (≈40 min)
-- [ ] Design tokens w `src/constants/theme.ts` (kolory, typografia, spacing)
+- [x] Design tokens w `src/constants/theme.ts` (kolory, typografia, spacing, cień, ruch, dwie pewności) + Host Grotesk; podgląd sprawdzony na Pixel_10 (sesja 04)
 - [ ] Logika stanu z danych (np. pilność pozycji serwisowych), w `src/lib`, bez JSX
 - [ ] Sekcje ekranu generowane z danych (karty/lista)
 - [ ] Interakcja, która zmienia stan ekranu (+ haptyka)
@@ -58,3 +58,4 @@
 | 2026-12-09 | 01 | Analiza zadania, init, repo, research, zasady WCAG/UX, plan koncepcji + 2 review | |
 | 2026-12-09 | 02 | Audyt setupu: doctor/tsc/lint, Expo Go na emulatorze, weryfikacja bibliotek, propozycje narzędzi AI | |
 | 2026-12-09 | 03 | Wykonanie planu 01 (koncepcja v2 do plików), weryfikacja narzędzi po zmianie katalogu startowego | |
+| 2026-12-09 | 04 | Kierunek wizualny: styl AF + prompt, mocki na canvasie, tryb „Szukam części”, `theme.ts`, czyszczenie szablonu | |

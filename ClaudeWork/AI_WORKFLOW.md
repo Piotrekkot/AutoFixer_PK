@@ -41,3 +41,11 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
 - **Pamięć agenta jako artefakt:** po zmianie ścieżki pamięć Claude była pusta, więc została odtworzona ze snapshotu w repo. Snapshot okazał się realnym backupem, nie tylko „do pokazania”.
 - **Świadome tempo:** niższy effort na zadania dokumentacyjne, żeby szybciej przejść do designu i kodu.
 - **Plan zatwierdzony wcześniej, wykonany 1:1:** koncepcja, decyzje D-017…D-028, research i zasady designu trafiły do plików bez ponownego otwierania ustaleń.
+
+## Sesja 04: kierunek wizualny i tokeny (2026-12-09)
+- **Własny brief designu + marka firmy jako baza.** Przyniosłem gotowy prompt stylu i kazałem dopasować go do Autofixera. Agent wyciągnął kolory, font i promienie z CSS sklepu, a konflikty (paleta, font) rozstrzygnąłem sam w pytaniach z rekomendacją.
+- **Korekta AI tam, gdzie miałem rację:** zauważyłem, że koncept porzucił szybki zakup części, czyli najczęstszy powód wejścia do sklepu. Dodaliśmy tryb „Szukam części” (D-031). Wskazałem też, że ekran jest przeładowany, a „To się nie zgadza” niejasne. Wynik: krótsze wiersze, szczegóły po stuknięciu, jeden drawer zamiast dwóch paneli.
+- **AI poprawiło brief tam, gdzie łamał zasady:** pomarańcz marki z białym tekstem nie spełnia WCAG AA (3,56:1), więc przycisk dostał ciemniejszy odcień; mięta z promptu nie czyta się na jasnym tle. Kontrasty policzone skryptem, nie „na oko”.
+- **Design przed kodem, na wspólnym canvasie:** 9 mocków (w tym klikalny drawer z przeliczaniem słupków), iteracje po moich uwagach, dopiero potem `theme.ts`.
+- **Własne zasoby, sprawdzone:** dostarczyłem ikony i zdjęcie; agent wychwycił, że pierwsze zdjęcie to nie AGM (sprzeczne z koncepcją), więc podmieniłem je na właściwe.
+- **„Gotowe” = sprawdzone na emulatorze:** font, przerywane obramowania i cień zweryfikowane zrzutem z Pixel_10 przez mobile-mcp.

@@ -69,7 +69,7 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 | Ewaluacje | `jest-expo` ~58.0.16 + `jest` ~30.5 + `@types/jest` 30 | SDK 58 wymaga Jest 30; test dymny przeszedł | `npx expo install jest-expo jest @types/jest -- --dev`, ale **na Windowsie** `--` ginie i pakiety lądują w `dependencies`: przeniesione ręcznie do `devDependencies`. `package.json`: `"jest": {"preset": "jest-expo"}`, `"test": "jest"`; `tsconfig`: `"types": ["jest"]` |
 | Testy komponentów | `@testing-library/react-native` | niepotrzebne: ewaluacje testują czystą logikę z `src/lib` | — |
 | Reduced motion | `useReducedMotion` / `ReduceMotion` z Reanimated | do potwierdzenia w docs przy implementacji | — |
-| Fonty | `expo-font` (jest) + ew. `@expo-google-fonts/*` | decyzja po sesji stylów | — |
+| Fonty | `@expo-google-fonts/host-grotesk` 0.4.1 (400/600/800, osobna rodzina na wagę) + `useFonts` z `expo-font` (działa w Expo Go) | zainstalowane w sesji 04 (D-029) | `npx expo install @expo-google-fonts/host-grotesk` |
 - **Do usunięcia przy czyszczeniu szablonu** (jeśli nic ich nie użyje): `@expo/ui`, `expo-glass-effect`, `expo-symbols`, `expo-web-browser`, `expo-device`.
 
 ### D-016 ✅ Narzędzia pracy z AI (sesja 02, wdrożone)
@@ -85,7 +85,7 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
   - `.claude/settings.local.json` w `.gitignore`.
 - **Testy haptyki:** fizyczny OnePlus 8 Pro przez Expo Go (QR z `npx expo start`), bo emulator nie wibruje.
 - **Do sprawdzenia w sesji 03:** czy `plansDirectory` z ustawień projektu działa (pierwszy plan) i czy pamięć Claude jest widoczna po starcie z rootu repo.
-- **Sesja 03 (weryfikacja):** sesja startuje z **rootu repo** (`C:\Autofixer\AutoFixer_PK`). Ładują się ustawienia repo: skille pluginu expo widoczne (`expo:expo-animation` i in.), narzędzia `mobile-mcp` dostępne (`enabledMcpjsonServers`), Expo MCP połączony. Pamięć Claude dla nowej ścieżki była pusta, więc przywrócona ze snapshotu `ClaudeWork/claude-memory/`. Emulator był wyłączony, więc zrzut przez MCP przy następnym uruchomieniu. `plansDirectory` niesprawdzony (plan 01 był już zatwierdzony, w tej sesji nie było plan mode); sprawdzamy przy pierwszym planie. Hook `Stop` i reguły `ask` są w `.claude/settings.json` repo (do potwierdzenia przez `/hooks`).
+- **Sesja 03 (weryfikacja):** sesja startuje z **rootu repo** (`C:\Autofixer\AutoFixer_PK`). Ładują się ustawienia repo: skille pluginu expo widoczne (`expo:expo-animation` i in.), narzędzia `mobile-mcp` dostępne (`enabledMcpjsonServers`), Expo MCP połączony. Pamięć Claude dla nowej ścieżki była pusta, więc przywrócona ze snapshotu `ClaudeWork/claude-memory/`. Emulator był wyłączony, więc zrzut przez MCP przy następnym uruchomieniu. `plansDirectory` niesprawdzony w sesji 03. **Sesja 04: działa**: plan mode od razu tworzy plik w `ClaudeWork/plans/`, ale z losową nazwą (np. `starry-roaming-tarjan-….md`); po akceptacji zmieniamy ją na `NN-nazwa.md`. Hook `Stop` i reguły `ask` są w `.claude/settings.json` repo (do potwierdzenia przez `/hooks`).
 
 ---
 
@@ -131,3 +131,26 @@ Format: krótko, co, dlaczego i jaka alternatywa została odrzucona. Status: ✅
 
 ### D-028 ✅ Zakres: najlepszy produkt, nie cięcie pod 2 h
 - Decyzja autora. README podaje realny czas i jedno zdanie dlaczego. Limit debugowania (D-009) zostaje.
+
+---
+
+## Kierunek wizualny (plan 02, sesja 04)
+
+### D-029 ✅ Styl: baza Autofixer, prompt autora jako „look”, z korektami
+- **Źródło:** kolory, promienie i cienie wyciągnięte z CSS pl.autofixer.com (granat `#1b2431`, pomarańcz `#ea580c`, tło `#f0f4f8`, rogi 8, granatowe cienie). Z `design/designprompt.md`: Host Grotesk, jedno tło, uniesione karty, akcent tylko na głównej akcji.
+- **Decyzje autora:** jasne tło jak sklep (zamiast ciemnej zieleni z promptu), font Host Grotesk (zamiast Montserrat AF), logo AF i portret Adama w UI.
+- **Korekty promptu (WCAG):** przycisk `#c2410c` zamiast `#ea580c` (biały 5,18:1 vs 3,56:1), zieleń pewności `#047857` zamiast mięty `#3fe0c5`, display 34 px zamiast 90 px (skala telefonu).
+- **Ikony:** zestaw SVG od autora (SVG Repo, styl „flat circle”) przekolorowany do palety skryptem `scripts/recolor-icons.js` → `assets/svgs/autofixer/`. Reguła: ilustracja = znaczenie/stan (32–52 px), ikona liniowa = akcja. **Licencję ikon sprawdza autor** (ew. atrybucja w README).
+- **Mocki:** canvas „Autofixer: kierunek wizualny (mocki)” (prywatny artefakt; 9 artboardów, drawer klikalny).
+- **Odrzucone:** paleta z promptu (słabe skojarzenie z AF), Montserrat (szeroki, słabszy w małych rozmiarach).
+
+### D-030 ✅ Forma dwóch pewności (realizacja D-023)
+- **Przypuszczenie / założenie:** linia przerywana, półprzezroczyste wypełnienie, waga 400, zawsze „dlaczego”. Dotyczy słupków AI, założeń z danych (przebieg „~”, „oryginał z 2015”) i ich korekty.
+- **Pewność katalogowa:** linia ciągła, pełny zielony znacznik ✓, waga 600. Tylko dopasowanie części po VIN.
+- Tokeny: `certainty.guess` / `certainty.certain` w `src/constants/theme.ts`.
+
+### D-031 ✅ Ekran główny: przełącznik „Coś się dzieje / Szukam części”; jeden drawer
+- **Dlaczego:** autor zauważył, że koncept porzucił najczęstszy powód wejścia do sklepu, czyli szybki zakup części. Rekomendowałem jedno pole z rozpoznawaniem intencji, autor wybrał przełącznik dwóch trybów.
+- **Tryb części:** pole „nazwa albo numer OE”, „Kup ponownie” z historii zamówień, kategorie, wyniki z paskiem „Wszystkie pasują… po VIN”.
+- **Koszt przełącznika:** dwie główne akcje (po jednej na tryb). Łagodzimy: domyślnie tryb „Coś się dzieje” (wyróżnik w demo), pamiętanie ostatniego trybu, karta Adama „Nie wiesz, jaka część? → Opisz objaw”.
+- **„Warto sprawdzić”:** wiersz = tytuł + jedno „dlaczego/kwota” + stan; szczegóły po stuknięciu. Stuknięcie otwiera **ten sam drawer** w trybie serwisowym z blokiem „Skąd to wiemy / Wymieniałeś go już?” (zastępuje niejasne „To się nie zgadza”).

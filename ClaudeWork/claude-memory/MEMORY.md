@@ -4,3 +4,4 @@
 - [Commit only on approval](commit-only-on-approval.md) — commit/push only via manual-accept permission dialog (ask rules), never on chat "yes" alone
 - [Autofixer dev setup](autofixer-dev-setup.md) — sessions start in repo root (topic closed), OnePlus 8 Pro haptics, mobile-mcp, Stop hook, own drawer
 - [Autofixer product feedback](autofixer-product-feedback.md) — zero chores, calm motion, non-Claude look, no scope cuts, stand out
+- [Autofixer design canvas](autofixer-design-canvas.md) — approved mockups URL (session 04), visual target for screens
