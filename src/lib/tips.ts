@@ -1,0 +1,11 @@
+/**
+ * „Wskazówka Adama”: jedyne miejsce z losowością (D-021). Inna przy każdym otwarciu,
+ * nigdy ta sama dwa razy pod rząd. `random` wstrzykiwane dla powtarzalnych testów.
+ */
+export function pickTipIndex(count: number, lastIndex: number | undefined, random: () => number = Math.random): number {
+  if (count <= 1) return 0;
+  if (lastIndex === undefined || lastIndex < 0 || lastIndex >= count) return Math.floor(random() * count);
+  // Losujemy spośród count-1 pozostałych i przeskakujemy ostatnią: jedno losowanie, bez pętli.
+  const i = Math.floor(random() * (count - 1));
+  return i >= lastIndex ? i + 1 : i;
+}

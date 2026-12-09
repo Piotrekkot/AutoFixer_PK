@@ -1,0 +1,69 @@
+{
+  "categories": [
+    { "id": "batteries", "label": "Akumulatory", "icon": "battery" },
+    { "id": "wipers", "label": "Wycieraczki", "icon": "wiper" },
+    { "id": "filters", "label": "Filtry", "icon": "filter" },
+    { "id": "brakes", "label": "Hamulce", "icon": "brake" },
+    { "id": "oils", "label": "Oleje", "icon": "oil" },
+    { "id": "lighting", "label": "Oświetlenie", "icon": "bulb" }
+  ],
+  "parts": [
+    {
+      "id": "agm-45",
+      "category": "batteries",
+      "name": "Akumulator AGM 45 Ah, 12 V",
+      "keywords": ["akumulator", "akumulatory", "agm", "bateria 12v", "12v"],
+      "fitsVehicle": true,
+      "image": "agm",
+      "variants": [
+        { "id": "agm-45-eco", "tier": "economy", "name": "AGM 45 Ah, 12 V", "pricePln": 549, "oe": "28800-00145", "delivery": "dostawa za 2 dni" },
+        { "id": "agm-45-rec", "tier": "recommended", "name": "AGM 45 Ah, 12 V", "pricePln": 689, "oe": "28800-00245", "delivery": "dostawa jutro" },
+        { "id": "agm-45-pre", "tier": "premium", "name": "AGM 45 Ah, 12 V, 4 lata gwarancji", "pricePln": 899, "oe": "28800-00345", "delivery": "dostawa jutro" }
+      ],
+      "adamNote": "Do hybrydy Toyoty pasuje tylko AGM. Zwykły kwasowy akumulator w bagażniku wydziela gaz."
+    },
+    {
+      "id": "wipers",
+      "category": "wipers",
+      "name": "Pióra wycieraczek",
+      "keywords": ["piora", "pioro", "wycieraczki", "wycieraczka", "wycieraczek"],
+      "fitsVehicle": true,
+      "image": "wiper",
+      "variants": [
+        { "id": "wip-set-rec", "tier": "recommended", "name": "Komplet 650 + 350 mm", "feature": "płaskie", "pricePln": 119, "oe": "85222-00265", "delivery": "dostawa jutro", "position": "set" },
+        { "id": "wip-set-eco", "tier": "economy", "name": "Komplet 650 + 350 mm", "pricePln": 69, "oe": "85222-00165", "delivery": "dostawa za 2 dni", "position": "set" },
+        { "id": "wip-set-pre", "tier": "premium", "name": "Komplet 650 + 350 mm", "feature": "płaskie", "pricePln": 189, "oe": "85222-00365", "delivery": "dostawa jutro", "position": "set" },
+        { "id": "wip-front-rec", "tier": "recommended", "name": "Przednie 650 mm", "feature": "płaskie", "pricePln": 79, "oe": "85222-00465", "delivery": "dostawa jutro", "position": "front" },
+        { "id": "wip-front-eco", "tier": "economy", "name": "Przednie 650 mm", "pricePln": 45, "oe": "85222-00565", "delivery": "dostawa za 2 dni", "position": "front" },
+        { "id": "wip-rear-rec", "tier": "recommended", "name": "Tylne 350 mm", "pricePln": 39, "oe": "85242-00135", "delivery": "dostawa jutro", "position": "rear" }
+      ],
+      "adamNote": "Zimą lepsze są pióra płaskie (bez szkieletu), bo mniej oblepia je lód."
+    },
+    {
+      "id": "cabin-filter",
+      "category": "filters",
+      "name": "Filtr kabinowy",
+      "keywords": ["filtr kabinowy", "filtr kabiny", "filtr pylkowy", "filtr", "filtry"],
+      "fitsVehicle": true,
+      "image": "filter",
+      "variants": [
+        { "id": "cf-rec", "tier": "recommended", "name": "Filtr kabinowy z węglem aktywnym", "feature": "z węglem", "pricePln": 59, "oe": "87139-00152", "delivery": "dostawa jutro" },
+        { "id": "cf-eco", "tier": "economy", "name": "Filtr kabinowy", "pricePln": 35, "oe": "87139-00252", "delivery": "dostawa za 2 dni" }
+      ],
+      "adamNote": "Filtr kabinowy wymieniaj co rok, najlepiej jesienią, po sezonie liści."
+    },
+    {
+      "id": "rear-discs",
+      "category": "brakes",
+      "name": "Tarcze i klocki tylne",
+      "keywords": ["tarcze", "tarcza", "klocki", "hamulce", "hamulcowe"],
+      "fitsVehicle": true,
+      "image": "disc",
+      "variants": [
+        { "id": "rd-rec", "tier": "recommended", "name": "Komplet tarcze + klocki, tył", "pricePln": 389, "oe": "42431-00112", "delivery": "dostawa jutro" },
+        { "id": "rd-eco", "tier": "economy", "name": "Komplet tarcze + klocki, tył", "pricePln": 259, "oe": "42431-00212", "delivery": "dostawa za 2 dni" }
+      ],
+      "adamNote": "Hamulce wymienia się parami na osi. Montaż zalecamy w warsztacie."
+    }
+  ]
+}

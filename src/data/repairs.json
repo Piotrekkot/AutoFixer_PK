@@ -1,0 +1,73 @@
+[
+  {
+    "id": "battery-agm",
+    "title": "Akumulator 12 V",
+    "partCategory": "batteries",
+    "partNote": "Tylko AGM: akumulator stoi w bagażniku i wymaga odpowietrzenia.",
+    "diy": { "minutes": 30, "tools": ["klucz 10 mm"], "difficulty": 2 },
+    "labourHours": 0.5,
+    "workshopRecommended": false,
+    "pitfalls": [
+      "Nie odłączaj, gdy świeci READY.",
+      "Nie dotykaj pomarańczowych przewodów: wysokie napięcie.",
+      "Po odłączeniu zresetuj automatyczne szyby."
+    ],
+    "warrantyNote": "Część warsztatów nie daje gwarancji na montaż części klienta.",
+    "tips": [
+      "Napięcie mierz rano, przed pierwszym uruchomieniem. Wieczorem wynik bywa zawyżony.",
+      "Zrób zdjęcie klem przed odłączeniem. Najpierw minus, przy montażu odwrotnie.",
+      "Po wymianie przejedź kilkanaście minut, żeby system hybrydowy nauczył się nowego akumulatora.",
+      "Stary akumulator oddaj przy zakupie. Sklep ma obowiązek go przyjąć.",
+      "Krótkie trasy zimą nie doładują akumulatora. Raz w tygodniu jedź dłużej niż 30 minut."
+    ]
+  },
+  {
+    "id": "cabin-filter",
+    "title": "Filtr kabinowy",
+    "partCategory": "filters",
+    "partNote": "Zimą wybierz filtr z węglem aktywnym: lepiej zatrzymuje wilgoć i zapachy.",
+    "diy": { "minutes": 15, "tools": ["bez narzędzi"], "difficulty": 1 },
+    "labourHours": 0.3,
+    "workshopRecommended": false,
+    "pitfalls": [
+      "Strzałka na filtrze wskazuje kierunek przepływu powietrza.",
+      "Przed wymianą wyłącz nawiew, żeby nie wciągnąć liści."
+    ],
+    "tips": [
+      "Filtr jest za schowkiem pasażera. Wystarczy odpiąć ogranicznik schowka.",
+      "Po wymianie włącz nawiew na maksimum na minutę, żeby przewietrzyć kanały.",
+      "Szyby od środka myj zwykłym płynem do szyb. Tłusty nalot paruje szybciej."
+    ]
+  },
+  {
+    "id": "rear-discs",
+    "title": "Tarcze i klocki tylne",
+    "partCategory": "brakes",
+    "diy": { "minutes": 120, "tools": ["klucze 14 i 17 mm", "podnośnik", "klucz dynamometryczny"], "difficulty": 4 },
+    "labourHours": 1.5,
+    "workshopRecommended": true,
+    "pitfalls": [
+      "Hamulce to układ bezpieczeństwa. Po wymianie sprawdź je na stacji diagnostycznej.",
+      "Tarcze i klocki wymienia się parami na osi."
+    ],
+    "safetyNote": "Hamulce: zalecamy warsztat.",
+    "tips": [
+      "Hybryda mało używa tarcz. Raz w tygodniu zahamuj mocniej, żeby je oczyścić.",
+      "Nowe klocki docierają się przez pierwsze 200 km. Unikaj wtedy gwałtownego hamowania."
+    ]
+  },
+  {
+    "id": "hv-workshop",
+    "title": "Diagnoza układu hybrydowego",
+    "partCategory": "none",
+    "diy": { "minutes": 0, "tools": [], "difficulty": 5 },
+    "labourHours": 1,
+    "workshopRecommended": true,
+    "pitfalls": ["Nie dotykaj pomarańczowych przewodów: wysokie napięcie."],
+    "safetyNote": "Wysokie napięcie: tylko autoryzowany warsztat.",
+    "tips": [
+      "Zanotuj, co działo się tuż przed zapaleniem kontrolki. Mechanikowi łatwiej znaleźć usterkę.",
+      "Zrób zdjęcie deski z kontrolką. Kolor i kształt to dla warsztatu ważna wskazówka."
+    ]
+  }
+]

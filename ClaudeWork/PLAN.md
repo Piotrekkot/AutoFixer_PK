@@ -23,11 +23,11 @@
 - [x] Wykonać plan 01: `CONCEPT.md`, `DECISIONS.md` (D-017…D-028), `RESEARCH.md`, `DESIGN.md` (sesja 03)
 - [x] Sesja stylów (wymagania autora) → kierunek wizualny: `plans/02-kierunek-wizualny.md`, canvas z 9 mockami, D-029…D-031 (sesja 04)
 - [x] Biblioteki wybrane i zweryfikowane pod SDK 58 / Expo Go → D-006 (własny drawer), D-007 (wykres na `View`), D-015
-- [ ] Model danych: typy w `src/types`, przykładowe dane w `src/data/*.json`
+- [x] Model danych: typy w `src/types` (kontrakt LLM), dane w `src/data/*.json` (sesja 05)
 
 ## Etap 2: Ekran główny (≈40 min)
 - [x] Design tokens w `src/constants/theme.ts` (kolory, typografia, spacing, cień, ruch, dwie pewności) + Host Grotesk; podgląd sprawdzony na Pixel_10 (sesja 04)
-- [ ] Logika stanu z danych (np. pilność pozycji serwisowych), w `src/lib`, bez JSX
+- [x] Logika w `src/lib` (dopasowanie tekstu, `applyFollowUp`, pilność, serwis zależny od przebiegu, wskazówki bez powtórzeń), bez JSX (sesja 05)
 - [ ] Sekcje ekranu generowane z danych (karty/lista)
 - [ ] Interakcja, która zmienia stan ekranu (+ haptyka)
 
@@ -40,7 +40,7 @@
 - [ ] Haptyka: otwarcie, zamknięcie, „snap” punktów
 
 ## Etap 3b: Ewaluacje i kontrakt LLM (D-027)
-- [ ] `evals/`: ~15 złotych przypadków (objaw → przyczyna + pilność) + niezmienniki bezpieczeństwa, `npm test`
+- [x] `evals/`: 17 złotych przypadków + niezmienniki bezpieczeństwa, `npm test` 36/36 (sesja 05)
 - [ ] `src/lib/adam-tools.ts` (sygnatury), `src/lib/analytics.ts` (no-op), przełącznik scenariuszy w `__DEV__`
 
 ## Etap 4: Polish i oddanie (≈25 min)
@@ -59,3 +59,4 @@
 | 2026-12-09 | 02 | Audyt setupu: doctor/tsc/lint, Expo Go na emulatorze, weryfikacja bibliotek, propozycje narzędzi AI | |
 | 2026-12-09 | 03 | Wykonanie planu 01 (koncepcja v2 do plików), weryfikacja narzędzi po zmianie katalogu startowego | |
 | 2026-12-09 | 04 | Kierunek wizualny: styl AF + prompt, mocki na canvasie, tryb „Szukam części”, `theme.ts`, czyszczenie szablonu | |
+| 2026-12-09 | 05 | Plan 03 (ekrany i scenariusze), etap A: typy, dane JSON, logika `src/lib`, ewaluacje 36/36 | |

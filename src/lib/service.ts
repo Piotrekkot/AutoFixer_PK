@@ -1,0 +1,86 @@
+/**
+ * „Warto sprawdzić”: stan pozycji serwisowych wnioskowany z danych auta (D-018).
+ * Użytkownik nic nie wpisuje, tylko koryguje: przebieg i „Wymieniałeś go już?”.
+ */
+import type { ServiceStatus } from '@/types/diagnosis';
+import type { ReplacedAnswer, ServiceRule, Vehicle } from '@/types/domain';
+
+import { formatKm, formatPlnRange } from './format';
+
+const YEAR_MS = 365.25 * 24 * 3600 * 1000;
+const HORIZON_MONTHS = 3;
+
+const yearsBetween = (fromIso: string, toIso: string) =>
+  (new Date(toIso).getTime() - new Date(fromIso).getTime()) / YEAR_MS;
+
+const round100 = (km: number) => Math.round(km / 100) * 100;
+
+type Input = {
+  vehicle: Vehicle;
+  mileageKm: number;
+  today: string;
+  replaced?: Record<string, ReplacedAnswer>;
+};
+
+export function serviceStatus(rule: ServiceRule, { vehicle, mileageKm, today, replaced = {} }: Input): ServiceStatus {
+  const recent = replaced[rule.id] === 'recent';
+  const cost = formatPlnRange(rule.costPln);
+  const base = { id: rule.id, title: rule.title, costPln: rule.costPln };
+
+  if (rule.basis === 'km') {
+    const interval = rule.intervalKm ?? 15000;
+    const last = recent ? mileageKm - vehicle.kmPerYear : (rule.lastDoneKm ?? 0);
+    const remaining = last + interval - mileageKm;
+    const soon = remaining <= (vehicle.kmPerYear * HORIZON_MONTHS) / 12;
+    const due =
+      remaining > 0 ? `za ${formatKm(round100(remaining), true)}` : `po terminie o ${formatKm(round100(-remaining), true)}`;
+    const detail = recent
+      ? 'Wymieniony niedawno (Twoja korekta)'
+      : soon
+        ? `${rule.soonNote ?? due} · ${cost}`
+        : (rule.okNote ?? due);
+    return { ...base, urgency: soon ? 'soon' : 'ok', detail, wear: (mileageKm - last) / interval, dueSoon: soon };
+  }
+
+  // Wiek: brak daty = założenie „oryginał” od pierwszej rejestracji.
+  const lastDate = recent ? new Date(new Date(today).getTime() - YEAR_MS).toISOString() : (rule.lastDoneDate ?? vehicle.firstRegistration);
+  const age = yearsBetween(lastDate, today);
+  const limit = rule.lifeYears?.[0] ?? rule.intervalYears ?? 5;
+  const soon = age + HORIZON_MONTHS / 12 >= limit;
+  const detail = recent
+    ? 'Wymieniony niedawno (Twoja korekta)'
+    : soon
+      ? `${rule.soonNote ?? `${Math.floor(age)} lat od wymiany`} · ${cost}`
+      : (rule.okNote ?? `${Math.floor(age)} lat od wymiany`);
+  return {
+    ...base,
+    urgency: soon ? 'soon' : 'ok',
+    detail,
+    wear: age / limit,
+    ageYears: age,
+    dueSoon: soon,
+  };
+}
+
+/** Pozycje posortowane: najpierw „Wkrótce”, potem wg zużycia. Kolejność zależy od przebiegu. */
+export function serviceItems(rules: ServiceRule[], input: Input): ServiceStatus[] {
+  return rules
+    .map((r) => serviceStatus(r, input))
+    .sort((a, b) => Number(b.dueSoon) - Number(a.dueSoon) || b.wear - a.wear);
+}
+
+/** Nagłówek „Najbliższe 3 mies.: przegląd (obowiązkowy) · ~450–700 zł”. */
+export function serviceSummary(items: ServiceStatus[], vehicle: Vehicle, today: string): string {
+  const parts: string[] = [];
+  const nextInspection = new Date(vehicle.lastInspection.date);
+  nextInspection.setFullYear(nextInspection.getFullYear() + 1);
+  if (yearsBetween(today, nextInspection.toISOString()) * 12 <= HORIZON_MONTHS) parts.push('przegląd (obowiązkowy)');
+
+  const due = items.filter((i) => i.dueSoon);
+  if (due.length > 0) {
+    const min = due.reduce((s, i) => s + i.costPln[0], 0);
+    const max = due.reduce((s, i) => s + i.costPln[1], 0);
+    parts.push(formatPlnRange([min, max]));
+  }
+  return `Najbliższe 3 mies.: ${parts.length > 0 ? parts.join(' · ') : 'nic pilnego'}`;
+}

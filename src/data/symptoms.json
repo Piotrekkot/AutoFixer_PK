@@ -1,0 +1,124 @@
+[
+  {
+    "id": "ready",
+    "label": "Nie zapala się READY",
+    "keywords": [
+      "ready",
+      "nie zapala",
+      "nie odpala",
+      "nie chce zapalic",
+      "nie chce odpalic",
+      "nie chce ruszyc",
+      "nie rusza",
+      "nie startuje",
+      "nie uruchamia",
+      "rozladowany",
+      "rozladowal",
+      "padl akumulator",
+      "martwe auto"
+    ],
+    "months": [11, 12, 1, 2],
+    "urgency": "soon",
+    "causes": [
+      { "id": "battery12v", "label": "Akumulator 12 V", "probability": 60, "why": "oryginał z 2015 · −8°C · krótkie trasy" },
+      { "id": "clamps", "label": "Klemy albo pobór prądu", "probability": 25, "why": "auto stało kilka dni w mrozie" },
+      { "id": "hybrid", "label": "Układ hybrydowy", "probability": 15, "why": "rzadsze, zwykle z czerwonym trójkątem na desce" }
+    ],
+    "followUp": {
+      "question": "Czy na desce świeci czerwony trójkąt (Check hybrid system)?",
+      "answers": [
+        { "id": "no", "label": "Nie, nie świeci", "probabilities": { "battery12v": 85, "clamps": 10, "hybrid": 5 } },
+        { "id": "yes", "label": "Tak, świeci", "probabilities": { "battery12v": 15, "clamps": 5, "hybrid": 80 }, "urgency": "stop" }
+      ]
+    },
+    "checkFirst": {
+      "title": "Sprawdź najpierw (0 zł)",
+      "body": "Naładuj prostownikiem albo odpal z kabli przez punkt rozruchowy pod maską. Rano poniżej 12,2 V? Akumulator do wymiany.",
+      "costPln": 0
+    },
+    "repairId": "battery-agm",
+    "stopMessage": {
+      "title": "Nie jedź i nie naprawiaj sam",
+      "body": "Układ wysokiego napięcia. To zadanie dla warsztatu."
+    }
+  },
+  {
+    "id": "fog",
+    "label": "Parują szyby",
+    "keywords": ["paruja", "paruje", "zaparowane", "zaparowana", "para na szybach", "mokre szyby", "szyby od srodka", "wilgoc"],
+    "months": [10, 11, 12, 1, 2, 3],
+    "urgency": "ok",
+    "causes": [
+      { "id": "recirculation", "label": "Włączona recyrkulacja", "probability": 55, "why": "zimą recyrkulacja zatrzymuje wilgoć w kabinie" },
+      { "id": "cabinFilter", "label": "Zapchany filtr kabinowy", "probability": 35, "why": "ostatni filtr kupiony 10.2025, po sezonie liści" },
+      { "id": "wetCarpet", "label": "Mokre dywaniki", "probability": 10, "why": "śnieg z butów paruje w ciepłej kabinie" }
+    ],
+    "followUp": {
+      "question": "Czy masz włączoną recyrkulację (strzałka zawrócona w kole)?",
+      "answers": [
+        { "id": "yes", "label": "Tak, włączona", "probabilities": { "recirculation": 80, "cabinFilter": 15, "wetCarpet": 5 } },
+        { "id": "no", "label": "Nie, wyłączona", "probabilities": { "recirculation": 5, "cabinFilter": 70, "wetCarpet": 25 } }
+      ]
+    },
+    "checkFirst": {
+      "title": "Sprawdź najpierw (0 zł)",
+      "body": "Wyłącz recyrkulację, włącz klimatyzację i nawiew na szybę. Klimatyzacja osusza powietrze także zimą.",
+      "costPln": 0
+    },
+    "repairId": "cabin-filter"
+  },
+  {
+    "id": "brakes",
+    "label": "Zgrzyt przy hamowaniu",
+    "keywords": ["zgrzyt", "zgrzyta", "pisk", "piszczy", "hamowanie", "hamowaniu", "hamulce", "hamulec", "trze", "ociera"],
+    "months": [11, 12, 1, 2, 3],
+    "urgency": "soon",
+    "causes": [
+      { "id": "discRust", "label": "Rdza na tarczach", "probability": 55, "why": "hybryda hamuje głównie silnikiem, a sól zimą sprzyja korozji" },
+      { "id": "pads", "label": "Zużyte klocki", "probability": 35, "why": "w zamówieniach brak klocków od 2015" },
+      { "id": "stone", "label": "Kamyk pod osłoną tarczy", "probability": 10, "why": "zgrzyt metaliczny, zwykle przy niskiej prędkości" }
+    ],
+    "followUp": {
+      "question": "Czy zgrzyt znika po kilku mocniejszych hamowaniach?",
+      "answers": [
+        { "id": "yes", "label": "Tak, znika", "probabilities": { "discRust": 85, "pads": 10, "stone": 5 } },
+        { "id": "no", "label": "Nie, zostaje", "probabilities": { "discRust": 25, "pads": 60, "stone": 15 } }
+      ]
+    },
+    "checkFirst": {
+      "title": "Sprawdź najpierw (0 zł)",
+      "body": "Na pustej drodze kilka razy zahamuj mocniej, żeby zetrzeć nalot rdzy. Zgrzyt zostaje? Pokaż hamulce mechanikowi.",
+      "costPln": 0
+    },
+    "repairId": "rear-discs"
+  },
+  {
+    "id": "warning-light",
+    "label": "Świeci kontrolka",
+    "keywords": ["kontrolka", "kontrolke", "lampka", "swieci", "check", "wykrzyknik", "trojkat", "ikonka na desce"],
+    "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "urgency": "ok",
+    "causes": [
+      { "id": "hybridSystem", "label": "Układ hybrydowy", "probability": 40, "why": "czerwony trójkąt z wykrzyknikiem to zwykle układ hybrydowy" },
+      { "id": "engine", "label": "Silnik albo czujnik", "probability": 35, "why": "pomarańczowa sylwetka silnika, zwykle można dojechać" },
+      { "id": "tyres", "label": "Ciśnienie w oponach", "probability": 25, "why": "mróz obniża ciśnienie w oponach" }
+    ],
+    "followUp": {
+      "question": "Jakiego koloru jest kontrolka?",
+      "answers": [
+        { "id": "red", "label": "Czerwona", "probabilities": { "hybridSystem": 85, "engine": 10, "tyres": 5 }, "urgency": "stop" },
+        { "id": "amber", "label": "Pomarańczowa", "probabilities": { "hybridSystem": 5, "engine": 55, "tyres": 40 }, "urgency": "soon" }
+      ]
+    },
+    "checkFirst": {
+      "title": "Sprawdź najpierw (0 zł)",
+      "body": "Zmierz ciśnienie w oponach na stacji paliw. Kontrolka silnika: dojedź spokojnie i odczytaj błąd w warsztacie.",
+      "costPln": 0
+    },
+    "repairId": "hv-workshop",
+    "stopMessage": {
+      "title": "Nie jedź i nie naprawiaj sam",
+      "body": "Czerwona kontrolka to usterka, z którą nie wolno jechać. Zatrzymaj się bezpiecznie i wezwij pomoc."
+    }
+  }
+]

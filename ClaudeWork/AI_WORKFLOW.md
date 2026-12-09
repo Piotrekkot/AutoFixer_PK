@@ -49,3 +49,10 @@ Krótko i konkretnie: co robię świadomie, prowadząc agenta, i gdzie poprawiam
 - **Design przed kodem, na wspólnym canvasie:** 9 mocków (w tym klikalny drawer z przeliczaniem słupków), iteracje po moich uwagach, dopiero potem `theme.ts`.
 - **Własne zasoby, sprawdzone:** dostarczyłem ikony i zdjęcie; agent wychwycił, że pierwsze zdjęcie to nie AGM (sprzeczne z koncepcją), więc podmieniłem je na właściwe.
 - **„Gotowe” = sprawdzone na emulatorze:** font, przerywane obramowania i cień zweryfikowane zrzutem z Pixel_10 przez mobile-mcp.
+
+## Sesja 05: dane, logika i ewaluacje przed UI (2026-12-09)
+- **Prompt startowy jako kontrakt sesji:** przygotowany w poprzedniej sesji, z zakresem, kolejnością etapów i plikami do przeczytania. Start bez odtwarzania kontekstu z pamięci rozmowy.
+- **Guardrail sprawdzony na starcie:** zanim ruszył kod, dopytałem o limit debugowania (10 min / 3 próby), żeby obie strony grały według tych samych zasad.
+- **Plan przed kodem, a w planie weryfikacja API w `node_modules`, nie z pamięci modelu:** wyszło, że `Gesture.Pan()` w Gesture Handler 3.3 jest przestarzały (→ hooki `usePanGesture`), a `expo-image` renderuje SVG, więc nie potrzebujemy `react-native-svg`. Jedna nowa zależność (AsyncStorage), sprawdzona w `bundledNativeModules.json`.
+- **Logika przetestowana, zanim powstał ekran:** typy jako kontrakt wyjścia LLM, a ewaluacje (17 złotych przypadków + niezmienniki bezpieczeństwa) od razu w `npm test`: 36/36 w 3 s, bez emulatora.
+- **Małe commity po etapach:** etap A zamknięty commitem; UI w następnej sesji z gotowym promptem startowym.

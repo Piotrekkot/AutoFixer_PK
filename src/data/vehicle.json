@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "make": "Toyota",
+    "model": "Auris II",
+    "displayName": "Toyota Auris Hybrid",
+    "engine": "1.8 Hybrid",
+    "year": 2015,
+    "vin": "SB1XXXXXXXX004821",
+    "mileage": {
+      "km": 168400,
+      "estimated": true,
+      "source": "Szacunek z ostatniego przeglądu i średniego przebiegu."
+    },
+    "firstRegistration": "2015-04-15",
+    "lastInspection": { "date": "2026-03-02", "km": 158100 },
+    "kmPerYear": 13800
+  },
+  "context": {
+    "today": "2026-12-09T07:42:00",
+    "monthLabel": "grudniu",
+    "temperatureC": -8
+  },
+  "labourRatePln": [150, 250]
+}

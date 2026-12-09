@@ -1,0 +1,68 @@
+[
+  {
+    "id": "battery",
+    "title": "Akumulator 12 V",
+    "basis": "age",
+    "lifeYears": [5, 8],
+    "costPln": [450, 700],
+    "soonNote": "Pewnie oryginał z 2015",
+    "assumption": "W Twoich zamówieniach nie ma akumulatora, więc zakładamy oryginał z 2015.",
+    "checkFirst": {
+      "title": "Sprawdź najpierw (0 zł)",
+      "body": "Rano, przed uruchomieniem, zmierz napięcie. Poniżej 12,2 V: do wymiany.",
+      "costPln": 0
+    },
+    "repairId": "battery-agm",
+    "coldSensitive": true
+  },
+  {
+    "id": "hv-fan-filter",
+    "title": "Filtr baterii hybrydowej",
+    "basis": "km",
+    "lastDoneKm": 140000,
+    "intervalKm": 30000,
+    "costPln": [0, 0],
+    "soonNote": "Do wyczyszczenia",
+    "assumption": "Toyota zaleca czyszczenie co ok. 30 000 km. Ostatnie czyszczenie zakładamy przy przeglądzie na 140 000 km.",
+    "checkFirst": {
+      "title": "Zrób sam (0 zł)",
+      "body": "Kratka pod tylną kanapą po prawej. Odkurz ją i filtr pod spodem. Zapchany filtr przegrzewa baterię.",
+      "costPln": 0
+    }
+  },
+  {
+    "id": "rear-discs",
+    "title": "Tylne tarcze",
+    "basis": "km",
+    "lastDoneKm": 95000,
+    "intervalKm": 80000,
+    "costPln": [260, 390],
+    "okNote": "Obejrzeć przy przeglądzie",
+    "assumption": "Hybryda mało hamuje tarczami, więc rdzewieją szybciej, niż się zużywają. Ostatnią wymianę zakładamy na 95 000 km.",
+    "checkFirst": {
+      "title": "Sprawdź najpierw (0 zł)",
+      "body": "Popatrz przez felgę: rdzawy pierścień na krawędzi tarczy albo zgrzyt to znak, żeby pokazać je mechanikowi.",
+      "costPln": 0
+    },
+    "repairId": "rear-discs"
+  },
+  {
+    "id": "oil",
+    "title": "Olej i filtr oleju",
+    "basis": "km",
+    "lastDoneKm": 160000,
+    "intervalKm": 15000,
+    "costPln": [250, 400],
+    "assumption": "Wymiana oleju odnotowana przy 160 000 km. Interwał Toyoty: 15 000 km albo rok."
+  },
+  {
+    "id": "brake-fluid",
+    "title": "Płyn hamulcowy",
+    "basis": "age",
+    "lastDoneDate": "2025-05-20",
+    "intervalYears": 2,
+    "costPln": [120, 200],
+    "okNote": "Wymiana co 2 lata",
+    "assumption": "Wymiana odnotowana w maju 2025. Płyn chłonie wodę, dlatego wymienia się go co 2 lata."
+  }
+]
